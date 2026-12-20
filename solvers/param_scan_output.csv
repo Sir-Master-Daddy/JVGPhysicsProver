@@ -1,0 +1,223 @@
+beta,m_B_MeV,g_B,M_N_MeV,gate,value,limit,verdict,reason
+0.1,,,,MaNGA_beta,0.1,0.271,PASS,beta <= 0.271 (beta_bound_dwarf_value)
+0.2,,,,MaNGA_beta,0.2,0.271,PASS,beta <= 0.271 (beta_bound_dwarf_value)
+0.27,,,,MaNGA_beta,0.27,0.271,PASS,beta <= 0.271 (beta_bound_dwarf_value)
+0.35,,,,MaNGA_beta,0.35,0.271,FAIL,beta exceeds the MaNGA cap 0.271
+0.42,,,,MaNGA_beta,0.42,0.271,FAIL,beta exceeds the MaNGA cap 0.271
+0.5,,,,MaNGA_beta,0.5,0.271,FAIL,beta exceeds the MaNGA cap 0.271
+0.76,,,,MaNGA_beta,0.76,0.271,FAIL,beta exceeds the MaNGA cap 0.271
+0.1,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.008008
+0.2,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.032267
+0.27,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.059281
+0.35,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.100829
+0.42,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.147115
+0.5,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.212271
+0.76,,,,boost_z10,1,1,PASS,proper-SSB boost at z=10 is 1 (force off before z_SSB); growth ratio r(z=0) = 1.531074
+,10,1e-05,,NA64,1e-05,6.431e-06,FAIL,"g-route limit 6.431e-06 (curve), margin 0.64x; eps-route threshold 2.56e-05 vs eps_lim 2.08e-05 (curve), margin 0.81x"
+,10,3.3e-05,,NA64,3.3e-05,6.431e-06,FAIL,"g-route limit 6.431e-06 (curve), margin 0.19x; eps-route threshold 8.44e-05 vs eps_lim 2.08e-05 (curve), margin 0.25x"
+,10,0.0001,,NA64,0.0001,6.431e-06,FAIL,"g-route limit 6.431e-06 (curve), margin 0.06x; eps-route threshold 2.56e-04 vs eps_lim 2.08e-05 (curve), margin 0.08x"
+,10,0.0003,,NA64,0.0003,6.431e-06,FAIL,"g-route limit 6.431e-06 (curve), margin 0.02x; eps-route threshold 7.67e-04 vs eps_lim 2.08e-05 (curve), margin 0.03x"
+,50,1e-05,,NA64,1e-05,3.511e-05,PASS,"g-route limit 3.511e-05 (curve), margin 3.51x; eps-route threshold 2.56e-05 vs eps_lim 9.63e-05 (curve), margin 3.76x"
+,50,3.3e-05,,NA64,3.3e-05,3.511e-05,PASS,"g-route limit 3.511e-05 (curve), margin 1.06x; eps-route threshold 8.44e-05 vs eps_lim 9.63e-05 (curve), margin 1.14x"
+,50,0.0001,,NA64,0.0001,3.511e-05,FAIL,"g-route limit 3.511e-05 (curve), margin 0.35x; eps-route threshold 2.56e-04 vs eps_lim 9.63e-05 (curve), margin 0.38x"
+,50,0.0003,,NA64,0.0003,3.511e-05,FAIL,"g-route limit 3.511e-05 (curve), margin 0.12x; eps-route threshold 7.67e-04 vs eps_lim 9.63e-05 (curve), margin 0.13x"
+,100,1e-05,,NA64,1e-05,7.541e-05,PASS,"g-route limit 7.541e-05 (curve), margin 7.54x; eps-route threshold 2.56e-05 vs eps_lim 2.09e-04 (curve), margin 8.18x"
+,100,3.3e-05,,NA64,3.3e-05,7.541e-05,PASS,"g-route limit 7.541e-05 (curve), margin 2.29x; eps-route threshold 8.44e-05 vs eps_lim 2.09e-04 (curve), margin 2.48x"
+,100,0.0001,,NA64,0.0001,7.541e-05,FAIL,"g-route limit 7.541e-05 (curve), margin 0.75x; eps-route threshold 2.56e-04 vs eps_lim 2.09e-04 (curve), margin 0.82x"
+,100,0.0003,,NA64,0.0003,7.541e-05,FAIL,"g-route limit 7.541e-05 (curve), margin 0.25x; eps-route threshold 7.67e-04 vs eps_lim 2.09e-04 (curve), margin 0.27x"
+,200,1e-05,,NA64,1e-05,1.729e-04,PASS,"g-route limit 1.729e-04 (curve), margin 17.29x; eps-route threshold 2.56e-05 vs eps_lim 4.87e-04 (curve), margin 19.04x"
+,200,3.3e-05,,NA64,3.3e-05,1.729e-04,PASS,"g-route limit 1.729e-04 (curve), margin 5.24x; eps-route threshold 8.44e-05 vs eps_lim 4.87e-04 (curve), margin 5.77x"
+,200,0.0001,,NA64,0.0001,1.729e-04,PASS,"g-route limit 1.729e-04 (curve), margin 1.73x; eps-route threshold 2.56e-04 vs eps_lim 4.87e-04 (curve), margin 1.90x"
+,200,0.0003,,NA64,0.0003,1.729e-04,FAIL,"g-route limit 1.729e-04 (curve), margin 0.58x; eps-route threshold 7.67e-04 vs eps_lim 4.87e-04 (curve), margin 0.63x"
+,500,1e-05,,NA64,1e-05,4.000e-04,PASS,"g-route limit 4.000e-04 (above frame), margin 40.00x; eps-route threshold 2.56e-05 vs eps_lim 1.72e-03 (curve), margin 67.26x"
+,500,3.3e-05,,NA64,3.3e-05,4.000e-04,PASS,"g-route limit 4.000e-04 (above frame), margin 12.12x; eps-route threshold 8.44e-05 vs eps_lim 1.72e-03 (curve), margin 20.38x"
+,500,0.0001,,NA64,0.0001,4.000e-04,PASS,"g-route limit 4.000e-04 (above frame), margin 4.00x; eps-route threshold 2.56e-04 vs eps_lim 1.72e-03 (curve), margin 6.73x"
+,500,0.0003,,NA64,0.0003,4.000e-04,PASS,"g-route limit 4.000e-04 (above frame), margin 1.33x; eps-route threshold 7.67e-04 vs eps_lim 1.72e-03 (curve), margin 2.24x"
+,10,1e-05,,SN1987A,1e-05,2.20e-11--2.33e-08; 2.65e-12--6.70e-08,PASS,g_B outside every excluded region
+,10,3.3e-05,,SN1987A,3.3e-05,2.20e-11--2.33e-08; 2.65e-12--6.70e-08,PASS,g_B outside every excluded region
+,10,0.0001,,SN1987A,0.0001,2.20e-11--2.33e-08; 2.65e-12--6.70e-08,PASS,g_B outside every excluded region
+,10,0.0003,,SN1987A,0.0003,2.20e-11--2.33e-08; 2.65e-12--6.70e-08,PASS,g_B outside every excluded region
+,50,1e-05,,SN1987A,1e-05,5.20e-11--8.30e-09; 2.27e-12--1.56e-08,PASS,g_B outside every excluded region
+,50,3.3e-05,,SN1987A,3.3e-05,5.20e-11--8.30e-09; 2.27e-12--1.56e-08,PASS,g_B outside every excluded region
+,50,0.0001,,SN1987A,0.0001,5.20e-11--8.30e-09; 2.27e-12--1.56e-08,PASS,g_B outside every excluded region
+,50,0.0003,,SN1987A,0.0003,5.20e-11--8.30e-09; 2.27e-12--1.56e-08,PASS,g_B outside every excluded region
+,100,1e-05,,SN1987A,1e-05,2.46e-10--4.07e-09; 5.79e-12--9.19e-09,PASS,g_B outside every excluded region
+,100,3.3e-05,,SN1987A,3.3e-05,2.46e-10--4.07e-09; 5.79e-12--9.19e-09,PASS,g_B outside every excluded region
+,100,0.0001,,SN1987A,0.0001,2.46e-10--4.07e-09; 5.79e-12--9.19e-09,PASS,g_B outside every excluded region
+,100,0.0003,,SN1987A,0.0003,2.46e-10--4.07e-09; 5.79e-12--9.19e-09,PASS,g_B outside every excluded region
+,200,1e-05,,SN1987A,1e-05,2.46e-11--3.93e-09,PASS,g_B outside every excluded region
+,200,3.3e-05,,SN1987A,3.3e-05,2.46e-11--3.93e-09,PASS,g_B outside every excluded region
+,200,0.0001,,SN1987A,0.0001,2.46e-11--3.93e-09,PASS,g_B outside every excluded region
+,200,0.0003,,SN1987A,0.0003,2.46e-11--3.93e-09,PASS,g_B outside every excluded region
+,500,1e-05,,SN1987A,1e-05,none,PASS,no SN 1987A cooling/LESNe exclusion at this m_B (reach ends at 437 MeV)
+,500,3.3e-05,,SN1987A,3.3e-05,none,PASS,no SN 1987A cooling/LESNe exclusion at this m_B (reach ends at 437 MeV)
+,500,0.0001,,SN1987A,0.0001,none,PASS,no SN 1987A cooling/LESNe exclusion at this m_B (reach ends at 437 MeV)
+,500,0.0003,,SN1987A,0.0003,none,PASS,no SN 1987A cooling/LESNe exclusion at this m_B (reach ends at 437 MeV)
+,10,1e-05,50,freeze_in,0.000164041,0.17,PASS,"3*R_max = 0.000164 (R_max = 5.468e-05 at g_B=1e-05, from base 0.006485 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,50,freeze_in,0.019454,0.17,PASS,"3*R_max = 0.01945 (R_max = 0.006485 at g_B=3.3e-05, from base 0.006485 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,50,freeze_in,1.64041,0.17,FAIL,"3*R_max = 1.64 (R_max = 0.5468 at g_B=0.0001, from base 0.006485 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,50,freeze_in,132.873,0.17,FAIL,"3*R_max = 132.9 (R_max = 44.29 at g_B=0.0003, from base 0.006485 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,1e-05,100,freeze_in,7.49511e-05,0.17,PASS,"3*R_max = 7.495e-05 (R_max = 2.498e-05 at g_B=1e-05, from base 0.002963 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,100,freeze_in,0.0088886,0.17,PASS,"3*R_max = 0.008889 (R_max = 0.002963 at g_B=3.3e-05, from base 0.002963 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,100,freeze_in,0.749511,0.17,FAIL,"3*R_max = 0.7495 (R_max = 0.2498 at g_B=0.0001, from base 0.002963 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,100,freeze_in,60.7104,0.17,FAIL,"3*R_max = 60.71 (R_max = 20.24 at g_B=0.0003, from base 0.002963 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,1e-05,300,freeze_in,2.29755e-05,0.17,PASS,"3*R_max = 2.298e-05 (R_max = 7.659e-06 at g_B=1e-05, from base 0.0009082 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,300,freeze_in,0.00272471,0.17,PASS,"3*R_max = 0.002725 (R_max = 0.0009082 at g_B=3.3e-05, from base 0.0009082 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,300,freeze_in,0.229755,0.17,FAIL,"3*R_max = 0.2298 (R_max = 0.07659 at g_B=0.0001, from base 0.0009082 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,300,freeze_in,18.6102,0.17,FAIL,"3*R_max = 18.61 (R_max = 6.203 at g_B=0.0003, from base 0.0009082 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,1e-05,900,freeze_in,7.68209e-06,0.17,PASS,"3*R_max = 7.682e-06 (R_max = 2.561e-06 at g_B=1e-05, from base 0.0003037 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,900,freeze_in,0.000911036,0.17,PASS,"3*R_max = 0.000911 (R_max = 0.0003037 at g_B=3.3e-05, from base 0.0003037 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,900,freeze_in,0.0768209,0.17,PASS,"3*R_max = 0.07682 (R_max = 0.02561 at g_B=0.0001, from base 0.0003037 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,900,freeze_in,6.2225,0.17,FAIL,"3*R_max = 6.222 (R_max = 2.074 at g_B=0.0003, from base 0.0003037 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,1e-05,1000,freeze_in,6.94596e-06,0.17,PASS,"3*R_max = 6.946e-06 (R_max = 2.315e-06 at g_B=1e-05, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,1000,freeze_in,0.000823736,0.17,PASS,"3*R_max = 0.0008237 (R_max = 0.0002746 at g_B=3.3e-05, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,1000,freeze_in,0.0694596,0.17,PASS,"3*R_max = 0.06946 (R_max = 0.02315 at g_B=0.0001, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,1000,freeze_in,5.62623,0.17,FAIL,"3*R_max = 5.626 (R_max = 1.875 at g_B=0.0003, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,1e-05,2000,freeze_in,3.0518e-06,0.17,PASS,"3*R_max = 3.052e-06 (R_max = 1.017e-06 at g_B=1e-05, from base 0.0001206 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,3.3e-05,2000,freeze_in,0.00036192,0.17,PASS,"3*R_max = 0.0003619 (R_max = 0.0001206 at g_B=3.3e-05, from base 0.0001206 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0001,2000,freeze_in,0.030518,0.17,PASS,"3*R_max = 0.03052 (R_max = 0.01017 at g_B=0.0001, from base 0.0001206 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,10,0.0003,2000,freeze_in,2.47196,0.17,FAIL,"3*R_max = 2.472 (R_max = 0.824 at g_B=0.0003, from base 0.0001206 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,50,freeze_in,0.000178998,0.17,PASS,"3*R_max = 0.000179 (R_max = 5.967e-05 at g_B=1e-05, from base 0.007076 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,50,freeze_in,0.0212277,0.17,PASS,"3*R_max = 0.02123 (R_max = 0.007076 at g_B=3.3e-05, from base 0.007076 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,50,freeze_in,1.78998,0.17,FAIL,"3*R_max = 1.79 (R_max = 0.5967 at g_B=0.0001, from base 0.007076 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,50,freeze_in,144.988,0.17,FAIL,"3*R_max = 145 (R_max = 48.33 at g_B=0.0003, from base 0.007076 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,100,freeze_in,7.76008e-05,0.17,PASS,"3*R_max = 7.76e-05 (R_max = 2.587e-05 at g_B=1e-05, from base 0.003068 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,100,freeze_in,0.00920284,0.17,PASS,"3*R_max = 0.009203 (R_max = 0.003068 at g_B=3.3e-05, from base 0.003068 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,100,freeze_in,0.776008,0.17,FAIL,"3*R_max = 0.776 (R_max = 0.2587 at g_B=0.0001, from base 0.003068 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,100,freeze_in,62.8567,0.17,FAIL,"3*R_max = 62.86 (R_max = 20.95 at g_B=0.0003, from base 0.003068 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,300,freeze_in,2.30327e-05,0.17,PASS,"3*R_max = 2.303e-05 (R_max = 7.678e-06 at g_B=1e-05, from base 0.0009105 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,300,freeze_in,0.0027315,0.17,PASS,"3*R_max = 0.002731 (R_max = 0.0009105 at g_B=3.3e-05, from base 0.0009105 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,300,freeze_in,0.230327,0.17,FAIL,"3*R_max = 0.2303 (R_max = 0.07678 at g_B=0.0001, from base 0.0009105 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,300,freeze_in,18.6565,0.17,FAIL,"3*R_max = 18.66 (R_max = 6.219 at g_B=0.0003, from base 0.0009105 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,900,freeze_in,7.68416e-06,0.17,PASS,"3*R_max = 7.684e-06 (R_max = 2.561e-06 at g_B=1e-05, from base 0.0003038 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,900,freeze_in,0.000911281,0.17,PASS,"3*R_max = 0.0009113 (R_max = 0.0003038 at g_B=3.3e-05, from base 0.0003038 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,900,freeze_in,0.0768416,0.17,PASS,"3*R_max = 0.07684 (R_max = 0.02561 at g_B=0.0001, from base 0.0003038 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,900,freeze_in,6.22417,0.17,FAIL,"3*R_max = 6.224 (R_max = 2.075 at g_B=0.0003, from base 0.0003038 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,1000,freeze_in,6.94763e-06,0.17,PASS,"3*R_max = 6.948e-06 (R_max = 2.316e-06 at g_B=1e-05, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,1000,freeze_in,0.000823934,0.17,PASS,"3*R_max = 0.0008239 (R_max = 0.0002746 at g_B=3.3e-05, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,1000,freeze_in,0.0694763,0.17,PASS,"3*R_max = 0.06948 (R_max = 0.02316 at g_B=0.0001, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,1000,freeze_in,5.62758,0.17,FAIL,"3*R_max = 5.628 (R_max = 1.876 at g_B=0.0003, from base 0.0002746 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,1e-05,2000,freeze_in,3.05206e-06,0.17,PASS,"3*R_max = 3.052e-06 (R_max = 1.017e-06 at g_B=1e-05, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,3.3e-05,2000,freeze_in,0.000361951,0.17,PASS,"3*R_max = 0.000362 (R_max = 0.0001207 at g_B=3.3e-05, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0001,2000,freeze_in,0.0305206,0.17,PASS,"3*R_max = 0.03052 (R_max = 0.01017 at g_B=0.0001, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,50,0.0003,2000,freeze_in,2.47217,0.17,FAIL,"3*R_max = 2.472 (R_max = 0.8241 at g_B=0.0003, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,50,freeze_in,0.000402023,0.17,PASS,"3*R_max = 0.000402 (R_max = 0.000134 at g_B=1e-05, from base 0.01589 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,50,freeze_in,0.0476767,0.17,PASS,"3*R_max = 0.04768 (R_max = 0.01589 at g_B=3.3e-05, from base 0.01589 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,50,freeze_in,4.02023,0.17,FAIL,"3*R_max = 4.02 (R_max = 1.34 at g_B=0.0001, from base 0.01589 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,50,freeze_in,325.638,0.17,FAIL,"3*R_max = 325.6 (R_max = 108.5 at g_B=0.0003, from base 0.01589 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,100,freeze_in,8.73154e-05,0.17,PASS,"3*R_max = 8.732e-05 (R_max = 2.911e-05 at g_B=1e-05, from base 0.003452 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,100,freeze_in,0.0103549,0.17,PASS,"3*R_max = 0.01035 (R_max = 0.003452 at g_B=3.3e-05, from base 0.003452 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,100,freeze_in,0.873154,0.17,FAIL,"3*R_max = 0.8732 (R_max = 0.2911 at g_B=0.0001, from base 0.003452 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,100,freeze_in,70.7255,0.17,FAIL,"3*R_max = 70.73 (R_max = 23.58 at g_B=0.0003, from base 0.003452 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,300,freeze_in,2.32091e-05,0.17,PASS,"3*R_max = 2.321e-05 (R_max = 7.736e-06 at g_B=1e-05, from base 0.0009175 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,300,freeze_in,0.00275241,0.17,PASS,"3*R_max = 0.002752 (R_max = 0.0009175 at g_B=3.3e-05, from base 0.0009175 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,300,freeze_in,0.232091,0.17,FAIL,"3*R_max = 0.2321 (R_max = 0.07736 at g_B=0.0001, from base 0.0009175 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,300,freeze_in,18.7993,0.17,FAIL,"3*R_max = 18.8 (R_max = 6.266 at g_B=0.0003, from base 0.0009175 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,900,freeze_in,7.69062e-06,0.17,PASS,"3*R_max = 7.691e-06 (R_max = 2.564e-06 at g_B=1e-05, from base 0.000304 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,900,freeze_in,0.000912046,0.17,PASS,"3*R_max = 0.000912 (R_max = 0.000304 at g_B=3.3e-05, from base 0.000304 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,900,freeze_in,0.0769062,0.17,PASS,"3*R_max = 0.07691 (R_max = 0.02564 at g_B=0.0001, from base 0.000304 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,900,freeze_in,6.2294,0.17,FAIL,"3*R_max = 6.229 (R_max = 2.076 at g_B=0.0003, from base 0.000304 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,1000,freeze_in,6.95286e-06,0.17,PASS,"3*R_max = 6.953e-06 (R_max = 2.318e-06 at g_B=1e-05, from base 0.0002749 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,1000,freeze_in,0.000824554,0.17,PASS,"3*R_max = 0.0008246 (R_max = 0.0002749 at g_B=3.3e-05, from base 0.0002749 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,1000,freeze_in,0.0695286,0.17,PASS,"3*R_max = 0.06953 (R_max = 0.02318 at g_B=0.0001, from base 0.0002749 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,1000,freeze_in,5.63181,0.17,FAIL,"3*R_max = 5.632 (R_max = 1.877 at g_B=0.0003, from base 0.0002749 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,1e-05,2000,freeze_in,3.05288e-06,0.17,PASS,"3*R_max = 3.053e-06 (R_max = 1.018e-06 at g_B=1e-05, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,3.3e-05,2000,freeze_in,0.000362047,0.17,PASS,"3*R_max = 0.000362 (R_max = 0.0001207 at g_B=3.3e-05, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0001,2000,freeze_in,0.0305288,0.17,PASS,"3*R_max = 0.03053 (R_max = 0.01018 at g_B=0.0001, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,100,0.0003,2000,freeze_in,2.47283,0.17,FAIL,"3*R_max = 2.473 (R_max = 0.8243 at g_B=0.0003, from base 0.0001207 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,100,freeze_in,0.000265279,0.17,PASS,"3*R_max = 0.0002653 (R_max = 8.843e-05 at g_B=1e-05, from base 0.01049 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,3.3e-05,100,freeze_in,0.0314599,0.17,PASS,"3*R_max = 0.03146 (R_max = 0.01049 at g_B=3.3e-05, from base 0.01049 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0001,100,freeze_in,2.65279,0.17,FAIL,"3*R_max = 2.653 (R_max = 0.8843 at g_B=0.0001, from base 0.01049 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0003,100,freeze_in,214.876,0.17,FAIL,"3*R_max = 214.9 (R_max = 71.63 at g_B=0.0003, from base 0.01049 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,300,freeze_in,2.39501e-05,0.17,PASS,"3*R_max = 2.395e-05 (R_max = 7.983e-06 at g_B=1e-05, from base 0.0009468 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,3.3e-05,300,freeze_in,0.0028403,0.17,PASS,"3*R_max = 0.00284 (R_max = 0.0009468 at g_B=3.3e-05, from base 0.0009468 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0001,300,freeze_in,0.239501,0.17,FAIL,"3*R_max = 0.2395 (R_max = 0.07983 at g_B=0.0001, from base 0.0009468 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0003,300,freeze_in,19.3996,0.17,FAIL,"3*R_max = 19.4 (R_max = 6.467 at g_B=0.0003, from base 0.0009468 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,900,freeze_in,7.71706e-06,0.17,PASS,"3*R_max = 7.717e-06 (R_max = 2.572e-06 at g_B=1e-05, from base 0.0003051 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,3.3e-05,900,freeze_in,0.000915183,0.17,PASS,"3*R_max = 0.0009152 (R_max = 0.0003051 at g_B=3.3e-05, from base 0.0003051 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0001,900,freeze_in,0.0771706,0.17,PASS,"3*R_max = 0.07717 (R_max = 0.02572 at g_B=0.0001, from base 0.0003051 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0003,900,freeze_in,6.25082,0.17,FAIL,"3*R_max = 6.251 (R_max = 2.084 at g_B=0.0003, from base 0.0003051 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,1000,freeze_in,6.97384e-06,0.17,PASS,"3*R_max = 6.974e-06 (R_max = 2.325e-06 at g_B=1e-05, from base 0.0002757 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,3.3e-05,1000,freeze_in,0.000827043,0.17,PASS,"3*R_max = 0.000827 (R_max = 0.0002757 at g_B=3.3e-05, from base 0.0002757 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0001,1000,freeze_in,0.0697384,0.17,PASS,"3*R_max = 0.06974 (R_max = 0.02325 at g_B=0.0001, from base 0.0002757 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0003,1000,freeze_in,5.64881,0.17,FAIL,"3*R_max = 5.649 (R_max = 1.883 at g_B=0.0003, from base 0.0002757 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,2000,freeze_in,3.05613e-06,0.17,PASS,"3*R_max = 3.056e-06 (R_max = 1.019e-06 at g_B=1e-05, from base 0.0001208 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,3.3e-05,2000,freeze_in,0.000362433,0.17,PASS,"3*R_max = 0.0003624 (R_max = 0.0001208 at g_B=3.3e-05, from base 0.0001208 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0001,2000,freeze_in,0.0305613,0.17,PASS,"3*R_max = 0.03056 (R_max = 0.01019 at g_B=0.0001, from base 0.0001208 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,0.0003,2000,freeze_in,2.47547,0.17,FAIL,"3*R_max = 2.475 (R_max = 0.8252 at g_B=0.0003, from base 0.0001208 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,1e-05,300,freeze_in,3.4261e-05,0.17,PASS,"3*R_max = 3.426e-05 (R_max = 1.142e-05 at g_B=1e-05, from base 0.001354 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,3.3e-05,300,freeze_in,0.00406308,0.17,PASS,"3*R_max = 0.004063 (R_max = 0.001354 at g_B=3.3e-05, from base 0.001354 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0001,300,freeze_in,0.34261,0.17,FAIL,"3*R_max = 0.3426 (R_max = 0.1142 at g_B=0.0001, from base 0.001354 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0003,300,freeze_in,27.7514,0.17,FAIL,"3*R_max = 27.75 (R_max = 9.25 at g_B=0.0003, from base 0.001354 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,1e-05,900,freeze_in,7.90531e-06,0.17,PASS,"3*R_max = 7.905e-06 (R_max = 2.635e-06 at g_B=1e-05, from base 0.0003125 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,3.3e-05,900,freeze_in,0.000937507,0.17,PASS,"3*R_max = 0.0009375 (R_max = 0.0003125 at g_B=3.3e-05, from base 0.0003125 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0001,900,freeze_in,0.0790531,0.17,PASS,"3*R_max = 0.07905 (R_max = 0.02635 at g_B=0.0001, from base 0.0003125 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0003,900,freeze_in,6.4033,0.17,FAIL,"3*R_max = 6.403 (R_max = 2.134 at g_B=0.0003, from base 0.0003125 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,1e-05,1000,freeze_in,7.12513e-06,0.17,PASS,"3*R_max = 7.125e-06 (R_max = 2.375e-06 at g_B=1e-05, from base 0.0002817 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,3.3e-05,1000,freeze_in,0.000844985,0.17,PASS,"3*R_max = 0.000845 (R_max = 0.0002817 at g_B=3.3e-05, from base 0.0002817 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0001,1000,freeze_in,0.0712513,0.17,PASS,"3*R_max = 0.07125 (R_max = 0.02375 at g_B=0.0001, from base 0.0002817 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0003,1000,freeze_in,5.77136,0.17,FAIL,"3*R_max = 5.771 (R_max = 1.924 at g_B=0.0003, from base 0.0002817 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,1e-05,2000,freeze_in,3.07911e-06,0.17,PASS,"3*R_max = 3.079e-06 (R_max = 1.026e-06 at g_B=1e-05, from base 0.0001217 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,3.3e-05,2000,freeze_in,0.000365158,0.17,PASS,"3*R_max = 0.0003652 (R_max = 0.0001217 at g_B=3.3e-05, from base 0.0001217 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0001,2000,freeze_in,0.0307911,0.17,PASS,"3*R_max = 0.03079 (R_max = 0.01026 at g_B=0.0001, from base 0.0001217 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,500,0.0003,2000,freeze_in,2.49408,0.17,FAIL,"3*R_max = 2.494 (R_max = 0.8314 at g_B=0.0003, from base 0.0001217 at g_B=3.3e-5 scaled by (g_B/3.3e-5)^4)"
+,200,1e-05,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,200,3.3e-05,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,200,0.0001,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,200,0.0003,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,1e-05,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,3.3e-05,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,0.0001,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,0.0003,50,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,1e-05,100,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,3.3e-05,100,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,0.0001,100,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,500,0.0003,100,freeze_in,,0.17,NOT EVALUATED,"M_N < m_B/2: on-shell Z' resonance, R unreliable (RHNWidth boundary note)"
+,,,50,lifetime,92169.5,1,NOT EVALUATED,"tau = 9.217e+04 s; lifetime argument applies only at M_N >= 1 GeV, the 50 MeV-1 GeV window is covered by the freeze-in gate"
+,,,100,lifetime,5760.6,1,NOT EVALUATED,"tau = 5761 s; lifetime argument applies only at M_N >= 1 GeV, the 50 MeV-1 GeV window is covered by the freeze-in gate"
+,,,300,lifetime,71.1185,1,NOT EVALUATED,"tau = 71.12 s; lifetime argument applies only at M_N >= 1 GeV, the 50 MeV-1 GeV window is covered by the freeze-in gate"
+,,,900,lifetime,0.878006,1,NOT EVALUATED,"tau = 0.878 s; lifetime argument applies only at M_N >= 1 GeV, the 50 MeV-1 GeV window is covered by the freeze-in gate"
+,,,1000,lifetime,0.57606,1,PASS,tau = 0.5761 s < 1 s; decays before BBN
+,,,2000,lifetime,0.0360037,1,PASS,tau = 0.036 s < 1 s; decays before BBN
+,10,1e-05,,CEvNS_shift,0.0168526,0.038,PREDICTION,below 3 sigma level (1.33 sigma at benchmark exposure)
+,10,3.3e-05,,CEvNS_shift,0.183525,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,10,0.0001,,CEvNS_shift,1.68526,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,10,0.0003,,CEvNS_shift,15.1673,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,50,1e-05,,CEvNS_shift,0.00876336,0.038,PREDICTION,below 3 sigma level (0.69 sigma at benchmark exposure)
+,50,3.3e-05,,CEvNS_shift,0.0954329,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,50,0.0001,,CEvNS_shift,0.876336,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,50,0.0003,,CEvNS_shift,7.88702,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,100,1e-05,,CEvNS_shift,0.00350534,0.038,PREDICTION,below 3 sigma level (0.28 sigma at benchmark exposure)
+,100,3.3e-05,,CEvNS_shift,0.0381732,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,100,0.0001,,CEvNS_shift,0.350534,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,100,0.0003,,CEvNS_shift,3.15481,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,200,1e-05,,CEvNS_shift,0.00103098,0.038,PREDICTION,below 3 sigma level (0.08 sigma at benchmark exposure)
+,200,3.3e-05,,CEvNS_shift,0.0112274,0.038,PREDICTION,below 3 sigma level (0.89 sigma at benchmark exposure)
+,200,0.0001,,CEvNS_shift,0.103098,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,200,0.0003,,CEvNS_shift,0.927885,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,500,1e-05,,CEvNS_shift,0.000173532,0.038,PREDICTION,below 3 sigma level (0.01 sigma at benchmark exposure)
+,500,3.3e-05,,CEvNS_shift,0.00188976,0.038,PREDICTION,below 3 sigma level (0.15 sigma at benchmark exposure)
+,500,0.0001,,CEvNS_shift,0.0173532,0.038,PREDICTION,below 3 sigma level (1.37 sigma at benchmark exposure)
+,500,0.0003,,CEvNS_shift,0.156179,0.038,PREDICTION,reaches 3 sigma at benchmark exposure (6233 events)
+,10,1e-05,,tilt_ratio,0.0280246,,PREDICTION,"delta(1 keV) = 0.127978, delta(50 keV) = 0.003587 (Q_W^2-weighted CsI)"
+,10,3.3e-05,,tilt_ratio,0.0280246,,PREDICTION,"delta(1 keV) = 1.393681, delta(50 keV) = 0.039057 (Q_W^2-weighted CsI)"
+,10,0.0001,,tilt_ratio,0.0280246,,PREDICTION,"delta(1 keV) = 12.797808, delta(50 keV) = 0.358653 (Q_W^2-weighted CsI)"
+,10,0.0003,,tilt_ratio,0.0280246,,PREDICTION,"delta(1 keV) = 115.180273, delta(50 keV) = 3.227880 (Q_W^2-weighted CsI)"
+,50,1e-05,,tilt_ratio,0.187607,,PREDICTION,"delta(1 keV) = 0.015977, delta(50 keV) = 0.002997 (Q_W^2-weighted CsI)"
+,50,3.3e-05,,tilt_ratio,0.187607,,PREDICTION,"delta(1 keV) = 0.173992, delta(50 keV) = 0.032642 (Q_W^2-weighted CsI)"
+,50,0.0001,,tilt_ratio,0.187607,,PREDICTION,"delta(1 keV) = 1.597720, delta(50 keV) = 0.299744 (Q_W^2-weighted CsI)"
+,50,0.0003,,tilt_ratio,0.187607,,PREDICTION,"delta(1 keV) = 14.379478, delta(50 keV) = 2.697694 (Q_W^2-weighted CsI)"
+,100,1e-05,,tilt_ratio,0.463043,,PREDICTION,"delta(1 keV) = 0.004278, delta(50 keV) = 0.001981 (Q_W^2-weighted CsI)"
+,100,3.3e-05,,tilt_ratio,0.463043,,PREDICTION,"delta(1 keV) = 0.046587, delta(50 keV) = 0.021572 (Q_W^2-weighted CsI)"
+,100,0.0001,,tilt_ratio,0.463043,,PREDICTION,"delta(1 keV) = 0.427795, delta(50 keV) = 0.198088 (Q_W^2-weighted CsI)"
+,100,0.0003,,tilt_ratio,0.463043,,PREDICTION,"delta(1 keV) = 3.850157, delta(50 keV) = 1.782789 (Q_W^2-weighted CsI)"
+,200,1e-05,,tilt_ratio,0.772083,,PREDICTION,"delta(1 keV) = 0.001089, delta(50 keV) = 0.000841 (Q_W^2-weighted CsI)"
+,200,3.3e-05,,tilt_ratio,0.772083,,PREDICTION,"delta(1 keV) = 0.011857, delta(50 keV) = 0.009155 (Q_W^2-weighted CsI)"
+,200,0.0001,,tilt_ratio,0.772083,,PREDICTION,"delta(1 keV) = 0.108882, delta(50 keV) = 0.084066 (Q_W^2-weighted CsI)"
+,200,0.0003,,tilt_ratio,0.772083,,PREDICTION,"delta(1 keV) = 0.979937, delta(50 keV) = 0.756593 (Q_W^2-weighted CsI)"
+,500,1e-05,,tilt_ratio,0.954675,,PREDICTION,"delta(1 keV) = 0.000175, delta(50 keV) = 0.000167 (Q_W^2-weighted CsI)"
+,500,3.3e-05,,tilt_ratio,0.954675,,PREDICTION,"delta(1 keV) = 0.001907, delta(50 keV) = 0.001820 (Q_W^2-weighted CsI)"
+,500,0.0001,,tilt_ratio,0.954675,,PREDICTION,"delta(1 keV) = 0.017510, delta(50 keV) = 0.016716 (Q_W^2-weighted CsI)"
+,500,0.0003,,tilt_ratio,0.954675,,PREDICTION,"delta(1 keV) = 0.157588, delta(50 keV) = 0.150445 (Q_W^2-weighted CsI)"
+0.27,100,3.3e-05,100,Tremaine_Gunn,,0.13 keV,NOT EVALUATED,"applies only to a fermionic dark-matter candidate mass, not to M_N"
+0.27,100,3.3e-05,100,perturbativity,,12.6,NOT EVALUATED,"the scan introduces no Yukawa coupling (y^2 <= 4*pi = 12.6, Constants)"

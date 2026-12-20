@@ -1,0 +1,352 @@
+{
+ "Holmberg II": {
+  "main": {
+   "dec": 70.71992,
+   "mag": 11.1,
+   "magfilt": "11.10",
+   "name": "Holmberg II",
+   "ra": 124.77006,
+   "vel": 157.0
+  }
+ },
+ "IC 0010": {
+  "main": {
+   "dec": 59.30385,
+   "mag": 11.8,
+   "magfilt": "11.8B",
+   "name": "IC 0010",
+   "ra": 5.07205,
+   "vel": -348.0
+  }
+ },
+ "IC 0342": {
+  "main": {
+   "dec": 68.09637,
+   "mag": 9.1,
+   "magfilt": "9.10",
+   "name": "IC 0342",
+   "ra": 56.70209,
+   "vel": 31.0
+  }
+ },
+ "IC 1613": {
+  "main": {
+   "dec": 2.11772,
+   "mag": 9.88,
+   "magfilt": "9.88",
+   "name": "IC 1613",
+   "ra": 16.19917,
+   "vel": -234.0
+  }
+ },
+ "IC 4182": {
+  "main": {
+   "dec": 37.60361,
+   "mag": 13.0,
+   "magfilt": "13.0",
+   "name": "IC 4182",
+   "ra": 196.45292,
+   "vel": 321.0
+  }
+ },
+ "LMC": {
+  "main": {
+   "dec": -69.75611,
+   "mag": 0.9,
+   "magfilt": "0.9",
+   "name": "Large Magellanic Cloud",
+   "ra": 80.89417,
+   "vel": 278.0
+  }
+ },
+ "Leo A": {
+  "main": {
+   "dec": 30.74639,
+   "mag": 12.92,
+   "magfilt": "12.92",
+   "name": "Leo III",
+   "ra": 149.86,
+   "vel": 20.0
+  }
+ },
+ "MESSIER 031": {
+  "main": {
+   "dec": 41.26906,
+   "mag": 4.36,
+   "magfilt": "4.36",
+   "name": "MESSIER 031",
+   "ra": 10.68479,
+   "vel": -297.0
+  }
+ },
+ "MESSIER 033": {
+  "main": {
+   "dec": 30.66022,
+   "mag": 6.27,
+   "magfilt": "6.27",
+   "name": "MESSIER 033",
+   "ra": 23.46204,
+   "vel": -179.0
+  }
+ },
+ "MESSIER 081": {
+  "main": {
+   "dec": 69.06529,
+   "mag": 7.89,
+   "magfilt": "7.89",
+   "name": "MESSIER 081",
+   "ra": 148.88822,
+   "vel": -39.0
+  }
+ },
+ "MESSIER 083": {
+  "main": {
+   "dec": -29.86542,
+   "mag": 8.2,
+   "magfilt": "8.20",
+   "name": "MESSIER 083",
+   "ra": 204.25396,
+   "vel": 513.0
+  }
+ },
+ "MESSIER 095": {
+  "main": {
+   "dec": 11.70374,
+   "mag": 11.4,
+   "magfilt": "11.4g",
+   "name": "MESSIER 095",
+   "ra": 160.9906,
+   "vel": 779.0
+  }
+ },
+ "MESSIER 101": {
+  "main": {
+   "dec": 54.34895,
+   "mag": 8.31,
+   "magfilt": "8.31",
+   "name": "MESSIER 101",
+   "ra": 210.80227,
+   "vel": 241.0
+  }
+ },
+ "MESSIER 106": {
+  "main": {
+   "dec": 47.30397,
+   "mag": 8.41,
+   "magfilt": "8.41V",
+   "name": "MESSIER 106",
+   "ra": 184.7396,
+   "vel": 461.0
+  }
+ },
+ "NGC 0055": {
+  "main": {
+   "dec": -39.19657,
+   "mag": 8.84,
+   "magfilt": "8.84",
+   "name": "NGC 0055",
+   "ra": 3.72335,
+   "vel": 131.0
+  }
+ },
+ "NGC 0247": {
+  "main": {
+   "dec": -20.76019,
+   "mag": 9.86,
+   "magfilt": "9.86",
+   "name": "NGC 0247",
+   "ra": 11.7853,
+   "vel": 174.0
+  }
+ },
+ "NGC 0300": {
+  "main": {
+   "dec": -37.68421,
+   "mag": 8.95,
+   "magfilt": "8.95",
+   "name": "NGC 0300",
+   "ra": 13.7227,
+   "vel": 147.0
+  }
+ },
+ "NGC 1313": {
+  "main": {
+   "dec": -66.49825,
+   "mag": 9.2,
+   "magfilt": "9.2",
+   "name": "NGC 1313",
+   "ra": 49.56688,
+   "vel": 470.0
+  }
+ },
+ "NGC 2366": {
+  "main": {
+   "dec": 69.21497,
+   "mag": 11.43,
+   "magfilt": "11.43",
+   "name": "NGC 2366",
+   "ra": 112.22542,
+   "vel": 103.0
+  }
+ },
+ "NGC 2403": {
+  "main": {
+   "dec": 65.60268,
+   "mag": 8.11,
+   "magfilt": "8.11B",
+   "name": "NGC 2403",
+   "ra": 114.21374,
+   "vel": 133.0
+  }
+ },
+ "NGC 3109": {
+  "main": {
+   "dec": -26.15958,
+   "mag": 10.39,
+   "magfilt": "10.39",
+   "name": "NGC 3109",
+   "ra": 150.77867,
+   "vel": 403.0
+  }
+ },
+ "NGC 3621": {
+  "main": {
+   "dec": -32.81381,
+   "mag": 10.18,
+   "magfilt": "10.18",
+   "name": "NGC 3621",
+   "ra": 169.5688,
+   "vel": 720.0
+  }
+ },
+ "NGC 4395": {
+  "main": {
+   "dec": 33.54686,
+   "mag": 10.64,
+   "magfilt": "10.64",
+   "name": "NGC 4395",
+   "ra": 186.45358,
+   "vel": 319.0
+  }
+ },
+ "NGC 5128": {
+  "main": {
+   "dec": -43.01911,
+   "mag": 7.84,
+   "magfilt": "7.84",
+   "name": "NGC 5128",
+   "ra": 201.36506,
+   "vel": 547.0
+  }
+ },
+ "NGC 5253": {
+  "main": {
+   "dec": -31.6401,
+   "mag": 10.87,
+   "magfilt": "10.87",
+   "name": "NGC 5253",
+   "ra": 204.98315,
+   "vel": 407.0
+  }
+ },
+ "NGC 6822": {
+  "main": {
+   "dec": -14.80333,
+   "mag": 9.31,
+   "magfilt": "9.31",
+   "name": "NGC 6822",
+   "ra": 296.24042,
+   "vel": -55.0
+  }
+ },
+ "NGC 7793": {
+  "main": {
+   "dec": -32.59099,
+   "mag": 9.98,
+   "magfilt": "9.98",
+   "name": "NGC 7793",
+   "ra": 359.45721,
+   "vel": 225.0
+  }
+ },
+ "PegDIG": {
+  "main": {
+   "dec": 14.74306,
+   "mag": 13.21,
+   "magfilt": "13.21",
+   "name": "Pegasus Dwarf",
+   "ra": 352.15125,
+   "vel": -183.0
+  }
+ },
+ "Pegasus Dwarf Spheroidal": {
+  "main": {
+   "dec": 24.5825,
+   "mag": 14.17,
+   "magfilt": "14.17",
+   "name": "Andromeda VI",
+   "ra": 357.94292,
+   "vel": -341.0
+  }
+ },
+ "SMC": {
+  "main": {
+   "dec": -72.82861,
+   "mag": 2.7,
+   "magfilt": "2.7",
+   "name": "Small Magellanic Cloud",
+   "ra": 13.18667,
+   "vel": 146.0
+  }
+ },
+ "Sextans A": {
+  "main": {
+   "dec": -4.69283,
+   "mag": 11.86,
+   "magfilt": "11.86",
+   "name": "Sextans A",
+   "ra": 152.75333,
+   "vel": 324.0
+  }
+ },
+ "Sextans B": {
+  "main": {
+   "dec": 5.33222,
+   "mag": 11.85,
+   "magfilt": "11.85",
+   "name": "Sextans B",
+   "ra": 150.00042,
+   "vel": 301.0
+  }
+ },
+ "UGC 08091": {
+  "main": {
+   "dec": 14.21739,
+   "mag": 14.68,
+   "magfilt": "14.68",
+   "name": "UGC 08091",
+   "ra": 194.66845,
+   "vel": 214.0
+  }
+ },
+ "UGC 09128": {
+  "main": {
+   "dec": 23.05501,
+   "mag": 14.38,
+   "magfilt": "14.38",
+   "name": "UGC 09128",
+   "ra": 213.98478,
+   "vel": 153.0
+  }
+ },
+ "WLM": {
+  "main": {
+   "dec": -15.46108,
+   "mag": 11.03,
+   "magfilt": "11.03",
+   "name": "WLM",
+   "ra": 0.49236,
+   "vel": -130.0
+  }
+ }
+}

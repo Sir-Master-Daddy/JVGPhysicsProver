@@ -1,0 +1,695 @@
+{
+ "rows": [
+  {
+   "i": 0,
+   "M": 5e-05,
+   "point": "p021",
+   "rho_c": 133.3521,
+   "range_kpc": 7.877263004737525,
+   "isolated": true,
+   "beta_lim": 104.82711118179961,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 86.95,
+   "row_cap": 86.96,
+   "gas_star": 1735.4839512053493,
+   "llr_per_signal": -1.710561026140256e-39,
+   "dwarf_per_signal": 0.00508263056614859,
+   "llr_at_cap": -1.487346327565123e-37,
+   "dwarf_at_cap": 0.44193874357052626,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m00"
+  },
+  {
+   "i": 1,
+   "M": 6.25e-05,
+   "point": "p050",
+   "rho_c": 133.3521,
+   "range_kpc": 9.846578755921907,
+   "isolated": true,
+   "beta_lim": 33.06815828781213,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 12.59,
+   "row_cap": 12.6,
+   "gas_star": 1138.6079563545266,
+   "llr_per_signal": -4.164179192536774e-32,
+   "dwarf_per_signal": 0.03487040197240596,
+   "llr_at_cap": -5.24344580648722e-31,
+   "dwarf_at_cap": 0.4390806796221247,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m01"
+  },
+  {
+   "i": 2,
+   "M": 7.5e-05,
+   "point": "p079",
+   "rho_c": 133.3521,
+   "range_kpc": 11.815894507106288,
+   "isolated": true,
+   "beta_lim": 15.050528253284423,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 3.525,
+   "row_cap": 3.526,
+   "gas_star": 808.3266637645655,
+   "llr_per_signal": -3.37128613568335e-27,
+   "dwarf_per_signal": 0.12340068011897862,
+   "llr_at_cap": -1.1886274633449205e-26,
+   "dwarf_at_cap": 0.4350785767851426,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m02"
+  },
+  {
+   "i": 3,
+   "M": 8.75e-05,
+   "point": "p108",
+   "rho_c": 133.3521,
+   "range_kpc": 13.785210258290666,
+   "isolated": true,
+   "beta_lim": 8.482563831161613,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 1.44,
+   "row_cap": 1.441,
+   "gas_star": 605.8663732427735,
+   "llr_per_signal": -1.0514952488170023e-23,
+   "dwarf_per_signal": 0.2985016481330084,
+   "llr_at_cap": -1.515080124877551e-23,
+   "dwarf_at_cap": 0.43010552338522406,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m03"
+  },
+  {
+   "i": 4,
+   "M": 0.0001,
+   "point": "p137",
+   "rho_c": 133.3521,
+   "range_kpc": 15.75452600947505,
+   "isolated": true,
+   "beta_lim": 5.478517589438121,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.7463,
+   "row_cap": 0.7464,
+   "gas_star": 472.47779877511596,
+   "llr_per_signal": -4.298250640720522e-21,
+   "dwarf_per_signal": 0.5685539989752633,
+   "llr_at_cap": -3.2079761192316436e-21,
+   "dwarf_at_cap": 0.4243372021926931,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m04"
+  },
+  {
+   "i": 5,
+   "M": 0.0001125,
+   "point": "p166",
+   "rho_c": 133.3521,
+   "range_kpc": 17.72384176065943,
+   "isolated": true,
+   "beta_lim": 3.8813097074116487,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.4529,
+   "row_cap": 0.453,
+   "gas_star": 379.7557701459996,
+   "llr_per_signal": -4.543753226509951e-19,
+   "dwarf_per_signal": 0.9227805611859368,
+   "llr_at_cap": -2.0579058755852724e-19,
+   "dwarf_at_cap": 0.4179354476517268,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m05"
+  },
+  {
+   "i": 6,
+   "M": 0.000125,
+   "point": "p195",
+   "rho_c": 133.3521,
+   "range_kpc": 19.693157511843815,
+   "isolated": true,
+   "beta_lim": 2.93707566855331,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.307,
+   "row_cap": 0.3071,
+   "gas_star": 312.57470728646297,
+   "llr_per_signal": -1.8667789071014105e-17,
+   "dwarf_per_signal": 1.338550869316973,
+   "llr_at_cap": -5.732571555201714e-18,
+   "dwarf_at_cap": 0.4110469970196723,
+   "bindings": [
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m06"
+  },
+  {
+   "i": 7,
+   "M": 0.0001375,
+   "point": "p224",
+   "rho_c": 133.3521,
+   "range_kpc": 21.662473263028193,
+   "isolated": true,
+   "beta_lim": 2.3335014889121846,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.2256,
+   "row_cap": 0.2257,
+   "gas_star": 262.2657846962592,
+   "llr_per_signal": -3.8617172819098295e-16,
+   "dwarf_per_signal": 1.7891643892295972,
+   "llr_at_cap": -8.715642421074906e-17,
+   "dwarf_at_cap": 0.4038026585243472,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m07"
+  },
+  {
+   "i": 8,
+   "M": 0.00015,
+   "point": "p253",
+   "rho_c": 133.3521,
+   "range_kpc": 23.631789014212575,
+   "isolated": true,
+   "beta_lim": 1.9240018503807736,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.1761,
+   "row_cap": 0.1762,
+   "gas_star": 223.56410817210866,
+   "llr_per_signal": -4.779225146037772e-15,
+   "dwarf_per_signal": 2.2493589922625983,
+   "llr_at_cap": -8.420653521555504e-16,
+   "dwarf_at_cap": 0.3963209964096739,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM outer"
+   ],
+   "theorem": "MapHeadline.row_m08"
+  },
+  {
+   "i": 9,
+   "M": 0.0001625,
+   "point": "p282",
+   "rho_c": 133.3521,
+   "range_kpc": 25.601104765396954,
+   "isolated": true,
+   "beta_lim": 1.632897654448733,
+   "binding": "dwarfs WLM outer",
+   "signal_lo": 0.144,
+   "row_cap": 0.1441,
+   "gas_star": 193.11842255475094,
+   "llr_per_signal": -3.98658687398314e-14,
+   "dwarf_per_signal": 2.6982487448448738,
+   "llr_at_cap": -5.743050144295054e-15,
+   "dwarf_at_cap": 0.38870789307402004,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM outer",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m09"
+  },
+  {
+   "i": 10,
+   "M": 0.000175,
+   "point": "p311",
+   "rho_c": 133.3521,
+   "range_kpc": 27.570420516581333,
+   "isolated": true,
+   "beta_lim": 1.4136819376578036,
+   "binding": "dwarfs WLM r_h",
+   "signal_lo": 0.1213,
+   "row_cap": 0.1214,
+   "gas_star": 168.71113079506566,
+   "llr_per_signal": -2.440342965216396e-13,
+   "dwarf_per_signal": 3.1203237946193565,
+   "llr_at_cap": -2.961738568348472e-14,
+   "dwarf_at_cap": 0.3787001851782793,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m10"
+  },
+  {
+   "i": 11,
+   "M": 0.0001875,
+   "point": "p338",
+   "rho_c": 74.9894,
+   "range_kpc": 39.42821602698982,
+   "isolated": true,
+   "beta_lim": 1.300797828513507,
+   "binding": "dwarfs WLM r_h",
+   "signal_lo": 0.07936,
+   "row_cap": 0.07937,
+   "gas_star": 148.82610733446415,
+   "llr_per_signal": -5.066545632218882e-13,
+   "dwarf_per_signal": 4.684158396761751,
+   "llr_at_cap": -4.021184337040865e-14,
+   "dwarf_at_cap": 0.3717693620974588,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m11"
+  },
+  {
+   "i": 12,
+   "M": 0.0002,
+   "point": "p365",
+   "rho_c": 42.1697,
+   "range_kpc": 56.17584388198438,
+   "isolated": true,
+   "beta_lim": 1.038244825407,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.03276,
+   "row_cap": 0.03277,
+   "gas_star": 132.3975388120642,
+   "llr_per_signal": -1.3467138596868466e-12,
+   "dwarf_per_signal": 8.333733566989242,
+   "llr_at_cap": -4.412314579649145e-14,
+   "dwarf_at_cap": 0.27304281348295123,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m12"
+  },
+  {
+   "i": 13,
+   "M": 0.0002125,
+   "point": "p390",
+   "rho_c": 13.3352,
+   "range_kpc": 107.01430440667241,
+   "isolated": true,
+   "beta_lim": 1.1358747651699714,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.01313,
+   "row_cap": 0.01314,
+   "gas_star": 118.65794456372976,
+   "llr_per_signal": -3.359969680477564e-12,
+   "dwarf_per_signal": 27.116094726379263,
+   "llr_at_cap": -4.4123149037127593e-14,
+   "dwarf_at_cap": 0.3560887754043205,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m13"
+  },
+  {
+   "i": 14,
+   "M": 0.000225,
+   "point": "p415",
+   "rho_c": 4.217,
+   "range_kpc": 206.98106240884246,
+   "isolated": true,
+   "beta_lim": 1.0752485350660617,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.004594,
+   "row_cap": 0.004595,
+   "gas_star": 107.04296039342574,
+   "llr_per_signal": -9.604134223250937e-12,
+   "dwarf_per_signal": 73.99348074141457,
+   "llr_at_cap": -4.412314583115223e-14,
+   "dwarf_at_cap": 0.33993955784208807,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m14"
+  },
+  {
+   "i": 15,
+   "M": 0.0002375,
+   "point": "p439",
+   "rho_c": 1.0,
+   "range_kpc": 521.4468573847331,
+   "isolated": false,
+   "beta_lim": 1.1876175699853964,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.001684,
+   "row_cap": 0.001685,
+   "gas_star": 97.12985486017908,
+   "llr_per_signal": -2.619043283374086e-11,
+   "dwarf_per_signal": 203.9634305875815,
+   "llr_at_cap": -4.412315303267525e-14,
+   "dwarf_at_cap": 0.34361821043642016,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m15"
+  },
+  {
+   "i": 16,
+   "M": 0.00025,
+   "point": "p465",
+   "rho_c": 0.4217,
+   "range_kpc": 1390.7514620583477,
+   "isolated": false,
+   "beta_lim": 1.558840113983101,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.0006661,
+   "row_cap": 0.0006662,
+   "gas_star": 88.59676133090613,
+   "llr_per_signal": -6.623206956248579e-11,
+   "dwarf_per_signal": 369.8402575883601,
+   "llr_at_cap": -4.4123154312271554e-14,
+   "dwarf_at_cap": 0.2463839475990702,
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ],
+   "theorem": "MapHeadline.row_m16"
+  },
+  {
+   "i": 17,
+   "M": 0.0002625,
+   "point": "p493",
+   "rho_c": 0.3162,
+   "range_kpc": 13769.888097610276,
+   "isolated": false,
+   "beta_lim": 10.77278006725961,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.0002873,
+   "row_cap": 0.0002874,
+   "gas_star": 81.19500419025624,
+   "llr_per_signal": -1.53576238569912e-10,
+   "dwarf_per_signal": 686.891245788459,
+   "llr_at_cap": -4.4123127342893846e-14,
+   "dwarf_at_cap": 0.19734686948232721,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m17"
+  },
+  {
+   "i": 18,
+   "M": 0.000275,
+   "point": "p522",
+   "rho_c": 0.3162,
+   "range_kpc": 14425.597054639336,
+   "isolated": false,
+   "beta_lim": 6.05256905855998,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 0.000134,
+   "row_cap": 0.0001341,
+   "gas_star": 74.72991652932869,
+   "llr_per_signal": -3.292635571344211e-10,
+   "dwarf_per_signal": 520.5400655590934,
+   "llr_at_cap": -4.4123148886276727e-14,
+   "dwarf_at_cap": 0.06975526539841014,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m18"
+  },
+  {
+   "i": 19,
+   "M": 0.0002875,
+   "point": "p551",
+   "rho_c": 0.3162,
+   "range_kpc": 15081.306011668396,
+   "isolated": false,
+   "beta_lim": 3.5787123469274156,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 6.696e-05,
+   "row_cap": 6.698e-05,
+   "gas_star": 69.04729213124372,
+   "llr_per_signal": -6.588497297511553e-10,
+   "dwarf_per_signal": 402.71929811574415,
+   "llr_at_cap": -4.4123123716321906e-14,
+   "dwarf_at_cap": 0.02697008530370448,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m19"
+  },
+  {
+   "i": 20,
+   "M": 0.0003,
+   "point": "p580",
+   "rho_c": 0.3162,
+   "range_kpc": 15737.014968697456,
+   "isolated": false,
+   "beta_lim": 2.2126527203223594,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 3.554e-05,
+   "row_cap": 3.555e-05,
+   "gas_star": 64.02365341795777,
+   "llr_per_signal": -1.2412054483075168e-09,
+   "dwarf_per_signal": 317.32954284318873,
+   "llr_at_cap": -4.412315411481439e-14,
+   "dwarf_at_cap": 0.011280630731315184,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m20"
+  },
+  {
+   "i": 21,
+   "M": 0.0003125,
+   "point": "p609",
+   "rho_c": 0.3162,
+   "range_kpc": 16392.723925726517,
+   "isolated": false,
+   "beta_lim": 1.4228774530890782,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 1.989e-05,
+   "row_cap": 1.99e-05,
+   "gas_star": 59.55915247159128,
+   "llr_per_signal": -2.2176677517269847e-09,
+   "dwarf_per_signal": 254.16289069169264,
+   "llr_at_cap": -4.412315076445443e-14,
+   "dwarf_at_cap": 0.005056874518730753,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m21"
+  },
+  {
+   "i": 22,
+   "M": 0.000325,
+   "point": "p638",
+   "rho_c": 0.3162,
+   "range_kpc": 17048.432882755576,
+   "isolated": false,
+   "beta_lim": 0.9473634261438126,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 1.166e-05,
+   "row_cap": 1.167e-05,
+   "gas_star": 55.57231976271666,
+   "llr_per_signal": -3.781229279573861e-09,
+   "dwarf_per_signal": 206.5702791119774,
+   "llr_at_cap": -4.4123152469594255e-14,
+   "dwarf_at_cap": 0.0024104679317334633,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m22"
+  },
+  {
+   "i": 23,
+   "M": 0.0003375,
+   "point": "p667",
+   "rho_c": 0.3162,
+   "range_kpc": 17704.141839784643,
+   "isolated": false,
+   "beta_lim": 0.6505489578087088,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 7.133e-06,
+   "row_cap": 7.134e-06,
+   "gas_star": 51.996129674251044,
+   "llr_per_signal": -6.185010259577545e-09,
+   "dwarf_per_signal": 170.11461925759147,
+   "llr_at_cap": -4.412315317275094e-14,
+   "dwarf_at_cap": 0.0012135781651782737,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m23"
+  },
+  {
+   "i": 24,
+   "M": 0.00035,
+   "point": "p696",
+   "rho_c": 0.3162,
+   "range_kpc": 18359.8507968137,
+   "isolated": false,
+   "beta_lim": 0.4592161091261257,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 4.525e-06,
+   "row_cap": 4.526e-06,
+   "gas_star": 48.77501777869611,
+   "llr_per_signal": -9.749374659149201e-09,
+   "dwarf_per_signal": 141.7695954870447,
+   "llr_at_cap": -4.412315057918396e-14,
+   "dwarf_at_cap": 0.0006416125575146126,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m24"
+  },
+  {
+   "i": 25,
+   "M": 0.0003625,
+   "point": "p725",
+   "rho_c": 0.3162,
+   "range_kpc": 19015.55975384276,
+   "isolated": false,
+   "beta_lim": 0.33226624984207337,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 2.967e-06,
+   "row_cap": 2.968e-06,
+   "gas_star": 45.862595028176806,
+   "llr_per_signal": -1.4867157996964375e-08,
+   "dwarf_per_signal": 119.42985511699614,
+   "llr_at_cap": -4.412313546477017e-14,
+   "dwarf_at_cap": 0.00035444700842898573,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m25"
+  },
+  {
+   "i": 26,
+   "M": 0.000375,
+   "point": "p754",
+   "rho_c": 0.3162,
+   "range_kpc": 19671.26871087182,
+   "isolated": false,
+   "beta_lim": 0.24581659378274567,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 2.004e-06,
+   "row_cap": 2.005e-06,
+   "gas_star": 43.21987834013872,
+   "llr_per_signal": -2.2006623724736824e-08,
+   "dwarf_per_signal": 101.60414159087571,
+   "llr_at_cap": -4.412315023181323e-14,
+   "dwarf_at_cap": 0.00020371570212968895,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m26"
+  },
+  {
+   "i": 27,
+   "M": 0.0003875,
+   "point": "p783",
+   "rho_c": 0.3162,
+   "range_kpc": 20326.977667900883,
+   "isolated": false,
+   "beta_lim": 0.18554735973192785,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 1.391e-06,
+   "row_cap": 1.392e-06,
+   "gas_star": 40.81390820746905,
+   "llr_per_signal": -3.171193446589834e-08,
+   "dwarf_per_signal": 87.21863713269488,
+   "llr_at_cap": -4.412314499490514e-14,
+   "dwarf_at_cap": 0.00012135369971208398,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m27"
+  },
+  {
+   "i": 28,
+   "M": 0.0004,
+   "point": "p812",
+   "rho_c": 0.3162,
+   "range_kpc": 20982.686624929946,
+   "isolated": false,
+   "beta_lim": 0.1426254309632107,
+   "binding": "LLR 2609.15303 EPM21",
+   "signal_lo": 9.892e-07,
+   "row_cap": 9.893e-07,
+   "gas_star": 38.616659234432056,
+   "llr_per_signal": -4.460109310374112e-08,
+   "dwarf_per_signal": 75.48837123689495,
+   "llr_at_cap": -4.412314862664004e-14,
+   "dwarf_at_cap": 7.467943926668269e-05,
+   "bindings": [
+    "LLR 2609.15303 EPM21"
+   ],
+   "theorem": "MapHeadline.row_m28"
+  }
+ ],
+ "regions": [
+  {
+   "name": "llr",
+   "M0": 0.0002,
+   "n": 493,
+   "cap": 0.03277,
+   "theorem": "MapHeadline.region_llr",
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ]
+  },
+  {
+   "name": "llr_next",
+   "M0": 0.0002125,
+   "n": 464,
+   "cap": 0.01314,
+   "theorem": "MapHeadline.region_llr_next",
+   "bindings": [
+    "LLR 2609.15303 EPM21",
+    "dwarfs WLM r_h"
+   ]
+  }
+ ],
+ "zssb": [
+  {
+   "rho_c": 0.3162,
+   "z": 0.001268232177039419,
+   "theorem": "MapHeadline.zssb_0_32"
+  },
+  {
+   "rho_c": 0.4217,
+   "z": 0.1021254109647518,
+   "theorem": "MapHeadline.zssb_0_42"
+  },
+  {
+   "rho_c": 1.0,
+   "z": 0.4697037943612308,
+   "theorem": "MapHeadline.zssb_1_0"
+  },
+  {
+   "rho_c": 4.217,
+   "z": 1.3744572181481076,
+   "theorem": "MapHeadline.zssb_4_22"
+  },
+  {
+   "rho_c": 13.3352,
+   "z": 2.485215685384988,
+   "theorem": "MapHeadline.zssb_13_34"
+  },
+  {
+   "rho_c": 42.1697,
+   "z": 4.115600869816547,
+   "theorem": "MapHeadline.zssb_42_17"
+  },
+  {
+   "rho_c": 74.9894,
+   "z": 5.1976889348848605,
+   "theorem": "MapHeadline.zssb_74_99"
+  },
+  {
+   "rho_c": 133.3521,
+   "z": 6.508671451740824,
+   "theorem": "MapHeadline.zssb_133_35"
+  },
+  {
+   "rho_c": 1000.0,
+   "z": 13.697037943612306,
+   "theorem": "MapHeadline.zssb_1000_0"
+  }
+ ]
+}

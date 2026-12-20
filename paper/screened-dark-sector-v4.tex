@@ -1,0 +1,1189 @@
+\documentclass[prd,amsmath,amssymb,aps,showpacs,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{wasysym}% \leftmoon (Moon symbol)
+
+% ---------------------------------------------------------------------------
+% Provenance tags. Every line of this source that states a number carries one.
+% scripts/check_paper.py fails the build if a number is untagged, if a tagged
+% theorem is missing from the compiled audit, or if a retired number reappears.
+%   \lean{A.b,C.d}  machine-checked in Lean 4 (JVGPhysicsProver)      -> superscript L
+%   \script{x.py}   output of a supplied numerical script             -> superscript N
+%   \cond{A.b}      Lean-checked but conditional on an unfixed input  -> superscript C
+%   \lit            value quoted from the cited literature (needs \cite on the line)
+%   \dead           a retired claim, mentioned only as excluded
+%   \nonum          the line's numerals are labels, not claims
+% v4 (Nov 26, 2026): no benchmark. Every scalar-sector number comes from the
+% allowed-region map by the rules R1-R4 of scripts/gen_map_headline.py.
+% ---------------------------------------------------------------------------
+% The PDF hides the tags; the annotated edition (scripts/tex2md.py) prints them with their theorem or script names.
+\DeclareRobustCommand{\lean}[1]{\unskip}% \unskip: a hidden tag leaves no double space
+\DeclareRobustCommand{\script}[1]{\unskip}
+\DeclareRobustCommand{\cond}[1]{\unskip}
+\makeatletter\newcommand{\lit}{\@ifnextchar\cite{\lit@eat}{}}\def\lit@eat\cite#1{}\makeatother% swallows the provenance copy of a citation
+\newcommand{\dead}{}
+\newcommand{\nonum}{}
+\newcommand{\codedoi}{10.5281/zenodo.25416164}% reserved Zenodo DOI (new version, v4.1)
+\renewcommand{\thesection}{\arabic{section}}% decimal section numbers
+\renewcommand{\thetable}{\arabic{table}}% Arabic table numbers
+
+\begin{document}
+
+\title{Lunar laser ranging constraints and dwarf-galaxy tests of a symmetron-like fifth force,\\ with a $U(1)_{B-L}$ portal}
+
+\author{Jundy Von Gomez}
+\affiliation{Independent researcher, Spring Lake, North Carolina, USA}
+\email{purecarbonlabs@gmail.com}
+\homepage[ORCID: ]{https://orcid.org/0009-0006-4319-4310} \nonum
+
+\date{December 19, 2026}
+
+\begin{abstract}
+This paper maps where a symmetron-like scalar, with coupling scale $M$ and critical density $\rho_c$,
+together with a decoupled $U(1)_{B-L}$ vector, can still exist, and states the surviving region as
+bounds, not as a detection.
+On $841$ solved Milky Way field profiles, twelve tests set one-sided $95\%$ limits on the coupling: \script{benchmark_select.py}
+lunar laser ranging (five ephemeris solutions), Cassini, MaNGA, and gas--star kinematics in three \nonum
+isolated dwarf galaxies. Lunar laser ranging, not Cassini, is the binding Solar System test, because
+the Moon is less screened than the Earth.
+Wherever it binds, $M \geq 2\times10^{-4}\,M_{\mathrm{Pl}}$, the excess pull on unscreened gas at \nonum
+150~kpc is below $3.277\%$ of gravity; this cap also uses the dwarf WLM at neighbouring $\rho_c$, \lean{MapHeadline.region_llr}
+and without WLM the $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ row rises to $3.79\%$. For \lean{MapPoints.sens_nowlm_r3}
+$M \geq 2.125\times10^{-4}\,M_{\mathrm{Pl}}$ the cap is $1.314\%$, unchanged without WLM. \lean{MapHeadline.region_llr_next,MapPoints.sens_nowlm_r4}
+Below $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$, three dwarf galaxies decide provisionally, and the allowed excess rises from $7.93\%$ at \lean{MapHeadline.row_m11_attained}
+$M = 1.875\times10^{-4}\,M_{\mathrm{Pl}}$ to $74.6\%$ at $10^{-4}\,M_{\mathrm{Pl}}$; a Leo~T gas--star \lean{MapHeadline.row_m04_attained}
+offset measured to $\pm0.33$ would close that region. \script{untested_region.py}
+The $B-L$ sector survives in one island, at $(g_B,m_B) = (3.3\times10^{-5},\,100~\mathrm{MeV})$, \lean{FrontierPort.island_passes_SN,CEvNSPort.vev_value}
+where it raises the CsI event rate by $3.0$--$4.0\%$, depending on threshold, \lean{CEvNSRate.csi_rate_3keV,CEvNSRate.csi_rate_20keV}
+and the COHERENT germanium rate by at most $4.3\%$, \script{cevns_rate_check.py}
+within $0.45\sigma$ of the published ratio. \lean{NeutrinoData2026.gemini_island_sigma}
+Lean~4 proves each limit and ratio from the declared solver outputs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The usual way to study a symmetron-like screened scalar is to fix a single benchmark that
+passes Cassini and derive its predictions. That is not safe here: the scalar's own two-body
+force makes the Earth and the Moon fall toward the Sun at different rates, and lunar laser
+ranging (LLR) rules out such a Cassini-allowed benchmark by more than five orders of magnitude \dead
+(Sec.~\ref{sec:excluded}). Nor can a benchmark be chosen without a hand-picked number. With a stated selection rule (largest outer-halo
+signal at any allowed point) the optimum runs off the edge of the parameter grid, into the region
+where every galaxy and star screens itself and no encoded test can see the force \script{benchmark_select.py}
+(Sec.~\ref{sec:untested}); with an added prior on $\beta$ the optimum moves when the prior moves.
+
+The theory studied here has two sectors that answer to different experiments. The scalar sector is a
+symmetron-like field that couples to the trace of matter and screens itself in dense regions; it is
+tested by the Moon's orbit, by spacecraft and by galaxy kinematics. The vector sector is a gauged
+$U(1)_{B-L}$ boson, decoupled from the scalar, that acts on neutrinos and nuclei; it is tested by
+neutrino scattering, beam dumps and supernovae. Neither sector constrains the other, so each gets its
+own allowed region and its own decisive measurements, and together they form a roadmap for the theory.
+
+This paper therefore reports the allowed region on a stated grid, under stated mass models, instead of a point. Each claim
+below is either a bound that holds at every point of a stated part of the map, or a
+ratio that holds at each point independently of the coupling. Both are machine-checked.
+The model is the standard symmetron~\cite{hinterbichler2010}; nothing here modifies it. What is new is how it is
+tested. The claims original to this work are:
+(i) the LLR test of a galactic-scale symmetron through the different screening charges of a
+partially screened Earth and Moon, which binds more strongly than Cassini (Sec.~\ref{sec:constraints});
+(ii) the allowed-region map itself, built with one stated likelihood rule and re-proved point by
+point in Lean (Sec.~\ref{sec:map});
+(iii) the coupling-free links between the outer-halo excess, the LLR signal and the gas--star offset in
+isolated dwarfs, which make the three observables test one another (Sec.~\ref{sec:links});
+(iv) the identification of the untested low-$M$ region and the data that can close it (Sec.~\ref{sec:untested});
+(v) the CE$\nu$NS recoil-tilt curve at the surviving $B-L$ island~\cite{cadeddu2021,billard2018}
+(Sec.~\ref{sec:cevns}); and (vi) a list of tempting conclusions that the model's own
+mathematics or the data rule out, each with the calculation that forces it (Sec.~\ref{sec:excluded}).
+
+Section~\ref{sec:model} fixes the model and the screening logic; Sections~\ref{sec:constraints}--\ref{sec:untested}
+build and read the map; Section~\ref{sec:cevns} is the vector portal; Section~\ref{sec:early} gives the
+symmetry-breaking redshift; Section~\ref{sec:puzzles} lists what the scalar does not explain;
+Sections~\ref{sec:excluded}--\ref{sec:verification} give what the model rules out, the decision table and the scope of
+the verification.
+
+\section{The model and the screening logic}
+\label{sec:model}
+
+The action contains gravity, the scalar $\phi$, and the $B-L$ vector $B_\mu$:
+\begin{equation}
+\begin{split}
+S = \int d^4x \sqrt{-g} \Big[ &\frac{R}{16\pi G} - \rho_\Lambda \nonum
+- \frac{1}{2}(\partial\phi)^2 - V(\phi)
+- \frac{1}{4}B_{\mu\nu}B^{\mu\nu} - \frac{1}{2}m_B^2 B_\mu B^\mu  \\
+&+ g_B B_\mu J^\mu_{B-L} + \mathcal{L}_m(\psi_i, \tilde g_{\mu\nu}) \Big], \nonum
+\end{split}
+\label{eq:action}
+\end{equation}
+with $V(\phi) = -\tfrac{1}{2}\mu^2\phi^2 + \tfrac{1}{4}\lambda\phi^4$, \nonum
+$\tilde g_{\mu\nu} = A^2(\phi)g_{\mu\nu}$ and $A(\phi) = 1 + \phi^2/2M^2$.\footnote{The conformal coupling acts through the trace of the matter stress tensor. \nonum
+The Maxwell stress tensor has trace $(1-n/4)F_{ab}F^{ab}$ in $n$ dimensions, zero for $n=4$, \lean{PhotonHelicity.maxwell_trace,PhotonHelicity.maxwell_traceless_minkowski}
+so $\phi$ has no tree-level coupling to free electromagnetic fields; the same holds for every Yang--Mills field. \lean{MatterCoupling.yangMills_traceless_4d}
+For a Dirac fermion on shell the trace is $m\bar\psi\psi$, so at tree level $\phi$ couples to each fermion in proportion to its mass and not at all to a massless one. \lean{MatterCoupling.diracTrace_onshell,MatterCoupling.dirac_massless_traceless}
+A stable body at rest has zero net internal stress~\cite{laue1911}; for any such body the integrated trace is minus its rest energy, whatever it is made of. \lean{NucleonCoupling.bodyTrace_vonLaue}
+So nucleons couple through their full mass, including the part the QCD trace anomaly supplies, and the coupling does not depend on composition. \lean{NucleonCoupling.composition_independent}
+The anomaly itself is not formalized here.} In cold matter of density $\rho$, whose stress tensor has trace $-\rho$, \lean{TraceCoupling.dust_trace,TraceCoupling.veff_from_trace}
+\begin{equation}
+V_{\mathrm{eff}}(\phi) = \frac{1}{2}\left(\frac{\rho}{M^2} - \mu^2\right)\phi^2
++ \frac{1}{4}\lambda\phi^4 ,
+\label{eq:veff}
+\end{equation}
+so the field is pinned at $\phi=0$ wherever $\rho > \rho_c \equiv \mu^2 M^2$, \lean{ScreenedScalar.Veff_screened_min}
+and rolls to $\phi_0 = \pm(\mu/\sqrt{\lambda})[1-\rho/\rho_c]^{1/2}$ where $\rho < \rho_c$; \lean{ScreenedScalar.Veff_perfect_square,ScreenedScalar.Veff_min}
+this follows from the exact identity $V_{\mathrm{eff}}(\phi)-V_{\mathrm{eff}}(\phi_0)=\tfrac{\lambda}{4}(\phi^2-\phi_0^2)^2$, \lean{ScreenedScalar.Veff_perfect_square}
+and $\rho_c = \mu^2 M^2$ holds exactly, with no factor of two. The coupling is \lean{ScreenedScalar.quadratic_coeff_zero_iff}
+$\beta \equiv M_{\mathrm{Pl}}\phi_0/M^2$ (reduced Planck mass). \nonum
+Linearized about $\phi_0$, a point mass sources $\delta\phi \propto e^{-mr}/r$, and the scalar force on an unscreened body is $2\beta^2(1+mr)e^{-mr}$ times Newtonian gravity, so $2\beta^2$ within the Compton wavelength. \lean{ForceLaw.yukawa_solves,ForceLaw.yukawa_ratio,ForceLaw.matches_paper}
+Three parameters remain, $M$, $\rho_c$ and $\beta$;
+the Compton wavelength $\mu^{-1}$ follows from $M$ and $\rho_c$.
+
+I solve the radial field equation
+\begin{equation}
+\phi'' + \frac{2}{r}\phi' =
+\left(\frac{\rho(r)}{M^2} - \mu^2\right)\phi + \lambda\phi^3
+\label{eq:radial}
+\end{equation}
+on a Milky Way mass model (NFW halo of $10^{12}\,M_\odot$ with $c=12$, plus a $10^{10}\,M_\odot$ Hernquist bulge), \script{cassini_window.py}
+and define $F(r)$ as the ratio of the fifth-force to the Newtonian acceleration on an unscreened
+tracer at unit coupling. A tracer of screening charge $Q$ feels $\beta^2F(r)\,Q$. Near a compact source of
+charge $Q_s$, in a region where the background field is $\psi\phi_0$ and well within the range,
+$F = 2\psi^2Q_s$; this is the factor $2$ of the point-mass force above and of the two-body law in
+Sec.~\ref{sec:constraints}, and $Q_*$ in Sec.~\ref{sec:links} is a tracer charge in the same sense. Compact bodies screen
+themselves: the charge $Q$ follows from solving the field inside the body (Sun an $n=3$ polytrope, uniform
+Earth and Moon), and it grows toward one as $M$ grows, since the screening parameter is \nonum
+$\kappa^2 = 6\Phi\,M_{\mathrm{Pl}}^2/M^2$ with $\Phi$ the surface potential. \nonum
+For a uniform sphere, matching the interior solution $\propto\sinh(\kappa r/R)/r$ to the exterior gives $Q = (3/\kappa^2)(1-\tanh\kappa/\kappa)$ (Appendix~\ref{app:charge}), \lean{Screening.interior_solves,Screening.charge_from_matching}
+which lies strictly between 0 and 1 and falls as $\kappa$ rises. \lean{Screening.Q_pos,Screening.Q_lt_one,Screening.Q_strictAnti}
+The same solver, applied to isolated NFW halos, gives the field in the MaNGA host galaxies and in the dwarfs.
+A second solver that shares no code with the first reproduces the field at the Sun to a relative \nonum
+$10^{-4}$ down to $\psi_\odot = 3\times10^{-11}$, where $\psi$ is the local field in units of its vacuum value. \script{llr_window_scan.py}
+That cross-check predates the cosmic-background term of Sec.~\ref{sec:map}; it tests the numerics,
+not that term.
+
+In the $B-L$ sector, anomaly cancellation requires one \lean{Benchmark6FM.bl_needs_RHN,Lemmas.anomaly_free_iff}
+right-handed neutrino of charge $-1$ per generation; the Standard Model alone is anomalous. They take \lean{Lemmas.SM_alone_anomalous}
+Majorana masses $M_N = y\,v_{B-L}$ from the vacuum value $v_{B-L} = m_B/2g_B \approx 1.5$~TeV that gives \lean{CEvNSPort.vev_value,VectorPortal.vev_spec}
+$B_\mu$ its mass. A Yukawa $y \geq 2\times10^{-3}$ gives $M_N > 3$~GeV, and perturbativity caps \lean{LegacyPort.MN_few_GeV}
+$M_N < 6$~TeV, which rules out non-resonant thermal leptogenesis. For $M_N \geq 2$~GeV the decay \lean{LegacyPort.MN_below_6TeV,LegacyPort.no_high_scale_leptogenesis,FrontierPort.rhn_closes_B_decay}
+$B_\mu\to NN$ is closed, and with type-I seesaw mixing at least at the solar scale ($m_\nu \geq 8.6$~meV) the \lean{FrontierPort.rhn_closes_B_decay}
+lifetime is below $0.11$~s, so the right-handed neutrinos decay before nucleosynthesis and, by standard \lean{FrontierPort.rhn_lifetime}
+BBN physics (an explicit, unformalized hypothesis of the Lean theorem), add no radiation, \nonum
+consistent with $\Delta N_{\mathrm{eff}} < 0.17$. Three light right-handed neutrinos would give \cond{FrontierPort.heavy_RHN_pass}
+$\Delta N_{\mathrm{eff}} \approx 3$, which is excluded. \lean{FrontierPort.light_RHN_fail}
+The coupling does not run appreciably. The one-loop coefficient~\cite{machacek1983} from the field \lit
+content is $b = 32/3$, or $12$ with a charge-2 breaking scalar, and for any $b \leq 12$ the quantity $1/g_B^2$ \lean{SMLibBridge.bl_beta_fermions,SMLibBridge.bl_beta_with_scalar}
+changes by less than $10^{-8}$ between $m_B$ and the Planck scale (no Landau pole for any $b \leq 10^8$), \lean{SMLibBridge.bl_coupling_frozen,SMLibBridge.bl_no_pole_below_planck}
+so the coupling fixed by CE$\nu$NS is the one that acts in the early universe. \nonum
+The dark matter is ordinary cold dark matter, and \nonum
+an independent cosmological constant $\rho_\Lambda$ sets the expansion history, so $w_0=-1$ and $w_a=0$ \nonum
+by construction (a definition, not a result).
+
+\emph{Domain walls and naturalness.} Causally separate regions can choose opposite vacua at symmetry
+breaking~\cite{llinares2013}. The force $\propto\phi\nabla\phi$ is even under $\phi\to-\phi$, so both vacua \lean{CassiniWindow.force_Z2_even}
+give the same $F(r)$; a wall is about one Compton wavelength thick, comparable to the halo, so it is a
+smooth dip rather than a sheet. This does not show that a wall network is absent or harmless: I assume
+that the Milky Way and the Solar System sit inside one domain, and that walls are either diluted away or
+far outside the halo, which needs a network simulation to check. A network of horizon-size walls would
+perturb the cosmic microwave background by $\delta T/T \sim 2\pi G\sigma/H_0$~\cite{zeldovich1975}, with wall tension \lit\cite{zeldovich1975}
+$\sigma = 2\phi_0^2/(3\lambda_0)$, $\lambda_0 = 1/(\sqrt2\mu)$~\cite{llinares2014}. At every allowed coupling this \lean{CosmoChecks.wall_tension_eq,CosmoChecks.wallDT_eq}
+stays below $10^{-5}$ at every point of the map: by a factor above $10^4$ wherever LLR binds and above \lean{MapPoints.p000_walls,MapPoints.p840_walls}
+$10^3$ for $M \geq 10^{-4}\,M_{\mathrm{Pl}}$, but only by a factor between $1.7$ and $1.8$ at $M = 0.5\times10^{-4}\,M_{\mathrm{Pl}}$, where \lean{MapPoints.p000_walls,MapPoints.walls_worst} \script{domain_walls.py}
+$\beta$ approaches $10^2$. Since the estimate is good to a factor of order one, walls may constrain the \lean{MapHeadline.row_m00_bsq}
+lowest-$M$ edge of the untested region (Sec.~\ref{sec:untested}). The scalar mass is not radiatively stable: an electron loop
+through the coupling $\phi^2 m\bar\psi\psi/2M^2$ shifts $\mu^2$ by many orders of magnitude more than its value at
+any map point, so $\mu$ is tuned, as for every light symmetron, and is treated as a parameter.
+The quartic is tiny as well: $\lambda = \mu^2M_{\mathrm{Pl}}^2/(\beta^2M^4)$ lies between $1.0\times10^{-103}$ and $1.1\times10^{-90}$ at the \lean{CosmoChecks.lam_eq,MapPoints.p000_lam,MapPoints.p840_lam}
+largest allowed coupling of every point. This paper does not explain these values and makes no naturalness claim; \nonum
+it asks only which values the data allow.
+
+\emph{Relation to prior work.} The symmetron mechanism is due to Hinterbichler and
+Khoury~\cite{hinterbichler2010}, and screened modified gravity has a substantial N-body
+literature~\cite{davis2012,winther2012}. Clampitt, Jain and Khoury~\cite{clampitt2011} first showed that
+symmetron deviations grow toward the outskirts of NFW halos; Burrage, March and Naik~\cite{burrage2024}
+solved screened profiles on an idealized Milky Way; Burrage, Copeland and Millington~\cite{burrage2017,burrage2019}
+solved radial profiles in a regime where the symmetron replaces dark matter; and O'Hare and
+Burrage~\cite{ohare2018} solved the profile in the Milky Way disk. In the Solar System, Hinterbichler and Khoury applied
+the Cassini and LLR bounds to the galactic symmetron with an unscreened Earth~\cite{hinterbichler2010};
+the LLR signal from different Earth and Moon screening charges is derived for general couplings
+in Refs.~\cite{fischer2024,turyshev2025}, whose symmetron bounds concern laboratory and Solar System
+ranges; and Earth-orbit data bound symmetrons in Ref.~\cite{feleppa2026}. What is added here is that
+signal evaluated for a galactic-scale symmetron across the allowed map. Stellar streams and the outer Galaxy
+have been used to test chameleon fifth forces~\cite{naik2020,pourhasan2011}, and gas--star tests have been
+applied to galaxies~\cite{landim2024,desmond2018} and to dwarf rotation curves~\cite{vikram2018}. Here cold
+dark matter is retained, the scalar is a perturbation wherever a Solar System test binds (Sec.~\ref{sec:untested} treats the region where it need not be), and the result is stated as an allowed region
+with coupling-free ratios rather than at a point. The contested wide-binary
+results~\cite{banik2024,chae2023,hernandez2024,pittordis2025,cookson2026} neither support nor constrain the
+model: both members of a wide binary are screened stars.
+
+\section{The constraints and the likelihood rule}
+\label{sec:constraints}
+
+\emph{Lunar laser ranging.} Compact bodies interact through the scalar with an anomalous two-body
+acceleration, relative to Newtonian gravity, of $2\beta^2\psi^2 Q_1 Q_2$. A planet-sized body \lean{Lemmas.twoBody_le_unscreened}
+therefore falls toward the Sun with an extra $2\beta^2\psi_\odot^2Q_\odot Q_i$. The Earth and the Moon
+have different charges, the Moon being less screened, so they fall at different rates:
+\begin{equation}
+\Delta\!\left(\frac{m_g}{m_i}\right)_{\!\oplus-\leftmoon}
+= 2\beta^2\psi_\odot^2Q_\odot\,(Q_\oplus - Q_{\leftmoon}) < 0 .
+\label{eq:llr}
+\end{equation}
+For uniform spheres the sign follows for every nonzero $\beta$, since $\kappa_\oplus > \kappa_{\leftmoon}$. \lean{Screening.llr_sign_uniform}
+For any density profile, a maximum-principle argument gives $0 < Q \leq 1$, so the sign also holds for the polytropic Sun used here. \lean{ScreeningProfile.profile_Q_pos,ScreeningProfile.profile_Q_le_one,ScreeningProfile.llr_sign_paper_models}
+This is the standard equivalence-principle requirement on chameleon and symmetron
+fields~\cite{hinterbichler2010,fischer2024,turyshev2025}, and it binds far more strongly than light
+deflection, because LLR measures the Earth--Moon difference far more precisely than Cassini
+measures $\gamma$. I use five published solutions for the Earth-minus-Moon ratio:
+$(0.90\pm3.18)$, $(0.50\pm3.62)$ and $(2.67\pm7.05)\times10^{-14}$ from the EPM21, INPOP21 and DE430 \lit\cite{ke2026}
+ephemerides~\cite{ke2026}, $(-2.1\pm2.4)\times10^{-14}$~\cite{biskupek2020}, and $(-0.8\pm1.3)\times10^{-13}$~\cite{williams2012}. \lit\cite{biskupek2020,williams2012}
+
+\emph{Cassini.} With $GM_\odot$ calibrated on the planets, light deflection and the Shapiro delay
+read $|\gamma-1| = 4\beta^2\psi_\odot^2Q_\odot Q_\oplus$, and Cassini measured \nonum
+$\gamma - 1 = (2.1\pm2.3)\times10^{-5}$~\cite{bertotti2003}. Its sign is not derived, so both signs must pass. \lit
+
+\emph{Other Solar System tests.} The coupling's field dependence also produces a PPN $\beta$. With
+$A(\phi)=1+\phi^2/2M^2$ and the field held at $\psi_\odot\phi_0$ near the Sun, the Sun perturbs it by a
+fraction $u=-2Q_\odot(GM_\odot/rc^2)/m^2$, $m = M/M_{\mathrm{Pl}}$; the factor $(1+u)$ in the force on a planet
+adds an outward $(GM_\odot)^2/r^3$ term, so that
+\begin{equation}
+\beta_{\mathrm{PPN}}-1 = \frac{2\beta^2\psi_\odot^2Q_\odot^2Q_p}{m^2} > 0, \lean{SolarSystemTests.perihelion_passes}
+\label{eq:ppnbeta}
+\end{equation}
+the scalar--tensor result $\beta_0\alpha_0^2/2$~\cite{damour1992} with $\alpha_0^2=2\beta^2\psi_\odot^2$, $\beta_0 = 2/m^2$ and the \lit\cite{damour1992}
+screening charges. The $1/m^2$ is large, but $\psi_\odot^2Q_\odot^2$ is small. Against Mercury's perihelion, \nonum
+$\beta-1=(-2.7\pm3.9)\times10^{-5}$~\cite{park2017}, under the same one-sided rule and with $Q_p$ set to \lit\cite{park2017}
+one, every allowed coupling passes at every point of the map: the largest $\beta_{\mathrm{PPN}}-1$ is \lean{MapPoints.p000_solar,MapPoints.p840_solar}
+$5.7\times10^{-7}$, and the perihelion limit on $\beta^2$ is weaker than the map's by a factor of at least $73$. \lean{MapPoints.p000_margins,MapPoints.p840_margins,MapPoints.ppn_worst}
+Planetary equivalence-principle tests (Kepler's third law, Lagrange points, orbital polarization)
+bound each planet's anomalous pull toward the Sun, $2\beta^2\psi_\odot^2Q_\odot Q_p$, by $10^{-10}$ (Earth) to \lit\cite{overduin2014}
+$2\times10^{-6}$~\cite{overduin2014}; only differences between bodies are observable here, but even \nonum
+the Earth's bound applied to the whole pull with $Q_p = 1$ is weaker than the map's limit at every \lean{MapPoints.p000_solar,MapPoints.p840_solar}
+point, by a factor of at least $22$. Laboratory tests cannot see the force: the densest $\rho_c$ on \lean{MapPoints.p000_margins,MapPoints.p840_margins}
+the map is $9\times10^{-27}$~g\,cm$^{-3}$, and an ultra-high vacuum is over $10^{8}$ times denser, so the \lean{CosmoChecks.lab_blind}
+field is pinned at zero inside any apparatus. Atom-interferometry and other laboratory bounds on \nonum
+symmetrons~\cite{jaffe2017,burrage2016,burrage2018} therefore concern laboratory-scale ranges, not this map. \lit\cite{jaffe2017,burrage2016,burrage2018}
+For Earth-orbit tests~\cite{feleppa2026}, a common shift of \lit\cite{feleppa2026}
+the Earth's pull is absorbed into $GM_\oplus$; the observable difference between a satellite and the
+Moon, $2\beta^2\psi_\odot^2Q_\oplus(1-Q_{\text{\leftmoon}})$, against the Earth--Moon Kepler bound $10^{-8}$~\cite{overduin2014}, \lit\cite{overduin2014}
+is weaker than the map's limit by a factor of at least $1.4\times10^{4}$. \lean{MapPoints.p000_margins,MapPoints.p840_margins}
+
+\emph{MaNGA.} The gas--star kinematics test bounds $\Delta G/G < 0.1$~\cite{landim2024}. I read the \lit
+model's gas--star differential $\beta^2F(1-Q_*)$ at 5~kpc in a $2\times10^{11}\,M_\odot$ halo, the halo mass at \script{benchmark_select.py}
+the sample's stellar-mass floor. Applying a bound derived for other screening maps to this
+differential is an assumption, not a derivation. It never binds on the map, so it serves as a cross-check
+rather than a constraint the results rest on.
+
+\emph{Isolated dwarfs.} A dwarf galaxy can be too shallow to screen itself, so its gas feels the
+force while its stars do not. Writing $D$ for the gas-minus-star $\Delta G/G$, the three isolated dwarfs
+of my pre-specified test (recorded in the archived repository) give $D = -0.30$ and $-0.18$ for WLM at $1.66$ and \lit\cite{leaman2012}
+$2.87$~kpc~\cite{leaman2012}, $D = 0.00\pm0.27$ for IC~1613 at 2~kpc~\cite{taibi2024}, and \lit\cite{leaman2012,taibi2024}
+$D = 0.03\pm0.37$ for ESO~488-G049~\cite{vikram2018}, converted from the published gas--star velocity \lit\cite{vikram2018}
+difference $\delta v$ by $D \approx 2\delta v/v_c$. WLM's published comparison quotes no error;
+the pre-specified test assigns $\sigma = 0.20$ to each WLM offset, and that rule, fixed before any \nonum
+data were compiled, is the primary analysis. Leaman's H\,\textsc{i} curve is not corrected for pressure
+support, so the rule's standard correction, $v_c^2 = v_{\mathrm{rot}}^2 + \sigma^2(2r/R_d - 1)$, is applied to
+the gas with $R_d = 0.99$~kpc and $V/\sigma \approx 7$~\cite{leaman2012}: $D = -0.27$ and $-0.10$. \script{wlm_systematics.py} A measured error (rule W1, \texttt{digitize\_wlm\_meerkat.py}),
+derived after the data were seen, serves as a check. Its stellar side carries the quoted errors of the
+stellar masses, $(4.3\pm0.3)$ and $(8.5\pm0.3)\times10^8\,M_\odot$~\cite{leaman2012}. The gas side \lit\cite{leaman2012}
+carries the disagreement between WLM's approaching and receding halves in the 2026 MeerKAT \nonum
+rotation curve~\cite{kolhe2026}, read from its Fig.~7 at the same angular radii: $\sigma_v = \sqrt{(\Delta/2)^2+(\sigma_a^2+\sigma_r^2)/4}$, \script{digitize_wlm_meerkat.py}
+$5.0$ and $4.7~\mathrm{km\,s^{-1}}$. This gives $\sigma = 0.25$ and $0.23$, rounded down. \script{digitize_wlm_meerkat.py} The MeerKAT curve itself, the mean of its two halves, is a second reading of WLM's gas,
+$D = -0.06\pm0.30$ and $+0.29\pm0.30$. I score WLM in both readings at either radius, and every \script{digitize_wlm_meerkat.py}
+reading must pass; the two radii share one stellar model and distance, so they are separate tests rather
+than combined measurements. The Leaman reading binds wherever the dwarfs bind. MeerKAT finds the gas \nonum
+beyond about 1.5~kpc out of equilibrium under ram pressure~\cite{kolhe2026}, which is why the two \lit\cite{kolhe2026}
+halves disagree. A wider error bar does not remove a systematic shift of that kind, so the dwarf-bound
+results are conditional on WLM; Table~\ref{tab:sensitivity} shows how they move under rule W1, without
+the gas correction, with the two radii combined, and with WLM dropped. The pre-specified test itself
+requires at least five isolated dwarfs and a comparison with satellite controls. With three galaxies and
+no controls it is inconclusive by its own rules, and a census of published data (recorded in the archived
+repository) found no further undisturbed isolated dwarf in its mass range with both a gas rotation curve
+and resolved stellar kinematics. The dwarf limits therefore assume that ordinary astrophysics produces no
+gas--star offset, and they are provisional until new stellar spectroscopy (Sec.~\ref{sec:decision}) exists.
+
+\emph{The rule.} Each prediction is linear in $b=\beta^2$. The map applies twelve separate tests, not
+one combined fit. A test is one measurement, or one set of independent measurements such as the three
+dwarfs, with Gaussian errors as published; each $(\mu,\sigma)$ with prediction $kb$ contributes
+$((kb-\mu)/\sigma)^2$ to that test's $\chi^2$, and the test passes when
+$\chi^2(b)-\min_{b'\geq0}\chi^2(b') \leq 2.7055$, its one-sided $95\%$ point~\cite{pdg2024}. Lean proves \lit\cite{pdg2024}
+that $\chi^2$ is the stated quadratic and that the subtracted minimum exists and is attained, so each \lean{ProfileLimit.chi2_eq,ProfileLimit.qmin_le,ProfileLimit.qmin_attained}
+test is a well-defined Gaussian likelihood-ratio threshold. Where a sign is derived (LLR) it is used; where it is not (Cassini),
+both signs must pass. MaNGA is a published upper bound and enters as a hard cap. A coupling is allowed
+only if it passes every test, so the allowed region is the intersection of twelve individual \nonum
+$95\%$-level ($\Delta\chi^2\leq2.7055$) likelihood-ratio thresholds, not a $95\%$ confidence region. \nonum
+It avoids treating shared data as independent, but it is not uniformly stricter than a combined fit: it may exclude a coupling that a combined fit would allow, a combined fit of independent tests can be tighter, and it
+does not carry an exact joint coverage. Five LLR solutions and two readings of WLM are separate tests
+because they share data: the LLR solutions reanalyse largely the same ranging record, and a joint fit
+that treated them as independent would count it several times (it would tighten the LLR limit on
+$\beta^2$ by a factor $0.749$; I do not use it). The predicted signal is the gas excess at \script{sensitivity_map.py}
+150~kpc, $s = \beta^2F(150~\mathrm{kpc})$. \nonum
+
+\begin{table*}[htbp]
+\centering
+\caption{The twelve tests: source, observable, statistical treatment and role. Every test must pass.
+``Binds'' counts the map points (of $841$) where the test sets the limit. \nonum}
+\label{tab:tests}
+\begin{tabular}{p{3.1cm}p{3.7cm}p{3.0cm}p{4.9cm}p{2.0cm}}
+\toprule
+\raggedright Test & \raggedright Source & \raggedright Observable & \raggedright Treatment & \raggedright Binds \tabularnewline
+\midrule
+\raggedright LLR, 5 solutions & \raggedright EPM21, INPOP21, DE430~\cite{ke2026}; \cite{biskupek2020,williams2012} & \raggedright $\Delta(m_g/m_i)_{\oplus-\text{\leftmoon}}$ & \raggedright Gaussian as published, one test per solution (shared data, not combined); sign derived & \raggedright $474$ (EPM21) \lean{BindingTest.setsLimit_unique,MapPoints.p000_binding,MapPoints.p840_binding} \script{benchmark_select.py} \tabularnewline
+\raggedright Cassini, 2 signs & \raggedright \cite{bertotti2003} & \raggedright $\gamma-1$ & \raggedright Gaussian as published; sign not derived, so both must pass & \raggedright $0$ \lean{BindingTest.setsLimit_unique,MapPoints.p000_binding,MapPoints.p840_binding} \script{benchmark_select.py} \tabularnewline
+\raggedright MaNGA & \raggedright \cite{landim2024} & \raggedright gas--star $\Delta G/G$ at 5~kpc & \raggedright published upper bound $0.1$, hard cap; applied to this model by assumption & \raggedright $0$ (cross-check) \lean{BindingTest.setsLimit_unique,MapPoints.p000_binding,MapPoints.p840_binding} \script{benchmark_select.py} \tabularnewline
+\raggedright Dwarfs, Leaman reading of WLM (2 tests: $r_h$, outer) & \raggedright WLM~\cite{leaman2012}, IC~1613~\cite{taibi2024}, ESO~488-G049~\cite{vikram2018} & \raggedright gas--star $D$ & \raggedright Gaussian; three dwarfs combined (independent data); WLM $\sigma = 0.20$ pre-specified, gas corrected for pressure support & \raggedright $367$ ($263$ outer, $104$ $r_h$) \lean{BindingTest.setsLimit_unique,MapPoints.p000_binding,MapPoints.p840_binding} \script{benchmark_select.py} \tabularnewline
+\raggedright Dwarfs, MeerKAT reading of WLM (2 tests) & \raggedright WLM~\cite{kolhe2026}, IC~1613, ESO~488-G049 & \raggedright gas--star $D$ & \raggedright as above; WLM $\sigma$ from measured scatter (W1) & \raggedright $0$ \lean{BindingTest.setsLimit_unique,MapPoints.p000_binding,MapPoints.p840_binding} \script{benchmark_select.py} \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{The allowed region}
+\label{sec:map}
+
+The grid covers $M = 0.5$--$4\times10^{-4}\,M_{\mathrm{Pl}}$ in steps of $0.125\times10^{-4}$ and \script{benchmark_select.py}
+$\rho_c = 0.316$--$1000\,\rho_{\mathrm{crit},0}$ in steps of $1/8$~dex, $841$ points in all, solved at \script{benchmark_select.py}
+BVP tolerance $10^{-9}$; no point failed. The lowest $\rho_c$ is the last step above the cosmic mean \script{benchmark_select.py}
+$\Omega_m$~\cite{planck2018}: below it the field is unbroken today and there is no force (rule E1). Every \lit\cite{planck2018}
+profile includes the cosmic mean density as a uniform background, so the field far from the
+galaxy tends to $\sqrt{1-\Omega_m\rho_{\mathrm{crit},0}/\rho_c}$ rather than 1. A lone-galaxy profile is valid \nonum
+only while the force's range, the Compton wavelength $m_0^{-1}$ in the cosmic background with
+$m_0^2 = 2\mu^2(1-\Omega_m\rho_{\mathrm{crit},0}/\rho_c)$, is below half the distance to M31, $785\pm25$~kpc~\cite{mcconnachie2005}; the \lit\cite{mcconnachie2005}
+$157$ points beyond that are computed and kept but flagged (rule E2). At each point \script{benchmark_select.py}
+Lean recomputes every LLR, Cassini, MaNGA and dwarf coefficient from the solver outputs and proves two
+statements: $b_{\lim}(1-10^{-6})$ passes all twelve tests, and nothing at or above $b_{\lim}(1+10^{-6})$ passes \lean{MapHeadline.row_m12_bsq}
+the binding one. Figure~\ref{fig:map} shows the largest allowed outer-halo excess, and Table~\ref{tab:rows}
+gives its maximum over $\rho_c$ for every $M$ on the grid.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_allowed_map.pdf}
+\caption{(a) Largest gas excess at 150~kpc allowed by all twelve tests, over the coupling scale $M$ and \nonum
+the critical density $\rho_c$. White dashed and solid contours: $1\%$ and $10\%$. Orange line: to its left \script{map_figure.py}
+the dwarf data bind, and those limits are provisional (Sec.~\ref{sec:constraints}); to its right LLR binds. Hatched region below the grey dotted line: the range
+exceeds half the M31 distance, so a lone-galaxy profile is not valid there and those points are
+exploratory. Magenta dash-dot contour: an allowed excess equal to gravity; to its left the scalar is
+not a perturbation and the fixed-profile, equilibrium modelling is not self-consistent, so those points
+are only unexcluded by the encoded tests. Dots: the maximum over $\rho_c$ in each row of fixed $M$.
+(b) That row maximum against $M$, coloured by the binding test; open circles lie beyond the isolation
+limit. Generated by \texttt{map\_figure.py}
+from the map.}
+\label{fig:map}
+\end{figure*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Row maxima of the map (rule R1). For each $M$: the $\rho_c$ with the largest allowed outer-halo
+excess, the Compton wavelength, the largest allowed $\beta$, the excess at that $\beta$, the binding test,
+the gas-to-star excess ratio $1/Q_*$, and the isolated-dwarf offset per unit outer-halo excess, $D/s$, for an \nonum
+IC~1613-like dwarf ($10^{9.5}\,M_\odot$ at 2~kpc). The last two columns are independent of $\beta$. Every \nonum
+excess is a Lean lower bound at an allowed coupling, and the same theorem caps the excess at every $\rho_c$
+of the row to within one unit in the fourth digit. $^\dagger$The row maximum lies beyond the isolation
+limit (range above half the M31 distance): only the rows from $M = 2.375\times10^{-4}\,M_{\mathrm{Pl}}$ up. \nonum
+Dwarf gain: the number of the row's 29 values of $\rho_c$ at which a dwarf test binds, and the factor by which the dwarfs at least lower the allowed $\beta^2$ at each of them, compared with lunar ranging, Cassini and MaNGA alone. \nonum
+Rows bound by the dwarfs are provisional (Sec.~\ref{sec:constraints}); rows bound by LLR are not.}
+\label{tab:rows}
+\begin{tabular}{ccccccccc}
+\toprule
+$M$ ($10^{-4}M_{\mathrm{Pl}}$) & $\rho_c$ ($\rho_{\mathrm{crit},0}$) & $m_0^{-1}$ (kpc) & $\beta_{\max}$ & excess $s$ (\%) & binds & $1/Q_*$ & $D/s$ & dwarf gain \nonum \\
+\midrule
+$0.5$ & $133$ & $8$ & $104.8$ & $8695$ & dwarfs & $1735$ & $0.00508$ & $29$, $\geq9.3{\times}10^{12}$ \lean{MapPoints.row_m00_tighten,MapPoints.p021_binding,MapHeadline.row_m00,MapHeadline.row_m00_attained,MapHeadline.row_m00_bsq,MapHeadline.row_m00_gas_star,MapHeadline.row_m00_dwarf_link} \script{benchmark_select.py} \\
+$0.625$ & $133$ & $10$ & $33.06$ & $1259$ & dwarfs & $1138$ & $0.0348$ & $29$, $\geq1.8{\times}10^{10}$ \lean{MapPoints.row_m01_tighten,MapPoints.p050_binding,MapHeadline.row_m01,MapHeadline.row_m01_attained,MapHeadline.row_m01_bsq,MapHeadline.row_m01_gas_star,MapHeadline.row_m01_dwarf_link} \script{benchmark_select.py} \\
+$0.75$ & $133$ & $12$ & $15.05$ & $352.5$ & dwarfs & $808$ & $0.123$ & $29$, $\geq1.1{\times}10^{7}$ \lean{MapPoints.row_m02_tighten,MapPoints.p079_binding,MapHeadline.row_m02,MapHeadline.row_m02_attained,MapHeadline.row_m02_bsq,MapHeadline.row_m02_gas_star,MapHeadline.row_m02_dwarf_link} \script{benchmark_select.py} \\
+$0.875$ & $133$ & $14$ & $8.482$ & $144.0$ & dwarfs & $605$ & $0.298$ & $29$, $\geq5.6{\times}10^{4}$ \lean{MapPoints.row_m03_tighten,MapPoints.p108_binding,MapHeadline.row_m03,MapHeadline.row_m03_attained,MapHeadline.row_m03_bsq,MapHeadline.row_m03_gas_star,MapHeadline.row_m03_dwarf_link} \script{benchmark_select.py} \\
+$1$ & $133$ & $16$ & $5.478$ & $74.63$ & dwarfs & $472$ & $0.568$ & $29$, $\geq1000$ \lean{MapPoints.row_m04_tighten,MapPoints.p137_binding,MapHeadline.row_m04,MapHeadline.row_m04_attained,MapHeadline.row_m04_bsq,MapHeadline.row_m04_gas_star,MapHeadline.row_m04_dwarf_link} \script{benchmark_select.py} \\
+$1.125$ & $133$ & $18$ & $3.881$ & $45.29$ & dwarfs & $379$ & $0.922$ & $29$, $\geq50$ \lean{MapPoints.row_m05_tighten,MapPoints.p166_binding,MapHeadline.row_m05,MapHeadline.row_m05_attained,MapHeadline.row_m05_bsq,MapHeadline.row_m05_gas_star,MapHeadline.row_m05_dwarf_link} \script{benchmark_select.py} \\
+$1.25$ & $133$ & $20$ & $2.937$ & $30.70$ & dwarfs & $312$ & $1.33$ & $29$, $\geq4.34$ \lean{MapPoints.row_m06_tighten,MapPoints.p195_binding,MapHeadline.row_m06,MapHeadline.row_m06_attained,MapHeadline.row_m06_bsq,MapHeadline.row_m06_gas_star,MapHeadline.row_m06_dwarf_link} \script{benchmark_select.py} \\
+$1.375$ & $133$ & $22$ & $2.333$ & $22.56$ & dwarfs & $262$ & $1.78$ & $28$, $\geq1.76$ \lean{MapPoints.row_m07_tighten,MapPoints.p224_binding,MapHeadline.row_m07,MapHeadline.row_m07_attained,MapHeadline.row_m07_bsq,MapHeadline.row_m07_gas_star,MapHeadline.row_m07_dwarf_link} \script{benchmark_select.py} \\
+$1.5$ & $133$ & $24$ & $1.924$ & $17.61$ & dwarfs & $223$ & $2.24$ & $26$, $\geq1.97$ \lean{MapPoints.row_m08_tighten,MapPoints.p253_binding,MapHeadline.row_m08,MapHeadline.row_m08_attained,MapHeadline.row_m08_bsq,MapHeadline.row_m08_gas_star,MapHeadline.row_m08_dwarf_link} \script{benchmark_select.py} \\
+$1.625$ & $133$ & $26$ & $1.632$ & $14.40$ & dwarfs & $193$ & $2.69$ & $24$, $\geq1.83$ \lean{MapPoints.row_m09_tighten,MapPoints.p282_binding,MapHeadline.row_m09,MapHeadline.row_m09_attained,MapHeadline.row_m09_bsq,MapHeadline.row_m09_gas_star,MapHeadline.row_m09_dwarf_link} \script{benchmark_select.py} \\
+$1.75$ & $133$ & $28$ & $1.413$ & $12.13$ & dwarfs & $168$ & $3.12$ & $22$, $\geq1.48$ \lean{MapPoints.row_m10_tighten,MapPoints.p311_binding,MapHeadline.row_m10,MapHeadline.row_m10_attained,MapHeadline.row_m10_bsq,MapHeadline.row_m10_gas_star,MapHeadline.row_m10_dwarf_link} \script{benchmark_select.py} \\
+$1.875$ & $75$ & $39$ & $1.300$ & $7.936$ & dwarfs & $148$ & $4.68$ & $20$, $\geq1.09$ \lean{MapPoints.row_m11_tighten,MapPoints.p338_binding,MapHeadline.row_m11,MapHeadline.row_m11_attained,MapHeadline.row_m11_bsq,MapHeadline.row_m11_gas_star,MapHeadline.row_m11_dwarf_link} \script{benchmark_select.py} \\
+$2$ & $42.2$ & $56$ & $1.038$ & $3.276$ & LLR & $132$ & $8.33$ & $17$, $\geq1.15$ \lean{MapPoints.row_m12_tighten,MapPoints.p365_binding,MapHeadline.row_m12,MapHeadline.row_m12_attained,MapHeadline.row_m12_bsq,MapHeadline.row_m12_gas_star,MapHeadline.row_m12_dwarf_link} \script{benchmark_select.py} \\
+$2.125$ & $13.3$ & $107$ & $1.135$ & $1.313$ & LLR & $118$ & $27.1$ & $13$, $\geq1.38$ \lean{MapPoints.row_m13_tighten,MapPoints.p390_binding,MapHeadline.row_m13,MapHeadline.row_m13_attained,MapHeadline.row_m13_bsq,MapHeadline.row_m13_gas_star,MapHeadline.row_m13_dwarf_link} \script{benchmark_select.py} \\
+$2.25$ & $4.22$ & $207$ & $1.075$ & $0.4594$ & LLR & $107$ & $73.9$ & $9$, $\geq1.24$ \lean{MapPoints.row_m14_tighten,MapPoints.p415_binding,MapHeadline.row_m14,MapHeadline.row_m14_attained,MapHeadline.row_m14_bsq,MapHeadline.row_m14_gas_star,MapHeadline.row_m14_dwarf_link} \script{benchmark_select.py} \\
+$2.375$ & $1.00^\dagger$ & $521$ & $1.187$ & $0.1684$ & LLR & $97.1$ & $203$ & $4$, $\geq1.26$ \lean{MapPoints.row_m15_tighten,MapPoints.p439_binding,MapHeadline.row_m15,MapHeadline.row_m15_attained,MapHeadline.row_m15_bsq,MapHeadline.row_m15_gas_star,MapHeadline.row_m15_dwarf_link} \script{benchmark_select.py} \\
+$2.5$ & $0.422^\dagger$ & $1{,}391$ & $1.558$ & $0.06661$ & LLR & $88.5$ & $369$ & $1$, $\geq1.81$ \lean{MapPoints.row_m16_tighten,MapPoints.p465_binding,MapHeadline.row_m16,MapHeadline.row_m16_attained,MapHeadline.row_m16_bsq,MapHeadline.row_m16_gas_star,MapHeadline.row_m16_dwarf_link} \script{benchmark_select.py} \\
+$2.625$ & $0.316^\dagger$ & $13{,}770$ & $10.77$ & $0.02873$ & LLR & $81.1$ & $686$ & $0$ \lean{MapPoints.p493_binding,MapHeadline.row_m17,MapHeadline.row_m17_attained,MapHeadline.row_m17_bsq,MapHeadline.row_m17_gas_star,MapHeadline.row_m17_dwarf_link} \script{benchmark_select.py} \\
+$2.75$ & $0.316^\dagger$ & $14{,}430$ & $6.052$ & $0.01340$ & LLR & $74.7$ & $520$ & $0$ \lean{MapPoints.p522_binding,MapHeadline.row_m18,MapHeadline.row_m18_attained,MapHeadline.row_m18_bsq,MapHeadline.row_m18_gas_star,MapHeadline.row_m18_dwarf_link} \script{benchmark_select.py} \\
+$2.875$ & $0.316^\dagger$ & $15{,}080$ & $3.578$ & $0.006696$ & LLR & $69.0$ & $402$ & $0$ \lean{MapPoints.p551_binding,MapHeadline.row_m19,MapHeadline.row_m19_attained,MapHeadline.row_m19_bsq,MapHeadline.row_m19_gas_star,MapHeadline.row_m19_dwarf_link} \script{benchmark_select.py} \\
+$3$ & $0.316^\dagger$ & $15{,}740$ & $2.212$ & $0.003554$ & LLR & $64.0$ & $317$ & $0$ \lean{MapPoints.p580_binding,MapHeadline.row_m20,MapHeadline.row_m20_attained,MapHeadline.row_m20_bsq,MapHeadline.row_m20_gas_star,MapHeadline.row_m20_dwarf_link} \script{benchmark_select.py} \\
+$3.5$ & $0.316^\dagger$ & $18{,}360$ & $0.4592$ & $0.0004525$ & LLR & $48.7$ & $141$ & $0$ \lean{MapPoints.p696_binding,MapHeadline.row_m24,MapHeadline.row_m24_attained,MapHeadline.row_m24_bsq,MapHeadline.row_m24_gas_star,MapHeadline.row_m24_dwarf_link} \script{benchmark_select.py} \\
+$4$ & $0.316^\dagger$ & $20{,}980$ & $0.1426$ & $0.00009892$ & LLR & $38.6$ & $75.4$ & $0$ \lean{MapPoints.p812_binding,MapHeadline.row_m28,MapHeadline.row_m28_attained,MapHeadline.row_m28_bsq,MapHeadline.row_m28_gas_star,MapHeadline.row_m28_dwarf_link} \script{benchmark_select.py} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The table omits six rows between $3.0$ and $4.0\times10^{-4}$ only for space; they continue the \nonum
+same monotone fall, and every one is proved in the library (\texttt{MapHeadline.row\_m21}--\texttt{m27}). \lean{MapPoints.p609_binding,MapHeadline.row_m21,MapHeadline.row_m27}
+The map has three regimes.
+
+\emph{The Solar System decides} for $M \geq 2\times10^{-4}\,M_{\mathrm{Pl}}$. On all $493$ points there, \lean{MapHeadline.region_llr}
+every allowed coupling gives an outer-halo excess below $3.277\%$ ($3.79\%$ if WLM is dropped; see \emph{Sensitivity} below), and below $1.314\%$ on the $464$ points \lean{MapHeadline.region_llr,MapHeadline.region_llr_next,MapPoints.sens_nowlm_r3}
+with $M \geq 2.125\times10^{-4}\,M_{\mathrm{Pl}}$. LLR binds at every row maximum here, and the cap falls by \lean{MapHeadline.region_llr_next}
+four orders of magnitude by $M = 4\times10^{-4}\,M_{\mathrm{Pl}}$, because the field at the Sun grows steeply \lean{MapHeadline.row_m28}
+with $M$. Cassini is never binding on the map: it measures $\gamma$ far less precisely than LLR measures
+the Earth--Moon difference, and the Earth's and Moon's charges differ by far more than the ratio of
+the two precisions everywhere on the map. Both caps hold whether or not the flagged points \nonum
+are counted. Up to $M = 2.25\times10^{-4}\,M_{\mathrm{Pl}}$ the row maximum is an unflagged point inside the grid; \nonum
+above it the maximum moves to $\rho_c \leq 1.0$, beyond the isolation limit, where the caps are below \nonum
+$0.17\%$. The grid reaches the last step above $\Omega_m$, below which there is no force. Every statement \lean{MapHeadline.row_m15}
+here holds at the solved points of the stated grid, under the stated profiles; between grid points and
+beyond $M = 4\times10^{-4}\,M_{\mathrm{Pl}}$ it is not proved. \nonum
+
+\emph{The dwarfs decide} for $1.375 \leq M/10^{-4}M_{\mathrm{Pl}} \leq 1.875$: LLR still binds at some \lean{MapPoints.p231_binding,MapPoints.p258_binding,MapPoints.p285_binding,MapPoints.p312_binding,MapPoints.p339_binding,MapPoints.p224_binding,MapPoints.p253_binding,MapPoints.p282_binding,MapPoints.p311_binding,MapPoints.p338_binding}
+$\rho_c$ in each of these rows, but at the row maximum the field at the Sun is so small that LLR allows
+$\beta > 1$, and the dwarf gas--star data bind instead. The allowed excess rises from $7.93\%$ to $22.5\%$ across this band. These caps rest on WLM's \lean{MapHeadline.row_m11_attained,MapHeadline.row_m07_attained}
+pre-specified errors; Table~\ref{tab:sensitivity} gives them under each alternative choice.
+
+\emph{Untested} for $M \leq 1.25\times10^{-4}\,M_{\mathrm{Pl}}$, where no point of any row is bound by a \lean{MapPoints.p000_binding,MapPoints.p202_binding} \script{benchmark_select.py}
+Solar System test (Sec.~\ref{sec:untested}). There the dwarfs are the only data that constrain the force: \nonum
+at every point of these rows they lower the allowed $\beta^2$ by at least a factor $4.34$ against lunar ranging, \lean{MapPoints.row_m00_tighten,MapPoints.row_m01_tighten,MapPoints.row_m02_tighten,MapPoints.row_m03_tighten,MapPoints.row_m04_tighten,MapPoints.row_m05_tighten,MapPoints.row_m06_tighten}
+Cassini and MaNGA alone, and by more than $10^{12}$ at $M = 0.5\times10^{-4}\,M_{\mathrm{Pl}}$, because the Sun, \lean{MapPoints.row_m00_tighten}
+Earth and Moon screen the field almost completely (Table~\ref{tab:rows}, last column). \nonum
+
+\emph{Sensitivity.} Table~\ref{tab:sensitivity} reruns the map from the stored profiles with one choice
+changed at a time. The dwarf-bound caps loosen by up to $6\%$ under the measured-scatter WLM errors and \script{sensitivity_map.py}
+by up to $18\%$ with WLM dropped; without the gas correction they tighten by up to $7\%$, and combining \script{sensitivity_map.py}
+WLM's two radii as independent would tighten them by up to $14\%$. The $3.277\%$ cap uses WLM: under \script{sensitivity_map.py}
+the measured-scatter errors the $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ row rises to $3.50\%$, and without WLM to $3.79\%$, \lean{MapPoints.sens_w1_r3,MapPoints.sens_nowlm_r3}
+both set by the dwarfs at a neighbouring $\rho_c$. The $1.314\%$ cap for $M \geq 2.125\times10^{-4}\,M_{\mathrm{Pl}}$ is the \lean{MapHeadline.region_llr_next}
+same under both; without the gas correction it is $1.27\%$, and with the radii combined $1.24\%$. \lean{MapPoints.sens_uncorr_r4,MapPoints.sens_both_r4} Removing the points beyond the
+isolation limit changes no row below $M = 2.375\times10^{-4}\,M_{\mathrm{Pl}}$ and lowers the rows above it by \nonum
+at most $2.9\%$. \script{sensitivity_map.py}
+
+\begin{table*}[htbp]
+\centering
+\caption{Row maximum of the outer-halo excess at 150~kpc (\%) under the primary rule and with one \nonum
+choice changed: WLM errors from measured scatter (rule W1, chosen after the data were seen), WLM's gas
+side without the pressure-support correction, WLM's two radii combined as independent, WLM dropped,
+and points beyond the isolation limit removed. Every cell is a Lean lower bound on the row maximum under that rule, \nonum
+and the same theorem caps every point of the row within one unit in the fourth digit (\texttt{gen\_sensitivity.py}).}
+\label{tab:sensitivity}
+\begin{tabular}{lcccccc}
+\toprule
+$M$ ($10^{-4}M_{\mathrm{Pl}}$) & primary & W1 & no gas corr. & radii comb. & no WLM & isolated \nonum \\
+\midrule
+$1$ & $74.63$ & $75.46$ & $72.41$ & $72.92$ & $78.11$ & $74.63$ \lean{MapPoints.sens_primary_r0,MapPoints.sens_w1_r0,MapPoints.sens_uncorr_r0,MapPoints.sens_both_r0,MapPoints.sens_nowlm_r0,MapPoints.sens_iso_r0} \\
+$1.5$ & $17.61$ & $18.10$ & $16.54$ & $15.97$ & $19.74$ & $17.61$ \lean{MapPoints.sens_primary_r1,MapPoints.sens_w1_r1,MapPoints.sens_uncorr_r1,MapPoints.sens_both_r1,MapPoints.sens_nowlm_r1,MapPoints.sens_iso_r1} \\
+$1.875$ & $7.936$ & $8.386$ & $7.455$ & $6.859$ & $8.708$ & $7.936$ \lean{MapPoints.sens_primary_r2,MapPoints.sens_w1_r2,MapPoints.sens_uncorr_r2,MapPoints.sens_both_r2,MapPoints.sens_nowlm_r2,MapPoints.sens_iso_r2} \\
+$2$ & $3.276$ & $3.503$ & $3.276$ & $3.276$ & $3.788$ & $3.276$ \lean{MapPoints.sens_primary_r3,MapPoints.sens_w1_r3,MapPoints.sens_uncorr_r3,MapPoints.sens_both_r3,MapPoints.sens_nowlm_r3,MapPoints.sens_iso_r3} \\
+$2.125$ & $1.313$ & $1.313$ & $1.268$ & $1.240$ & $1.313$ & $1.313$ \lean{MapPoints.sens_primary_r4,MapPoints.sens_w1_r4,MapPoints.sens_uncorr_r4,MapPoints.sens_both_r4,MapPoints.sens_nowlm_r4,MapPoints.sens_iso_r4} \\
+$2.25$ & $0.4594$ & $0.4594$ & $0.4594$ & $0.4517$ & $0.4652$ & $0.4594$ \lean{MapPoints.sens_primary_r5,MapPoints.sens_w1_r5,MapPoints.sens_uncorr_r5,MapPoints.sens_both_r5,MapPoints.sens_nowlm_r5,MapPoints.sens_iso_r5} \\
+$2.5$ & $0.06661$ & $0.06661$ & $0.06661$ & $0.06661$ & $0.06661$ & $0.06564$ \lean{MapPoints.sens_primary_r6,MapPoints.sens_w1_r6,MapPoints.sens_uncorr_r6,MapPoints.sens_both_r6,MapPoints.sens_nowlm_r6,MapPoints.sens_iso_r6} \\
+$3$ & $0.003554$ & $0.003554$ & $0.003554$ & $0.003554$ & $0.003554$ & $0.003489$ \lean{MapPoints.sens_primary_r7,MapPoints.sens_w1_r7,MapPoints.sens_uncorr_r7,MapPoints.sens_both_r7,MapPoints.sens_nowlm_r7,MapPoints.sens_iso_r7} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{What the map predicts at every point}
+\label{sec:links}
+
+The coupling is a single Lagrangian parameter, so at fixed $(M,\rho_c)$ every observable linear in
+$\beta^2$ stands in a fixed ratio to every other. Three such ratios carry the predictions.
+
+\emph{The radial shape.} The excess at radius $r$ relative to that at 150~kpc, $R(r)=F(r)/F(150~\mathrm{kpc})$, \nonum
+does not depend on $\beta$ or on the tracer. Table~\ref{tab:shape} and Fig.~\ref{fig:shape} give it at the row \lean{Prediction2026.R_beta_free}
+maxima of the three rows around the Solar System boundary (a display choice; the library proves the \nonum
+coupling independence at every point). Across the three rows the field reaches half its vacuum value
+at $165$--$279$~kpc. The force is negligible inside 50~kpc, under $0.25\%$ of its 150~kpc value, rises \script{map_figure.py}
+by a factor of $5.4$--$7.1$ between 100 and 150~kpc, and peaks at $216$--$400$~kpc. The sharp \script{map_figure.py}
+turn-on across the outer halo is the shape signature; its location fixes $M$ and $\rho_c$.
+
+\begin{table}[htbp]
+\centering
+\caption{Radial shape $R(r)=F(r)/F(150~\mathrm{kpc})$ at three row maxima (Table~\ref{tab:rows}) and \nonum
+the field at the Sun, $\psi_\odot$. Output of \texttt{map\_figure.py}.} \nonum
+\label{tab:shape}
+\begin{tabular}{lccc}
+\toprule
+$M$ ($10^{-4}M_{\mathrm{Pl}}$), $\rho_c$ & $1.875$, $75$ & $2.0$, $42.2$ & $2.125$, $13.3$ \nonum \\
+\midrule
+$R(50~\mathrm{kpc})$ & $0.0020$ & $0.0021$ & $0.0022$ \script{map_figure.py} \\
+$R(80~\mathrm{kpc})$ & $0.0511$ & $0.0444$ & $0.0409$ \script{map_figure.py} \\
+$R(100~\mathrm{kpc})$ & $0.1840$ & $0.1570$ & $0.1413$ \script{map_figure.py} \\
+$R(200~\mathrm{kpc})$ & $1.6530$ & $2.2941$ & $3.0492$ \script{map_figure.py} \\
+$\psi_\odot$ & $7.2\times10^{-6}$ & $9.5\times10^{-6}$ & $8.7\times10^{-6}$ \script{map_figure.py} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig6_map_profiles.pdf}
+\caption{Left: solved field $\phi(r)/\phi_0$ at the three row maxima of Table~\ref{tab:shape}. Right: the
+coupling-independent shape $R(r)$. Generated by \texttt{map\_figure.py}.}
+\label{fig:shape}
+\end{figure*}
+
+\emph{Gas against stars.} Unscreened gas and screened stars at the same radius feel excesses in the
+ratio $1/Q_*$, which runs from $132$ at $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ to $39$ at $4\times10^{-4}\,M_{\mathrm{Pl}}$ and \lean{MapHeadline.row_m12_gas_star,MapHeadline.row_m28_gas_star}
+grows steeply to lower $M$. The main-sequence charge is scaled from the solar polytrope,
+$Q_*(M) = 0.12\,Q_\odot(M)/Q_\odot(10^{-3}M_{\mathrm{Pl}})$, with $0.12$ a representative main-sequence \nonum
+charge at the reference scale. The ratio $1/Q_*$ scales inversely with that normalization and carries the
+stellar-structure uncertainty of the scaling; $D/s$ depends on $Q_*$ only through $1-Q_* \approx 1$. \nonum The observable that cancels the
+unknown halo mass is the differential: gas tracers (high-velocity clouds, Magellanic Stream gas,
+circumgalactic H\,\textsc{i}) and stellar tracers at the same radius should imply dynamical masses
+that differ by $\beta^2F(r)(1-Q_*)$, rising with radius as $R(r)$. Outer-halo mass estimates carry
+systematic uncertainties of about $\pm20\%$ at 100~kpc~\cite{deason2021}, and gas kinematics there need \lit
+pressure and ram-pressure modelling, so this is a next-generation test.
+
+\emph{Outer halo against the Moon.} Eq.~\eqref{eq:llr} and the outer-halo excess are both linear in
+$\beta^2$, so at each point an excess $s$ predicts an Earth--Moon signal of a fixed size and sign.
+Wherever LLR binds, an excess at the cap predicts the signal at today's $95\%$ limit, $-4.4\times10^{-14}$. \lean{MapHeadline.row_m12_llr_at_cap,MapHeadline.row_m13_llr_at_cap}
+Each improvement of the LLR error therefore lowers the allowed outer-halo excess in proportion
+across the whole Solar-System regime, and an Earth--Moon violation with the Moon falling faster, \nonum
+together with a matching outer-halo excess, would support the mechanism; it would not by itself single it out.
+
+\emph{Outer halo against isolated dwarfs.} The same $\beta^2$ fixes the gas--star offset $D$ in isolated
+dwarfs. Where LLR binds the offset per unit outer-halo excess is $D/s = 8.3$--$73.9$ for an IC~1613-like \lean{MapHeadline.row_m12_dwarf_link,MapHeadline.row_m14_dwarf_link}
+dwarf at the row maxima within the isolation limit (Table~\ref{tab:rows}). A dwarf measurement at precision $0.1$ is therefore a sharper probe of the \nonum
+outer halo than the outer halo itself: at $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ a dwarf null $|D| < 0.1$ caps the \nonum
+outer-halo excess at $0.1/8.33 \approx 1.2\%$, against the $3.28\%$ LLR allows. At the row maxima of the \lean{MapHeadline.row_m12_dwarf_link,MapHeadline.row_m12_attained}
+LLR-bound rows the predicted offset is up to $0.27$ at $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ and $0.35$ at \lean{MapHeadline.row_m12_dwarf_at_cap,MapHeadline.row_m13_dwarf_at_cap}
+$2.125\times10^{-4}\,M_{\mathrm{Pl}}$. A dwarf that sits in a host's partly screened field sees less force than \nonum
+an isolated one, so satellites are the control sample: the systematics of gas kinematics (pressure
+support, non-circular motions) do not depend on distance from a host, while a screened force does.
+
+\section{The untested region}
+\label{sec:untested}
+
+For $M \leq 1.25\times10^{-4}\,M_{\mathrm{Pl}}$ every point is bound by the dwarfs alone, and the \lean{MapPoints.p000_binding,MapPoints.p202_binding} \script{benchmark_select.py}
+allowed excess climbs to $74.6\%$ at $M = 10^{-4}\,M_{\mathrm{Pl}}$ and to $86$ times gravity at $0.5\times10^{-4}$, \lean{MapHeadline.row_m04_attained,MapHeadline.row_m00_attained}
+where $\beta$ reaches $104.8$. A large $\beta$ does not break the treatment. With $\phi=\phi_0\psi$ and \lean{MapHeadline.row_m00_bsq}
+$\lambda\phi_0^2=\mu^2$, Eq.~\eqref{eq:radial} no longer contains $\lambda$, so at fixed $(M,\rho_c)$ the profile $\psi(r)$ and every \nonum
+screening charge are independent of $\beta$, and every prediction is exactly, not approximately, linear in $\beta^2$. \lean{LargeCoupling.radial_lambda_free,LargeCoupling.solves_iff,LargeCoupling.force_linear_in_beta_sq}
+What a large $\beta$ could break is the metric that matter feels, $A-1\leq\beta^2M^2/2M_{\mathrm{Pl}}^2$, and, at half that value, \lean{LargeCoupling.conformal_le,LargeCoupling.vacuum_ratio}
+the field's own energy $\mu^4/4\lambda$ relative to $\rho_c$. At every allowed coupling $A-1$ stays below $1.4\times10^{-5}$ \lean{MapPoints.p000_conformal,MapPoints.p840_conformal}
+at every row maximum of Table~\ref{tab:rows}, below $4\times10^{-6}$ wherever LLR binds and below $2.4\times10^{-3}$ at every \lean{MapPoints.p000_conformal,MapPoints.p840_conformal} \script{low_m_consistency.py}
+isolated point; it exceeds $10^{-3}$ at only $5$ of the $841$ points, all at $M\leq0.75\times10^{-4}\,M_{\mathrm{Pl}}$ and the lowest $\rho_c$, \script{low_m_consistency.py}
+where the field is nearly off and the signal is negligible, and lies between $0.25$ and $0.26$ at one of them. There the \lean{MapPoints.p000_conformal_exceeds,MapPoints.p001_conformal_exceeds,MapPoints.p002_conformal_exceeds,MapPoints.p029_conformal_exceeds,MapPoints.p058_conformal_exceeds}
+perturbative treatment fails and the point is only unexcluded. The cause of the large $\beta$ is screening: as $M$ falls, the Sun, the Earth, the MaNGA hosts and \lean{MapHeadline.row_m00_bsq}
+eventually the stars of the dwarfs themselves screen out, so none of the encoded tests can see a force
+that diffuse gas still feels in full. The dwarf offset at the cap stays near $0.37$--$0.44$ throughout, \lean{MapHeadline.row_m00_dwarf_at_cap,MapHeadline.row_m10_dwarf_at_cap}
+which is what the scatter of three dwarfs permits.
+
+This is a gap in the list of constraints, not an allowed signal, and three candidate closures can be
+assessed now (\texttt{untested\_region.py}, at the largest allowed coupling of all $203$ points). \script{untested_region.py}
+
+\emph{The hot halo cannot close it.} The O\,\textsc{vii}/O\,\textsc{viii} emission that fixes the hot gas
+density slope, $\beta = 0.50\pm0.03$ at about $2\times10^6$~K~\cite{miller2015}, comes mostly from \lit\cite{miller2015}
+$r \lesssim 50$~kpc. There the gas-minus-star pull is at most $0.16$ of gravity anywhere in the region, \script{untested_region.py}
+because the field is still screened, which any hydrostatic budget for the hot gas absorbs. At
+100~kpc it reaches $23$ times gravity, so tracers of gas at 100~kpc and beyond (the Magellanic Stream, \script{untested_region.py}
+ram-pressure density estimates) are what can test it.
+
+\emph{Other isolated dwarfs do not close it with current data.} A dwarf lighter than WLM screens
+less, so the natural extension of the dwarf test is to add such dwarfs with measured halo masses.
+Read et al.~\cite{read2017} fit H\,\textsc{i} rotation curves of isolated dwarfs; the only Local Group
+ones lighter than WLM, near enough for individual-star kinematics, are Aquarius (DDO~210) and \nonum
+Pegasus (DDO~216). Read et al. class Pegasus as a disequilibrium case with an irregular rotation \nonum
+curve. The stars of Aquarius are supported by random motions~\cite{kirby2017}, and the rotation they
+do show is misaligned with, or counter to, that of its gas~\cite{hermosa2020}, a sign of recently
+accreted gas. Neither gives a gas--star comparison of a system in equilibrium.
+
+\emph{Leo~T is the one candidate, and it falls just short.} Leo~T is the least massive galaxy with gas,
+with old stars at $\sigma = 8.14^{+1.66}_{-1.38}~\mathrm{km\,s^{-1}}$~\cite{vaz2023} and $4.1\times10^5\,M_\odot$ of \lit\cite{vaz2023,adams2018}
+H\,\textsc{i}~\cite{adams2018}. Its halo mass, $M_{200} = 3.5$--$7.5\times10^8\,M_\odot$ from matching \lit\cite{read2017}
+simulations~\cite{read2017}, fixes the predicted gas--star offset at 0.3~kpc without a further choice. \script{untested_region.py}
+A Leo~T measurement finding $D = 0\pm\sigma$ excludes every untested point at $95\%$ if \nonum
+$\sigma \leq 1.01$ at the low end of that mass range and $\sigma \leq 0.33$ at the high end. The stellar \script{untested_region.py}
+dispersion alone puts about $\pm0.38$ on $D$ (its $19\%$ error, doubled for a mass), before any \nonum
+error from the gas, whose support is pressure, not rotation, and needs a hydrostatic model. So
+current data would exclude much of the region but, at the cautious end of the mass range, not all
+of it. I do not encode the Leo~T test and make no claim of exclusion; the measurement that decides
+the region is a Leo~T gas--star offset to $\pm0.33$ or better, for which a larger stellar velocity \nonum
+sample is the main need. The Lyman-$\alpha$ forest might see small-scale structure seeded after
+symmetry breaking (Sec.~\ref{sec:early}), but the growth calculation across this region has not been
+done, so it is a candidate test, not a closure. At the lowest masses the domain-wall bound of
+Sec.~\ref{sec:model} is within a factor of two of the coupling the dwarfs allow, and may close that edge.
+
+\section{A CE$\nu$NS island with two handles}
+\label{sec:cevns}
+
+A $U(1)_{B-L}$ vector, massive through a $B-L$-breaking scalar of charge 2, couples coherently to nuclei \nonum
+(charge $A=N+Z$) and to neutrinos, shifting the coherent elastic
+neutrino-nucleus scattering rate by
+\begin{equation}
+\frac{\delta\sigma}{\sigma_{\mathrm{SM}}} \approx
+2\sqrt{2}\,\frac{g_B^2}{G_F\,(m_B^2 + q^2)}\,
+\frac{N+Z}{\,N-(1-4\sin^2\theta_W)Z\,}, \lean{VectorPortal.shift_scales_g2,VectorPortal.shift_pos,VectorPortal.shift_zero_coupling}
+\label{eq:cevns}
+\end{equation}
+with $q \approx 50$~MeV for stopped-pion sources. In the Standard Model the coherent amplitude carries \nonum
+$(G_F/\sqrt2)(-Q_W/2)$ with $Q_W = N-(1-4\sin^2\theta_W)Z$; the $B_\mu$ exchange carries \nonum
+$-g_B^2A/[2(m_B^2+q^2)]$, since the left-handed neutrino has $B-L$ charge $-1$ and the nucleus $A$. The two have \nonum
+the same sign, so the interference is constructive, and twice their ratio is Eq.~\eqref{eq:cevns}. Scanning the \lit\cite{akimov2017}
+$(g_B,m_B)$ plane against published constraints---SN~1987A cooling and \nonum
+trapping~\cite{cerdeno2023,sn2026}, beam dumps, NA64~\cite{na64bl2026}, BaBar/LHCb/KLOE,
+Borexino Phase~II solar-neutrino scattering on electrons~\cite{coloma2022},
+COHERENT's CsI rate~\cite{akimov2017,akimov2022} and
+dedicated $B-L$ analyses~\cite{cadeddu2021}, and the first solar $^8$B \nonum
+CE$\nu$NS measurements~\cite{pandax2024,xenon2024} with the mediator bounds
+derived from them~\cite{deromeri2025}---one island survives, given these limits, their published likelihoods and the NA64 digitization below (Fig.~\ref{fig:blplane} shows the limits encoded here, and Table~\ref{tab:blconstraints} in Appendix~\ref{app:blconstraints} lists every constraint and how it enters):
+$m_B \approx 100$--$200$~MeV, $g_B \approx 10^{-5}$--$5\times10^{-5}$, \lit\cite{cadeddu2021,na64bl2026,sn2026}
+bounded below by beam-dump and SN~1987A exclusions and above by the \nonum
+COHERENT and NA64 limits, with the quoted upper edge set by the CsI rate analyses~\cite{cadeddu2021}.
+The closure of the island from below and its upper edge rest on those cited analyses, not on Fig.~\ref{fig:blplane}, which shows only the encoded subset;
+I take the point in the upper part of the island, where the CE$\nu$NS signal is largest. The point
+\begin{equation}
+(g_B, m_B) = (3.3\times10^{-5},\,100~\mathrm{MeV}) \lean{FrontierPort.island_passes_SN}
+\label{eq:island}
+\end{equation}
+lies above the SN~1987A trapping band and produces \lean{FrontierPort.island_passes_SN}
+$\delta\sigma/\sigma_{\mathrm{SM}} = 3.80\%$ (Cs), $3.83\%$ (I), \lean{CEvNSPort.cesium,CEvNSPort.iodine}
+$4.09\%$ (Ar), with $\sin^2\theta_W = 0.2312$, at the stopped-pion momentum transfer $q = 50$~MeV \lean{CEvNSPort.argon}
+($T \approx 10$~keV nuclear recoil on Cs) and to first order in the $B$ amplitude; the quadratic term \lean{CEvNSRate.cesium_q50_quadratic}
+adds one percent of the shift ($3.84\%$ for Cs). An experiment counts events rather than measuring a \lean{CEvNSRate.cesium_q50_exact}
+cross section at one $q$. Summed over the SNS flux (prompt $\nu_\mu$ and delayed $\nu_e$, $\bar\nu_\mu$) and
+over nuclear recoils above threshold, the CsI event rate rises by $4.0\%$ above 3~keV, $3.9\%$ above 5~keV, \lean{CEvNSRate.csi_rate_3keV,CEvNSRate.csi_rate_5keV}
+$3.7\%$ above 8~keV, $3.4\%$ above 12~keV and $3.0\%$ above 20~keV, and $0.05$--$0.1$ points less \lean{CEvNSRate.csi_rate_8keV,CEvNSRate.csi_rate_12keV,CEvNSRate.csi_rate_20keV}
+at the low-energy $\sin^2\theta_W = 0.2386$. These rates are proved, not just computed: the shift \lean{CEvNSRate.csi_rate_3keV_s2w,CEvNSRate.csi_rate_5keV_s2w,CEvNSRate.csi_rate_8keV_s2w,CEvNSRate.csi_rate_12keV_s2w,CEvNSRate.csi_rate_20keV_s2w}
+falls with recoil energy, so in each recoil bin (0.1--0.5~keV wide) it lies between its values at the \lean{CEvNSRate.list_bounds}
+bin edges whatever the spectrum does inside the bin. The only input from outside the proof is \nonum
+the Standard-Model share of events in each bin (Helm form factor); dropping the form factor \script{cevns_bins.py}
+altogether changes the rate shifts by less than $0.14$ points. \script{cevns_bins.py}
+At CE$\nu$NS momenta the running value is larger but below $0.25$~\cite{pdg2024}. A larger value \lit
+raises the weak charge and lowers every shift, so the $Z$-pole value is the conservative choice: \nonum
+on germanium the shift stays below $5.02\%$ for every $\sin^2\theta_W$ in $[0.2312, 0.25]$. \lean{SMLibBridge.ge_shift_any_s2w,SMLibBridge.island_allowed_any_s2w}
+The shift is positive because the interference is constructive~\cite{cadeddu2021}. With $B-L$ charges $-1$ for \lit
+the neutrino and $+1$ per nucleon, the $B$ exchange amplitude has the sign of the product \nonum
+of charges, the same sign as the Standard Model neutral-current amplitude, which is
+dominated by the neutron's vector coupling $g_V^n = -1/2$. \lit\cite{cadeddu2021}
+The NA64 margin rests on a digitization of the published figure. NA64 publishes its
+$B-L$ limit only as a figure, for unbroken $B-L$ with Dirac neutrinos~\cite{na64bl2026}. \lit
+With heavy Majorana right-handed neutrinos the invisible branching ratio drops
+from $0.75$ to $0.60$, weakening the missing-energy limit by $\sqrt{1.25}=1.118$. \lean{CEvNSPort.na64_brs,LegacyPort.na64_broken_factor}
+The point is therefore excluded if and only if NA64's unbroken limit at
+100~MeV lies below $2.95\times10^{-5}$; this is an exact, machine-checked \lean{NA64Condition.excludedA_iff,NA64Condition.guThreshold_value}
+condition; the 100~MeV value itself is available only from the \nonum
+published figure. Extracting the curve's vector path from the PDF, not a raster image, gives $7.54\times10^{-5}\,(\pm2\%)$ at 100~MeV: \script{digitize_fig6.py}
+the axes are calibrated from the tick-mark vectors, every tick label is checked against that calibration,
+the $\pm2\%$ is the stroke width, and the $28$ extracted points are in the archive (\texttt{fig6\_top\_curve\_points.csv}); \script{digitize_fig6.py}
+on the lower edge of that reading the point survives NA64 by a factor above $2.5$ ($2.55$ on the centerline). \lean{NA64Condition.benchmark_survives_na64,NA64Condition.margin_digitized}
+The 2026 COHERENT germanium result~\cite{coherentgemini2026}---$124^{+14}_{-12}$ \lit
+events, $0.98\pm0.10\pm0.10$ versus the Standard Model, $14\%$ total---is the \lean{LegacyPort.gemini_total_14pct}
+most precise stopped-pion CE$\nu$NS measurement to date. The reactor measurement of
+CONUS+~\cite{conusplus2026}, also on germanium, finds $1565\pm155$ events against $1701\pm198$ \lit
+expected. On natural germanium the island's shift is largest at zero momentum transfer, \nonum
+$5.02\%$, and with the likelihood rule of Sec.~\ref{sec:constraints} the island's total $\chi^2$ \lean{NeutrinoData2026.ge_shift_le_q0,NeutrinoData2026.ge_shift_q0}
+against both data sets stays below $2.7055$ at every momentum transfer, as does the Standard \lean{NeutrinoData2026.island_allowed_by_ge2026}
+Model's. Neither measurement resolves a shift this size: one standard deviation is $14\%$ \lean{NeutrinoData2026.not_decisive}
+for COHERENT and, from statistics alone, $9\%$ for CONUS+. \lean{NeutrinoData2026.not_decisive}
+For the COHERENT germanium measurement itself, event-weighted over the stopped-pion spectrum, the island \nonum
+raises the rate by at most $4.3\%$ (nuclear-recoil threshold $3$~keV; $3.6\%$ above $20$~keV), \script{cevns_rate_check.py}
+a predicted ratio of $1.043$ against the published $0.98$: $0.45\sigma$ above it, with the Standard \lean{NeutrinoData2026.gemini_island_sigma}
+Model $0.14\sigma$ below. This is a consistency check; no bound changes. The collaboration's \lean{NeutrinoData2026.gemini_sm_sigma}
+update~\cite{coherentupdate2026} puts
+percent-level precision on the roadmap, which is the phase that decides this prediction \nonum
+(Fig.~\ref{fig:precision}).
+
+The second handle comes free: at $m_B \sim 100$~MeV the propagator \nonum
+$(m_B^2+q^2)^{-1}$ distorts the recoil spectrum, not just the total rate,
+and the distortion has a definite sign---the shift falls monotonically with \lean{VectorPortal.recoil_tilt_sign}
+recoil energy (Table~\ref{tab:tilt}, Fig.~\ref{fig:tilt}). Rate and shape
+together support or exclude the island.
+
+\begin{table}[htbp]
+\centering
+\caption{Fractional CE$\nu$NS rate shift versus nuclear recoil energy at the
+island point of Eq.~\eqref{eq:island} for CsI, weighting the two nuclei by their
+Standard-Model rates ($\propto Q_W^2$). $T$ is the nuclear-recoil energy; detectors measure
+electron-equivalent energy through the quenching factor. The $\sim$40\% tilt across the \lean{LegacyPort.tilt_40pct}
+COHERENT region of interest is the second falsifiable handle: a flat,
+energy-independent deviation would exclude the $(m_B^2+q^2)^{-1}$
+propagator, while the tilt measures $m_B$.}
+\label{tab:tilt}
+\begin{tabular}{lccccccc}
+\toprule
+$T$ (keV) & 1 & 5 & 10 & 15 & 20 & 30 & 50 \nonum \\
+\midrule
+$\delta\sigma/\sigma_{\mathrm{SM}}$ & 4.7\% & 4.3\% & 3.8\% & 3.5\% & 3.2\% & 2.8\% & 2.2\% \lean{TiltPort.row1,TiltPort.row5,TiltPort.row10,TiltPort.row15,TiltPort.row20,TiltPort.row30,TiltPort.row50} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_cevns_recoil_tilt.pdf}
+\caption{Fractional CE$\nu$NS rate shift versus nuclear recoil energy at the
+island point $(g_B, m_B) = (3.3\times10^{-5},\,100~\mathrm{MeV})$ for CsI; \lean{TiltPort.row1}
+squares are the Table~\ref{tab:tilt} values.}
+\label{fig:tilt}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig7_bl_plane.pdf}
+\caption{The $U(1)_{B-L}$ plane: selected encoded constraints only, not the full set that closes the island (all are listed in Table~\ref{tab:blconstraints}). Drawn from archived data: the \nonum
+SN~1987A cooling and LESNe regions~\cite{sn2026} and the NA64 limit~\cite{na64bl2026}, both read from the \nonum
+vector paths of the published figures (NA64 weakened by $\sqrt{1.25}$ for heavy Majorana neutrinos), and \lean{LegacyPort.na64_broken_factor}
+the 2026 germanium CE$\nu$NS data with the shift formula at $q\to0$. The star is the island point; the \nonum
+germanium limit lies a factor $1.58$ above it in $g_B$ and NA64 a factor $2.55$. Beam-dump, BaBar, \script{bl_exclusion.py}
+LHCb, KLOE and CsI limits, which close the island from below and above in the cited analyses~\cite{cadeddu2021}, \nonum
+are not redrawn. Generated by \texttt{bl\_exclusion.py}.}
+\label{fig:blplane}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig8_cevns_precision.pdf}
+\caption{The island's CE$\nu$NS signal against measurement precision. The shaded band is the CsI \nonum
+event-rate shift, $3.0$--$4.0\%$ by threshold; the dashed line is the largest germanium shift, $5.02\%$. \lean{CEvNSRate.csi_rate_3keV,CEvNSRate.csi_rate_20keV,NeutrinoData2026.ge_shift_le_q0}
+Bars are one standard deviation: COHERENT germanium, $14.1\%$ total~\cite{coherentgemini2026}; \lean{LegacyPort.gemini_total_14pct}
+CONUS+, $9.1\%$ from statistics alone~\cite{conusplus2026}; NUCLEUS, the projected $\sim$20\%~\cite{nucleus2026} \lean{NeutrinoData2026.not_decisive}
+(a different target, for which the shift is not computed here). The bottom row is the statistics-only \protect\lit\cite{nucleus2026}
+precision a $3\sigma$ detection needs, one third of the shift ($N=9/\delta^2$ events). Every \lean{LegacyPort.three_sigma_budget}
+current or projected bar extends past the signal. Generated by \texttt{make\_figures.py}.} \script{make_figures.py}
+\label{fig:precision}
+\end{figure}
+
+Two remarks on detection requirements. First, the timeline: a $3\sigma$ rate detection
+needs $\approx 6{,}200$ events (statistical only; systematics must also reach the percent level, \lean{LegacyPort.three_sigma_budget,Benchmark6FM.cevns_3sigma}
+against $10\%$ in the current germanium result), and separating the 1~keV \lean{LegacyPort.gemini_total_14pct}
+and 30~keV tilt bins at $5\sigma$ needs $\approx1.4\times10^{5}$ events per bin---a \lean{LegacyPort.tilt_bin_budget_5sigma}
+next-generation target (COH-Ar-750 / DUNE-CE$\nu$NS era), not the next data \nonum
+release. The tilt is the confirmation handle, not the discovery handle.
+Second, reactor CE$\nu$NS tests the island's rate but not its propagator: at reactor momentum
+transfers a 100~MeV mediator is deep in the contact-interaction limit, so \nonum
+the signal is a flat few-percent shift (e.g.\ $4.9\%$ for $^{74}$Ge to first order, $5.0\%$ exactly) with no tilt. \lean{CEvNSRate.ge74_contact_exact} CONUS+ cannot yet \lean{TiltPort.ge74_contact}
+resolve it (above), nor can the projected $\sim$20\% precision of the NUCLEUS physics run~\cite{nucleus2026}. \lit
+A recent combined analysis of reactor, COHERENT, and IceCube data in light-$Z'$
+models~\cite{rathsman2026} focuses on the $\sim$17~MeV region and does not \lit
+close the 100~MeV island. \nonum
+
+\textbf{Exclusion:} a percent-level null at stopped-pion sources excludes the
+island; a flat recoil spectrum at any positive rate excludes the propagator
+interpretation; an NA64 unbroken limit below $2.95\times10^{-5}$ at 100~MeV \lean{NA64Condition.guThreshold_value}
+excludes the point.
+
+\section{When the field switches on}
+\label{sec:early}
+
+The minimum of $V_{\mathrm{eff}}$ sits at $\phi=0$ while the mean matter density exceeds $\rho_c$, so in the \nonum
+homogeneous background the field is off whenever \nonum
+$\Omega_m(1+z)^3 > \rho_c/\rho_{\mathrm{crit},0}$. \nonum
+Counting matter alone is conservative: radiation has zero trace, and a partly relativistic species adds between zero and its full density, so it can only keep the field off longer. \lean{TraceCoupling.radiation_traceless,TraceCoupling.pinned_with_any_species}
+Over the whole map ($\rho_c \leq 1000\,\rho_{\mathrm{crit},0}$) it is \lean{MapHeadline.zssb_1000_0}
+off at every $z \geq 13.7$, so nucleosynthesis, recombination and the 21~cm epoch near $z \approx 17$ are \lean{MapHeadline.zssb_1000_0}
+untouched at every point. At every row maximum of Table~\ref{tab:rows} ($\rho_c \leq 133$) it is off at \lean{MapHeadline.zssb_133_35}
+every $z \geq 6.51$, so halo abundances at the redshifts of the JWST faint-end counts~\cite{chemerynska2026} \lean{MapHeadline.zssb_133_35}
+are those of $\Lambda$CDM there in the homogeneous-background approximation. At the row maxima where LLR binds ($\rho_c \leq 42$) the field \lean{MapHeadline.zssb_42_17}
+switches on only below $z = 4.12$. After symmetry breaking the coupling and mass grow as \lean{MapHeadline.zssb_42_17}
+$\beta(a)^2 = \beta^2 s(a)$ and $m(a)^2 = 2\mu^2 s(a)$, the curvature of $V_{\mathrm{eff}}$ at the broken minimum, with
+$s(a) = 1-\rho(a)/\rho_c = 1-(a_{\mathrm{SSB}}/a)^3$, since $\rho\propto a^{-3}$ and $\rho(a_{\mathrm{SSB}})=\rho_c$, and the growth \lean{ScreenedScalar.beta_a_sq,ScreenedScalar.mass_a_sq,ScreenedScalar.ssbFactor_of_scaling,TraceCoupling.mass_coeff_ssb}
+enhancement on a comoving mode $k$ is $2\beta(a)^2\,k^2/(k^2 + a^2 m(a)^2)$~\cite{hinterbichler2011}, which is \nonum
+non-negative and suppressed beyond the Compton wavelength, below $391$~kpc at every unflagged point. \lean{Puzzles.growth_enh_nonneg} \script{benchmark_select.py}
+For the parameters with $\rho_c > 300\,\rho_{\mathrm{crit},0}$, where the field switches on before $z = 9$, \nonum
+the early-growth calculation has not been done and I make no claim.
+
+\section{What the scalar does not explain}
+\label{sec:puzzles}
+
+Table~\ref{tab:puzzles} lists the standing puzzles and what the scalar does to each anywhere on the map.
+Three facts carry most of it: in the homogeneous background the field is off at $z \geq 13.7$; its force is attractive everywhere, \lean{MapHeadline.zssb_1000_0,Puzzles.attractive}
+so it can only deepen potential wells; and its range is below $391$~kpc at every unflagged point. Switching the force on raises \script{benchmark_select.py}
+the effective $G$, which at fixed angular momentum shrinks orbits and raises the enclosed density, \lean{CuspCore.switch_on_contracts,CuspCore.switch_on_densifies}
+so real cusps deepen rather than core. In the untested region (Sec.~\ref{sec:untested}) the scalar is not
+excluded from producing large gas-only effects, and the table says so.
+
+\begin{table}[htbp]
+\centering
+\caption{Open problems and what the scalar does to each on the map.}
+\label{tab:puzzles}
+\begin{tabular}{p{2.6cm}p{1.9cm}p{3.6cm}}
+\toprule
+Puzzle & Effect & Reason \\
+\midrule
+BBN, lithium; CMB, early $H_0$; EDGES & none & field off at $z \geq 13.7$ \lean{MapHeadline.zssb_1000_0} \\
+$S_8$ tension & wrong sign & raises growth; range $\ll 8\,h^{-1}$~Mpc at unflagged points \lean{Puzzles.growth_enh_nonneg} \\
+Cusp--core, too-big-to-fail & wrong sign & attractive, contracts halos \lean{Puzzles.attractive,CuspCore.switch_on_contracts} \\
+MOND-like rotation curves & tested region: below $3.277\%$ at 150~kpc ($3.79\%$ without WLM); untested region: open & gas-only, stars screened \lean{MapHeadline.region_llr,MapPoints.sens_nowlm_r3} \\
+Wide-binary anomaly & none & both stars screened \lean{Lemmas.twoBody_le_unscreened} \\
+Dark energy & none & independent $\rho_\Lambda$ \nonum \\
+Dark matter & not a candidate & cold dark matter retained \nonum \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{What the model rules out}
+\label{sec:excluded}
+
+A theory that cannot say no to itself cannot be trusted when it says yes.
+The following conclusions are natural to draw for this model and are ruled out by its own
+mathematics or by data. A benchmark that passes Cassini alone, $M = 5\times10^{-4}M_{\mathrm{Pl}}$ and \nonum
+$\rho_c = 300\,\rho_{\mathrm{crit},0}$ at the Cassini bound $\beta < 0.465$, is excluded by lunar laser ranging \dead
+by a factor of $5.6\times10^{5}$ (Sec.~\ref{sec:constraints}), so no Cassini-only analysis of this model \script{llr_check.py}
+is sufficient. The LLR signal is negative, because the Earth is more screened than the Moon; treating \nonum
+it as positive lets the point $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$, $\beta = 0.55$ pass, but with the derived \script{llr_check.py}
+sign it is excluded at $95\%$. The solar-neighbourhood wide-binary bound does not cap the coupling, \nonum
+because both members of a wide binary are screened stars, and for the same reason neither Gaia \lean{Benchmark6FM.wide_binaries_toothless}
+proper-motion anomalies nor stellar streams are unscreened tracers. The LMC's orbit is not used either:
+its halo's own screening charge has not been computed here. An early-structure
+bound from JWST does not apply where the field is still off at the redshift it assumes. \lean{LegacyPort.off_above_zSSB}
+Finally, the scalar does not source dark energy from galaxies, release latent heat at the transition,
+explain the 511~keV line, support cored profiles through gradient pressure, or stabilize Jeans \nonum
+modes through dark-energy pressure, and neither neutrinos nor the scalar are the dark matter \nonum
+(neutrinos supply under $1.1\%$ of it). \lean{Benchmark6FM.neutrinos_not_DM}
+
+\section{What each dataset will say}
+\label{sec:decision}
+
+Table~\ref{tab:decision} turns the map into a list of measurements. For each dataset it gives the part of
+the model it tests, what a signal would look like, and what a null result would exclude. The most direct
+proposed test is the first entry: a gas--star comparison in isolated dwarfs at precision $0.1$, with \nonum
+satellites of the Milky Way as the control, because the coupling-free ratio $D/s$ ties that offset to the
+outer-halo excess at every point of the map.
+
+\begin{table*}[htbp]
+\centering
+\caption{Decision table: the measurement that decides each claim.}
+\label{tab:decision}
+\begin{tabular}{p{4.2cm}p{3.2cm}p{4.6cm}p{4.6cm}}
+\toprule
+Dataset & Tests & If a signal & If null \\
+\midrule
+Gas--star offsets in isolated vs.\ satellite dwarfs, precision $0.1$ & map, all regimes & \nonum
+isolated offset, none in satellites; $D/s = 8.3$--$73.9$ where LLR binds & \lean{MapHeadline.row_m12_dwarf_link,MapHeadline.row_m14_dwarf_link}
+caps the outer-halo excess near $1.2\%$ at $M = 2\times10^{-4}\,M_{\mathrm{Pl}}$ and tightens every dwarf-bound row \lean{MapHeadline.row_m12_dwarf_link} \\
+Improved LLR solutions & Solar System regime & Moon falls faster; matching outer-halo excess & \nonum
+allowed excess for $M \geq 2\times10^{-4}\,M_{\mathrm{Pl}}$ falls in proportion to the error \nonum \\
+Outer-halo gas vs.\ stellar kinematics, 50--200~kpc & radial shape & \nonum
+differential rising as $R(r)$, turning on between 100 and 150~kpc & \script{map_figure.py}
+bounds $\beta$ at each point; a different shape excludes the mechanism \\
+Leo~T gas--star, gas at $r \gtrsim 100$~kpc, Lyman-$\alpha$ forest & untested region & large gas-only effects & a Leo~T gas--star offset to $\pm0.33$ closes the low-$M$ region; Lyman-$\alpha$ and domain walls are candidate tests, not yet computed there \script{untested_region.py} \\
+COHERENT percent-level phase & CE$\nu$NS island & CsI event rate up $3.0$--$4.0\%$ (by threshold) and $4.7\%\to2.8\%$ tilt & \lean{CEvNSRate.csi_rate_3keV,CEvNSRate.csi_rate_20keV} \lean{TiltPort.row1,TiltPort.row30}
+percent-level null excludes the island \\
+NA64 limit at 100~MeV (digitized, $\pm2\%$) & island point & unbroken limit above $2.95\times10^{-5}$ & \script{digitize_fig6.py} \lean{NA64Condition.guThreshold_value}
+limit below it excludes the point \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{What the verification establishes}
+\label{sec:verification}
+
+The annotated edition tags each number L (Lean theorem), N (solver output) or C (conditional).
+Every number tagged L is the conclusion of a theorem in the supplied Lean~4
+library JVGPhysicsProver (Lean~4.35.0, Mathlib~v4.35.0), compiled with zero \nonum
+\texttt{sorry} and only the three standard axioms (\texttt{propext}, \nonum
+\texttt{Classical.choice}, \texttt{Quot.sound}). For the map, Lean takes the solver outputs at each
+point (field at the Sun, the four body charges, the force ratios in the MaNGA host, the dwarfs
+and the Milky Way) as declared inputs, recomputes every likelihood from them, and proves the
+allowed coupling to a relative tolerance of $10^{-6}$ and every bound and ratio quoted here. The solver, the halo models and the measurements are outside the proofs. \lean{MapHeadline.row_m12_bsq}
+Two of those inputs are also checked: at each of the $29$ grid masses, Lean bounds the uniform-sphere charge \lean{MapPoints.charges_M00,MapPoints.charges_M28}
+of the Earth and of the Moon rigorously and shows that the declared values agree with it to within $10^{-11}$, \lean{MapPoints.earth00,MapPoints.moon28}
+which fixes the Earth--Moon coefficient to three parts in $10^{9}$. The map's headline \lean{MapPoints.gap00,MapPoints.gap28}
+theorems are generated by a script whose selection rules are fixed in its header. Lean
+establishes that each tagged conclusion follows from the declared inputs; it does not establish
+that the inputs---the solver profiles (tagged N), the halo models, or the measurements---are true.
+Only experiment does that. A supplied script checks this manuscript against the compiled
+library: it rejects untagged numbers, citations of theorems absent from the audit, and numbers
+on a list of retired values.
+Lean~4 has been used to formalize general results of high-energy physics in the HepLean (now \nonum
+PhysLean) library~\cite{toobysmith2025}, such as index notation and anomaly cancellation; the aim here \lit\cite{toobysmith2025}
+is narrower and complementary: every numerical claim of one phenomenological analysis, each checked \nonum
+against its declared inputs. \nonum
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The screened scalar has no benchmark that survives without a hand-picked number, so this paper
+reports where it can live, in three kinds of statement. \emph{From the model's equations alone:} the
+Moon is less screened than the Earth, so lunar laser ranging sees the force with a definite sign; and
+at every point the outer-halo excess, the Earth--Moon signal and the dwarf gas--star offset are tied by
+ratios free of the coupling. \emph{Conditional on the compiled data and stated models:} lunar laser \nonum
+ranging decides for $M \geq 2\times10^{-4}\,M_{\mathrm{Pl}}$ and caps the outer-halo gas excess below $3.277\%$ ($3.79\%$ if WLM is dropped); \lean{MapHeadline.region_llr,MapPoints.sens_nowlm_r3}
+three dwarfs decide just below, with caps of $7.9$--$22.5\%$ that rest on WLM's pre-specified errors and \lean{MapHeadline.row_m11_attained,MapHeadline.row_m07_attained}
+loosen when WLM is dropped (Table~\ref{tab:sensitivity}); for $M \leq 1.25\times10^{-4}\,M_{\mathrm{Pl}}$ only those \script{benchmark_select.py}
+dwarfs reach the force; and the $B-L$ sector survives in one island. \emph{Still to be measured:} the
+most direct proposed test is a dwarf gas--star comparison at precision $0.1$, with satellites as the \nonum
+control; a Leo~T comparison would close the untested region; and percent-level CE$\nu$NS data decide
+the island. Every number is traced to its theorem or script, and the claims stop where the math stops.
+
+\section*{Statements and declarations}
+
+\emph{Funding.} No funding was received for this work.
+
+\emph{Competing interests.} The author owns Ace's Of Diamonds Technologies LLC, which holds the copyright to the verification scripts used in this work; the scripts are free to run for verification. The author declares no other competing interests.
+
+\emph{Use of AI tools.} I conducted this research without institutional support or funding. The analysis code, Lean proofs and manuscript drafting were done with the assistance of AI models Claude and Kimi; the research ideas and analysis choices are my own, independent of AI models, and I directed the work and take full responsibility for its content.
+
+\emph{Data and code availability.} The Lean~4 library, the solvers that produce every N-tagged input, the scripts that check \nonum
+this manuscript against the compiled library, and the annotated edition of this paper (every tag \nonum
+printed with its theorem or script name) are archived at Zenodo~\cite{zenodoarchive}, \nonum
+doi:\codedoi. The Lean library and solvers are released under \nonum
+the Apache License~2.0 and this manuscript under CC~BY~4.0; the checking scripts are not openly \nonum
+licensed, but anyone may run them unmodified to reproduce the verification (\texttt{LICENSE-PIPELINE} in the archive). \nonum
+
+\appendix
+\section{The screening charge of a uniform sphere}
+\label{app:charge}
+
+Write $\psi=\phi/\phi_0$ and $u=r/R$ for a uniform body of density $\rho$ and radius $R$. Inside,
+$\rho \gg \rho_c$, so the minimum of $V_{\mathrm{eff}}$ is at $\psi=0$ and the field is small; dropping the \nonum
+cubic term and $\mu^2$ against $\rho/M^2$, Eq.~\eqref{eq:radial} becomes
+\begin{equation}
+\psi'' + \frac{2}{u}\psi' = \kappa^2\psi, \qquad \kappa^2 = \frac{\rho R^2}{M^2} = \frac{6\Phi M_{\mathrm{Pl}}^2}{M^2},
+\label{eq:interior}
+\end{equation}
+with $\Phi = GM_{\mathrm{body}}/R$ and $8\pi G = M_{\mathrm{Pl}}^{-2}$. The solution regular at the centre is \nonum
+$\psi = A\sinh(\kappa u)/u$. Outside, the field is $\psi = \psi_{\mathrm{bg}} - C/u$. This assumes \nonum
+$R \ll m_{\mathrm{bg}}^{-1}$, with $\psi_{\mathrm{bg}}$ the local background value (for the Sun, $\psi_\odot$), not the vacuum value. \lean{Screening.interior_solves}
+Matching $\psi$ and $\psi'$ at $u=1$ gives $A = \psi_{\mathrm{bg}}/(\kappa\cosh\kappa)$ and
+\begin{equation}
+C = \psi_{\mathrm{bg}}\left(1 - \frac{\tanh\kappa}{\kappa}\right).
+\end{equation}
+A body too light to screen itself responds linearly to the background, with charge
+$C_u = \psi_{\mathrm{bg}}\kappa^2/3$ (the same equation with $\psi \to \psi_{\mathrm{bg}}$ on the right). The \nonum
+screening charge is the ratio,
+\begin{equation}
+Q = \frac{C}{C_u} = \frac{3}{\kappa^2}\left(1 - \frac{\tanh\kappa}{\kappa}\right), \lean{Screening.charge_from_matching}
+\end{equation}
+which tends to one as $\kappa\to0$ and to $3/\kappa^2$ for large $\kappa$. Lean proves that the interior \nonum
+function solves Eq.~\eqref{eq:interior}, that the matching gives this $Q$, and that $0<Q<1$ with $Q$ \lean{Screening.Q_pos,Screening.Q_lt_one,Screening.Q_strictAnti}
+strictly decreasing in $\kappa$. Not covered by the proofs: the linearization inside the body, and
+non-uniform profiles (the polytropic Sun), for which only $0<Q\leq1$ and the LLR sign are proved \lean{ScreeningProfile.profile_Q_pos,ScreeningProfile.llr_sign_paper_models}
+(Sec.~\ref{sec:constraints}).
+
+\section{The $U(1)_{B-L}$ constraints}
+\label{app:blconstraints}
+
+Table~\ref{tab:blconstraints} lists every constraint named in the scan of Sec.~\ref{sec:cevns}, its source,
+and how it enters this paper. Only the supernova, NA64 and germanium rows are re-derived here, from archived
+data and the paper's own formulas; the Borexino bound is used as published, with the island's comparison to it proved
+in Lean; the others enter only as published in the cited analyses, and the closure
+of the island from below and its upper edge rest on those analyses.
+
+\begin{table*}[htbp]
+\centering
+\caption{The $U(1)_{B-L}$ constraints of Sec.~\ref{sec:cevns}. ``Encoded'': re-derived here from archived data
+and drawn in Fig.~\ref{fig:blplane}. ``Compared'': the published bound used as stated, with the island's comparison
+to it proved in Lean. ``Cited'': used as published in the cited analysis, not re-derived. \nonum}
+\label{tab:blconstraints}
+\begin{tabular}{p{3.2cm}p{3.0cm}p{1.6cm}p{6.6cm}p{2.3cm}}
+\toprule
+\raggedright Constraint & \raggedright Source & \raggedright Enters & \raggedright Treatment & \raggedright Checked here \tabularnewline
+\midrule
+\raggedright Supernovae: SN~1987A cooling and trapping, low-energy supernovae & \raggedright \cite{sn2026}; also \cite{cerdeno2023} & \raggedright encoded & \raggedright excluded regions as published, read from the vector paths of Fig.~5 of Ref.~\cite{sn2026}; the island coupling lies above the excluded band $1.7\times10^{-11} < g_B < 4.6\times10^{-8}$ ($m_B \lesssim 145$~MeV) & \raggedright Lean \lean{FrontierPort.island_passes_SN} \tabularnewline
+\raggedright NA64 missing energy & \raggedright \cite{na64bl2026} & \raggedright encoded & \raggedright limit for unbroken $B-L$ with Dirac neutrinos, published only as a figure; read from the vector path of its Fig.~6 ($28$ points, $\pm2\%$ stroke width) and weakened by $\sqrt{1.25}$ for heavy Majorana neutrinos; the island point is excluded if and only if the unbroken limit at 100~MeV lies below $2.95\times10^{-5}$; margin $2.55$ & \raggedright Lean; digitization script \lean{NA64Condition.excludedA_iff,NA64Condition.benchmark_survives_na64,LegacyPort.na64_broken_factor} \script{digitize_fig6.py} \tabularnewline
+\raggedright COHERENT germanium (2026) & \raggedright \cite{coherentgemini2026} & \raggedright encoded & \raggedright Gaussian, $0.98\pm0.14$ of the Standard Model; with CONUS+, the island's total $\chi^2$ stays below $2.7055$ at every momentum transfer; in Fig.~\ref{fig:blplane} at $q\to0$, a factor $1.58$ above the island in $g_B$ & \raggedright Lean; figure script \lean{LegacyPort.gemini_total_14pct,NeutrinoData2026.island_allowed_by_ge2026} \script{bl_exclusion.py} \tabularnewline
+\raggedright CONUS+ reactor germanium & \raggedright \cite{conusplus2026} & \raggedright encoded & \raggedright Gaussian, $1565\pm155$ events observed against $1701\pm198$ expected; combined with the row above in one $\chi^2$ & \raggedright Lean \lean{NeutrinoData2026.island_allowed_by_ge2026} \lit\cite{conusplus2026} \tabularnewline
+\raggedright Borexino Phase~II, solar $\nu$--$e$ scattering & \raggedright \cite{coloma2022} & \raggedright compared & \raggedright $\lvert g_B\rvert/m_B \le 1.4\times10^{-6}$~MeV$^{-1}$ (90\% CL, one-sided) above a few MeV, same coupling convention; the island is a factor $4.24$ below it in $g_B$; every point with $g_B \le 5\times10^{-5}$, $m_B \ge 100$~MeV passes & \raggedright Lean \lean{NeutrinoData2026.island_passes_borexino,NeutrinoData2026.borexino_margin,NeutrinoData2026.borexino_island_box} \lit\cite{coloma2022} \tabularnewline
+\raggedright COHERENT CsI rate and dedicated $B-L$ fits & \raggedright \cite{akimov2017,akimov2022,cadeddu2021} & \raggedright cited & \raggedright set the island's upper edge in Ref.~\cite{cadeddu2021}; this paper computes only the island's predicted CsI rate shift (Sec.~\ref{sec:cevns}) & \raggedright not re-checked \nonum \tabularnewline
+\raggedright Beam dumps & \raggedright as compiled in Ref.~\cite{cadeddu2021} & \raggedright cited & \raggedright close the island from below in the cited analysis; not redrawn & \raggedright not re-checked \nonum \tabularnewline
+\raggedright BaBar, LHCb, KLOE & \raggedright as compiled in Ref.~\cite{cadeddu2021} & \raggedright cited & \raggedright as published in the cited analysis; not redrawn & \raggedright not re-checked \nonum \tabularnewline
+\raggedright Solar $^8$B CE$\nu$NS (PandaX-4T, XENON) and mediator bounds from it & \raggedright \cite{pandax2024,xenon2024,deromeri2025} & \raggedright cited & \raggedright as published; not redrawn & \raggedright not re-checked \nonum \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{thebibliography}{99}
+\bibitem{bertotti2003} B.~Bertotti, L.~Iess, and P.~Tortora,
+``A test of general relativity using radio links with the Cassini spacecraft,''
+\textit{Nature} \textbf{425}, 374 (2003).
+\bibitem{planck2018} Planck Collaboration (N.~Aghanim \textit{et al.}),
+``Planck 2018 results. VI. Cosmological parameters,''
+\textit{Astron. Astrophys.} \textbf{641}, A6 (2020), arXiv:1807.06209.
+\bibitem{hinterbichler2010} K.~Hinterbichler and J.~Khoury,
+``Symmetron Fields: Screening Long-Range Forces Through Local Symmetry
+Restoration,'' \textit{Phys. Rev. Lett.} \textbf{104}, 231301 (2010),
+arXiv:1001.4525.
+\bibitem{hinterbichler2011} K.~Hinterbichler, J.~Khoury, A.~Levy, and A.~Matas,
+``Symmetron Cosmology,'' \textit{Phys. Rev. D} \textbf{84}, 103521 (2011),
+arXiv:1107.2112.
+\bibitem{vikram2018} V.~Vikram, J.~Sakstein, C.~Davis, and A.~Neil,
+``Astrophysical tests of modified gravity: stellar and gaseous rotation curves in
+dwarf galaxies,'' \textit{Phys. Rev. D} \textbf{97}, 104055 (2018), arXiv:1407.6044.
+\bibitem{landim2024} R.~G.~Landim, H.~Desmond, K.~Koyama, and S.~Penny,
+``Testing screened modified gravity with SDSS-IV-MaNGA,''
+\textit{Mon. Not. R. Astron. Soc.} \textbf{534}, 349 (2024),
+doi:10.1093/mnras/stae2096, arXiv:2407.08825.
+\bibitem{deason2021} A.~J.~Deason \textit{et al.},
+\textit{Mon. Not. R. Astron. Soc.} \textbf{501}, 5964 (2021).
+\bibitem{akimov2017} D.~Akimov \textit{et al.} (COHERENT Collaboration),
+``Observation of coherent elastic neutrino-nucleus scattering,''
+\textit{Science} \textbf{357}, 1123 (2017), arXiv:1708.01294.
+\bibitem{akimov2022} D.~Akimov \textit{et al.} (COHERENT Collaboration),
+``Measurement of the Coherent Elastic Neutrino-Nucleus Scattering Cross
+Section on CsI by COHERENT,'' \textit{Phys. Rev. Lett.} \textbf{129},
+081801 (2022), arXiv:2110.07730.
+\bibitem{coherentgemini2026} M.~Adhikari \textit{et al.} (COHERENT Collaboration),
+``Measurement of Coherent Elastic Neutrino-Nucleus Scattering on Germanium by COHERENT,''
+\textit{Phys. Rev. Lett.} \textbf{137}, 171801 (2026), arXiv:2603.17951.
+\bibitem{conusplus2026} CONUS+ Collaboration,
+``Precision measurement of coherent elastic neutrino-nucleus scattering at a nuclear reactor by CONUS+,''
+arXiv:2610.37318 (2026).
+\bibitem{coherentupdate2026} M.~Adhikari \textit{et al.} (COHERENT Collaboration),
+``The COHERENT Experiment: 2026 Update,'' arXiv:2602.15652 (2026).
+\bibitem{cadeddu2021} M.~Cadeddu \textit{et al.},
+\textit{JHEP} \textbf{01}, 116 (2021), arXiv:2008.05022.
+\bibitem{cerdeno2023} D.~G.~Cerde\~no, M.~Cerme\~no, and Y.~Farzan,
+\textit{Phys. Rev. D} \textbf{107}, 123012 (2023).
+\bibitem{pandax2024} Z.~Bo \textit{et al.} (PandaX-4T Collaboration),
+\textit{Phys. Rev. Lett.} \textbf{133}, 191001 (2024), arXiv:2407.10892.
+\bibitem{xenon2024} E.~Aprile \textit{et al.} (XENON Collaboration),
+\textit{Phys. Rev. Lett.} \textbf{133}, 191002 (2024), arXiv:2408.02877.
+\bibitem{deromeri2025} V.~De Romeri, D.~K.~Papoulias, and C.~A.~Ternes,
+\textit{JCAP} \textbf{05}, 012 (2025), arXiv:2411.11749.
+\bibitem{coloma2022} P.~Coloma, M.~C.~Gonzalez-Garcia, M.~Maltoni, J.~P.~Pinheiro, and S.~Urrea,
+``Constraining new physics with Borexino Phase-II spectral data,''
+\textit{JHEP} \textbf{07}, 138 (2022), arXiv:2204.03011.
+\bibitem{rathsman2026} J.~Rathsman \textit{et al.},
+``Glimpses of the X17 from coherent elastic neutrino nucleus scattering,''
+arXiv:2603.15246 (2026).
+\bibitem{nucleus2026} H.~Abele \textit{et al.} (NUCLEUS Collaboration),
+``Prospect of the NUCLEUS Experiment at Chooz for Coherent Elastic Neutrino-Nucleus
+Scattering and New Physics Searches,'' \textit{Phys. Rev. D} \textbf{114}, 012016 (2026), arXiv:2603.24450.
+\bibitem{na64bl2026} Yu.~M.~Andreev \textit{et al.} (NA64 Collaboration),
+``Improved limits on a new $Z'$ in $B-L$ scenarios with the NA64 experiment at
+CERN,'' arXiv:2606.17320 (2026).
+\bibitem{billard2018} J.~Billard, J.~Johnston, and B.~J.~Kavanagh,
+``Prospects for exploring New Physics in Coherent Elastic Neutrino-Nucleus
+Scattering,'' \textit{JCAP} \textbf{11}, 016 (2018), arXiv:1805.01798.
+\bibitem{machacek1983} M.~E.~Machacek and M.~T.~Vaughn,
+``Two-loop renormalization group equations in a general quantum field theory. I. Wave function
+renormalization,'' \textit{Nucl. Phys. B} \textbf{222}, 83 (1983).
+\bibitem{laue1911} M.~von Laue,
+``Zur Dynamik der Relativit\"atstheorie,'' \textit{Ann. Phys.} \textbf{340}, 524 (1911).
+\bibitem{sn2026} Z.~Wang and Y.~Zhang,
+``Revisiting supernova constraints on dark gauge bosons,''
+arXiv:2610.35379 (2026).
+\bibitem{chemerynska2026} I.~Chemerynska \textit{et al.},
+``The first GLIMPSE of the faint galaxy population at Cosmic Dawn with
+JWST: The evolution of the ultraviolet luminosity function across
+$z\sim9$--15,'' \textit{Mon. Not. R. Astron. Soc.} \textbf{546}, staf2267
+(2026), arXiv:2509.24881.
+\bibitem{ke2026} J.~Ke, J.~Luo, Q.~Li, Y.-J.~Tan, and C.-G.~Shao,
+``Testing the equivalence principle with lunar laser ranging residuals from different planetary and lunar ephemerides,''
+\textit{Phys. Rev. D} \textbf{114}, 084008 (2026), arXiv:2609.15303.
+\bibitem{biskupek2020} L.~Biskupek, J.~M\"uller, and J.-M.~Torre,
+``Benefit of new high-precision LLR data for the determination of relativistic parameters,''
+arXiv:2012.12032 (2020).
+\bibitem{williams2012} J.~G.~Williams, S.~G.~Turyshev, and D.~Boggs,
+``Lunar laser ranging tests of the equivalence principle,''
+\textit{Class. Quantum Grav.} \textbf{29}, 184004 (2012), arXiv:1203.2150.
+\bibitem{fischer2024} H.~Fischer, C.~K\"ading, and M.~Pitschmann,
+``Screened scalar fields in the laboratory and the Solar System,''
+\textit{Universe} \textbf{10}, 297 (2024), arXiv:2405.14638.
+\bibitem{turyshev2025} S.~G.~Turyshev,
+``Solar System experiments in the search for dark energy and dark matter,''
+\textit{Phys. Rev. D} \textbf{112}, 123003 (2025), arXiv:2509.05910.
+\bibitem{feleppa2026} F.~Feleppa, W.~M.~de~Graaf, P.~Brax, and G.~Lambiase,
+``Bounds on screened dark energy from near-Earth space-based measurements,''
+\textit{Phys. Rev. Lett.} \textbf{136}, 101002 (2026), doi:10.1103/gss2-qpp1, arXiv:2511.08448;
+Erratum: \textit{Phys. Rev. Lett.} \textbf{137}, 219901 (2026), doi:10.1103/881c-mqjr.
+\bibitem{leaman2012} R.~Leaman \textit{et al.},
+``The resolved structure and dynamics of an isolated dwarf galaxy: a VLT and Keck spectroscopic survey of WLM,''
+arXiv:1202.4474 (2012).
+\bibitem{taibi2024} S.~Taibi \textit{et al.},
+``From gas to stars: MUSEings on the internal evolution of IC 1613,''
+\textit{Astron. Astrophys.} \textbf{689}, A88 (2024), arXiv:2402.01631.
+\bibitem{mcconnachie2005} A.~W.~McConnachie \textit{et al.},
+``Distances and metallicities for 17 Local Group galaxies,''
+\textit{Mon. Not. R. Astron. Soc.} \textbf{356}, 979 (2005), arXiv:astro-ph/0410489.
+\bibitem{kolhe2026} N.~Kolhe \textit{et al.},
+``WLM: Dynamics of an isolated dwarf irregular galaxy under ram pressure in the Local Group,''
+arXiv:2602.02652 (2026).
+\bibitem{miller2015} M.~J.~Miller and J.~N.~Bregman,
+``Constraining the Milky Way's hot gas halo with O\,\textsc{vii} and O\,\textsc{viii} emission lines,''
+\textit{Astrophys. J.} \textbf{800}, 14 (2015), arXiv:1412.3116.
+\bibitem{adams2018} E.~A.~K.~Adams and T.~A.~Oosterloo,
+``Deep neutral hydrogen observations of Leo T with the Westerbork Synthesis Radio Telescope,''
+\textit{Astron. Astrophys.} \textbf{612}, A26 (2018), arXiv:1712.06636.
+\bibitem{vaz2023} D.~Vaz \textit{et al.},
+``The MUSE-Faint survey. IV. Dissecting Leo T, a gas-rich relic with recent star formation,''
+\textit{Astron. Astrophys.} \textbf{678}, A59 (2023), arXiv:2308.16263.
+\bibitem{read2017} J.~I.~Read, G.~Iorio, O.~Agertz, and F.~Fraternali,
+``The stellar mass--halo mass relation of isolated field dwarfs: a critical test of $\Lambda$CDM at the edge of galaxy formation,''
+\textit{Mon. Not. R. Astron. Soc.} \textbf{467}, 2019 (2017), arXiv:1607.03127.
+\bibitem{kirby2017} E.~N.~Kirby \textit{et al.},
+``Chemistry and kinematics of the late-forming dwarf irregular galaxies Leo A, Aquarius, and Sagittarius DIG,''
+\textit{Astrophys. J.} \textbf{834}, 9 (2017), arXiv:1610.08505.
+\bibitem{hermosa2020} L.~Hermosa Mu\~noz \textit{et al.},
+``Kinematic and metallicity properties of the Aquarius dwarf galaxy from FORS2 MXU spectroscopy,''
+\textit{Astron. Astrophys.} \textbf{634}, A10 (2020), arXiv:1911.13081.
+\bibitem{pdg2024} F.~Takahashi \textit{et al.} (Particle Data Group),
+``Review of particle physics,'' \textit{Int. J. Mod. Phys. A} \textbf{41}, 2630011 (2026).
+\bibitem{llinares2013} C.~Llinares and D.~F.~Mota,
+``Releasing scalar fields: cosmological simulations of scalar-tensor theories
+for gravity beyond the static approximation,''
+\textit{Phys. Rev. Lett.} \textbf{110}, 161101 (2013), arXiv:1302.1774.
+\bibitem{davis2012} A.-C.~Davis, B.~Li, D.~F.~Mota, and H.~A.~Winther,
+``Structure Formation in the Symmetron Model,'' \textit{Astrophys. J.}
+\textbf{748}, 61 (2012), arXiv:1108.3081.
+\bibitem{clampitt2011} J.~Clampitt, B.~Jain, and J.~Khoury,
+``Halo Scale Predictions of Symmetron Modified Gravity,''
+\textit{JCAP} \textbf{01}, 030 (2012), arXiv:1110.2177.
+\bibitem{naik2020} A.~P.~Naik, N.~W.~Evans, E.~Puchwein, H.~Zhao, and A.-C.~Davis,
+``Stellar streams in chameleon gravity,'' \textit{Phys. Rev. D} \textbf{102},
+084066 (2020), arXiv:2002.05738.
+\bibitem{winther2012} H.~A.~Winther, D.~F.~Mota, and B.~Li,
+``Environment Dependence of Dark Matter Halos in Symmetron Modified Gravity,''
+\textit{Astrophys. J.} \textbf{756}, 166 (2012), arXiv:1110.6438.
+\bibitem{burrage2019} C.~Burrage, E.~J.~Copeland, C.~K\"ading, and P.~Millington,
+``Symmetron scalar fields: Modified gravity, dark matter, or both?,''
+\textit{Phys. Rev. D} \textbf{99}, 043539 (2019), arXiv:1811.12301.
+\bibitem{burrage2017} C.~Burrage, E.~J.~Copeland, and P.~Millington,
+``Radial acceleration relation from symmetron fifth forces,''
+\textit{Phys. Rev. D} \textbf{95}, 064050 (2017); \textbf{95}, 129902(E) (2017),
+arXiv:1610.07529.
+\bibitem{ohare2018} C.~A.~J.~O'Hare and C.~Burrage,
+\textit{Phys. Rev. D} \textbf{98}, 064019 (2018), arXiv:1805.05226.
+\bibitem{banik2024} I.~Banik, C.~Pittordis, W.~Sutherland, B.~Famaey,
+R.~Ibata, S.~Mieske, and H.~Zhao,
+``Strong constraints on the gravitational law from Gaia DR3 wide binaries,''
+\textit{Mon. Not. R. Astron. Soc.} \textbf{527}, 4573 (2024),
+arXiv:2311.03436.
+\bibitem{chae2023} K.-H.~Chae,
+``Breakdown of the Newton--Einstein Standard Gravity at Low Acceleration in
+Internal Dynamics of Wide Binary Stars,'' \textit{Astrophys. J.}
+\textbf{952}, 128 (2023), arXiv:2305.04613.
+\bibitem{hernandez2024} X.~Hernandez, K.-H.~Chae, and A.~Aguayo-Ortiz,
+``A critical review of recent GAIA wide binary gravity tests,''
+\textit{Mon. Not. R. Astron. Soc.} (2024), doi:10.1093/mnras/stae1823,
+arXiv:2312.03162.
+\bibitem{pittordis2025} C.~Pittordis, W.~Sutherland, and P.~Shepherd,
+``Wide Binaries from Gaia DR3: testing GR vs MOND with realistic triple
+modelling,'' \textit{Open J. Astrophys.} \textbf{8} (2025),
+arXiv:2504.07569.
+\bibitem{cookson2026} S.~A.~Cookson, I.~Banik, K.~El-Badry \textit{et al.},
+``A Quality Framework for Testing Gravity with Wide Binaries: No Evidence for MOND,''
+\textit{Mon. Not. R. Astron. Soc.} \textbf{547}, stag342 (2026), arXiv:2602.24035.
+\bibitem{desmond2018} H.~Desmond, P.~G.~Ferreira, G.~Lavaux, and J.~Jasche,
+``The fifth force in the local cosmic web,''
+\textit{Mon. Not. R. Astron. Soc. Lett.} (2019), arXiv:1802.07206.
+\bibitem{burrage2024} C.~Burrage, B.~March, and A.~P.~Naik,
+\textit{JCAP} \textbf{04}, 004 (2024), arXiv:2310.19955.
+\bibitem{pourhasan2011} R.~Pourhasan, N.~Afshordi, R.~B.~Mann, and A.-C.~Davis,
+``Chameleon gravity, electrostatics, and kinematics in the outer Galaxy,''
+\textit{JCAP} \textbf{12}, 005 (2011), arXiv:1109.0538.
+\bibitem{damour1992} T.~Damour and G.~Esposito-Far\`ese,
+``Tensor-multi-scalar theories of gravitation,''
+\textit{Class. Quantum Grav.} \textbf{9}, 2093 (1992).
+\bibitem{park2017} R.~S.~Park \textit{et al.},
+``Precession of Mercury's perihelion from ranging to the MESSENGER spacecraft,''
+\textit{Astron. J.} \textbf{153}, 121 (2017).
+\bibitem{overduin2014} J.~Overduin, J.~Mitcham, and Z.~Warecki,
+``Expanded solar-system limits on violations of the equivalence principle,''
+\textit{Class. Quantum Grav.} \textbf{31}, 015001 (2014), arXiv:1307.1202.
+\bibitem{zeldovich1975} Ya.~B.~Zel'dovich, I.~Yu.~Kobzarev, and L.~B.~Okun,
+``Cosmological consequences of a spontaneous breakdown of a discrete symmetry,''
+\textit{Zh. Eksp. Teor. Fiz.} \textbf{67}, 3 (1974) [\textit{Sov. Phys. JETP} \textbf{40}, 1 (1975)].
+\bibitem{llinares2014} C.~Llinares and L.~Pogosian,
+``Domain walls coupled to matter: the symmetron example,''
+\textit{Phys. Rev. D} \textbf{90}, 124041 (2014), arXiv:1410.2857.
+\bibitem{jaffe2017} M.~Jaffe, P.~Haslinger, V.~Xu, P.~Hamilton, A.~Upadhye, B.~Elder, J.~Khoury, and H.~M\"uller,
+``Testing sub-gravitational forces on atoms from a miniature in-vacuum source mass,''
+\textit{Nat. Phys.} \textbf{13}, 938 (2017), arXiv:1612.05171.
+\bibitem{burrage2016} C.~Burrage, A.~Kuribayashi-Coleman, J.~Stevenson, and B.~Thrussell,
+``Constraining symmetron fields with atom interferometry,''
+\textit{JCAP} \textbf{12} (2016) 041, arXiv:1609.09275.
+\bibitem{burrage2018} C.~Burrage and J.~Sakstein, ``Tests of chameleon gravity,''
+\textit{Living Rev. Relativ.} \textbf{21}, 1 (2018), arXiv:1709.09071.
+\bibitem{toobysmith2025} J.~Tooby-Smith, ``HepLean: Digitalising high energy physics,''
+\textit{Comput. Phys. Commun.} \textbf{308}, 109457 (2025), arXiv:2405.08863.
+\bibitem{zenodoarchive} J.~V.~Gomez,
+``JVGPhysicsProver: Lean 4 library, solvers and checking scripts for `Lunar laser ranging constraints
+and dwarf-galaxy tests of a symmetron-like fifth force, with a $U(1)_{B-L}$ portal','' version v4.1,
+Zenodo (2026), doi:\codedoi.
+\end{thebibliography}
+\end{document}

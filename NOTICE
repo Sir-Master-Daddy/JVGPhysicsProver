@@ -1,0 +1,25 @@
+JVGPhysicsProver
+Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC.
+
+Licenses, by part of this repository:
+
+  * Lean code (JVGPhysicsProver/, smlib/, Audit.lean, lakefile.lean) and the
+    physics solvers and scripts (solvers/, scripts/ except the files listed
+    below): Apache License, Version 2.0 (see LICENSE).
+
+  * Paper and explainer texts and figures (paper/): Creative Commons
+    Attribution 4.0 International (CC BY 4.0), see paper/LICENSE.
+
+  * Paper-verification pipeline: scripts/check_paper.py, scripts/check_axioms.py,
+    scripts/check_patterns.py, scripts/gen_audit.py, scripts/dead_numbers.txt.
+    All rights reserved; see LICENSE-PIPELINE. The license for these files will
+    be decided before the repository is made public.
+
+If you use this work, please cite it (see CITATION.cff).
+
+smlib/ is the Standard Model library from the author's my-six-force-project
+(commit e4583da), included here under Apache 2.0.
+
+Third-party dependencies (Lean 4, Mathlib, PhysLean and their dependencies) are
+fetched at build time and remain under their own licenses (Apache 2.0). They are
+not included in this repository.

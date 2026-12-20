@@ -1,0 +1,25 @@
+{
+  "title": "JVGPhysicsProver: Lean 4 library, solvers and checking scripts for \"Lunar laser ranging constraints and dwarf-galaxy tests of a symmetron-like fifth force, with a U(1)_{B-L} portal\"",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Gomez, Jundy Von",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0006-4319-4310"
+    }
+  ],
+  "description": "Companion archive for the paper \"Lunar laser ranging constraints and dwarf-galaxy tests of a symmetron-like fifth force, with a U(1)_{B-L} portal\". Contains the Lean 4 library (every L-tagged number in the paper is a theorem conclusion; standard axioms only), the solvers that produce the N-tagged inputs, the paper source and its annotated edition, and the scripts that check the manuscript against the compiled library. Licensing is per part, see NOTICE: Lean library and solvers Apache-2.0; paper CC BY 4.0; checking scripts all rights reserved, free to run for verification (LICENSE-PIPELINE).",
+  "license": "other-at",
+  "access_right": "open",
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "symmetron",
+    "screened scalar",
+    "dark sector",
+    "fifth force",
+    "lunar laser ranging"
+  ],
+  "related_identifiers": [],
+  "version": "v4.1"
+}

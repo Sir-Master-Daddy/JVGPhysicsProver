@@ -1,0 +1,37 @@
+/home/phillacracker/JVGPhysicsProver/scripts/score_btfr.py:156: RuntimeWarning: invalid value encountered in sqrt
+  return res.x, np.sqrt(np.diag(cov)), (y, X, sV, sM)
+Test 3 (BTFR): benchmark k = 1, standard gravity k = 0
+predicted beta_b^2 F: median 0.002, max 0.201
+
+[PRIMARY] N = 123, with beta_b^2 F >= 0.05: 10
+  a = 2.098, b = 0.234 +- 0.007, sigma_int = 0.030 dex
+  k = -6.04 +- 1.26 (curvature), +- 1.56 (bootstrap, 1999); used sigma_k = 1.56
+  verdict: INCONCLUSIVE (too few unscreened galaxies or sigma_k > 0.5)
+  mock (pre-registered halo from V_f), injected k = 0: recovered -5.50 +- 0.99
+  mock (pre-registered halo from V_f), injected k = 1: recovered -5.54 +- 1.14
+  mock (Amendment 1, halo from M_b), injected k = 0: recovered 0.26 +- 1.73
+  mock (Amendment 1, halo from M_b), injected k = 1: recovered 1.30 +- 1.74
+
+[AMENDMENT 1 (post-data): halo mass from M_b] N = 123, with beta_b^2 F >= 0.05: 6
+  a = 2.080, b = 0.260 +- 0.009, sigma_int = 0.033 dex
+  k = 0.09 +- 1.98 (curvature), +- 1.99 (bootstrap, 2000); used sigma_k = 1.99
+  verdict: INCONCLUSIVE (too few unscreened galaxies or sigma_k > 0.5)
+
+--- secondary (information only) ---
+
+[quadratic in log M_b] N = 123, with beta_b^2 F >= 0.05: 10
+  a = 2.080, b = 0.216 +- 0.008, sigma_int = 0.024 dex, quad = 0.046 +- 0.008
+  k = -11.59 +- 1.52 (curvature), +- 1.81 (bootstrap, 494); used sigma_k = 1.81
+  verdict: INCONCLUSIVE (too few unscreened galaxies or sigma_k > 0.5)
+
+[Q = 1 only] N = 83, with beta_b^2 F >= 0.05: 4
+  a = 2.111, b = 0.228 +- 0.010, sigma_int = 0.031 dex
+  k = -8.90 +- 2.34 (curvature), +- 3.26 (bootstrap, 500); used sigma_k = 3.26
+  verdict: INCONCLUSIVE (too few unscreened galaxies or sigma_k > 0.5)
+
+environment: 94 galaxies at D <= 25 Mpc checked, 0 with a brighter neighbour < 300 kpc
+
+[environment-cleaned] N = 123, with beta_b^2 F >= 0.05: 10
+  a = 2.098, b = 0.234 +- 0.007, sigma_int = 0.030 dex
+  k = -6.04 +- 1.26 (curvature), +- 1.48 (bootstrap, 500); used sigma_k = 1.48
+  verdict: INCONCLUSIVE (too few unscreened galaxies or sigma_k > 0.5)

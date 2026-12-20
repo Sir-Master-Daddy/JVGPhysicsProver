@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Generate JVGPhysicsProver/Validated/LECertData.lean: the n=3 Lane-Emden enclosure certificate.
+
+Every number in the output is either a rounded polynomial coefficient (any value works; the
+checks decide whether it is good enough) or a bound that Lean re-checks exactly with
+`decide +kernel` (centreOK, chainOK in Validated/LECert.lean). This script mirrors those checks
+in exact Fractions and refuses to write a certificate that would fail.
+
+Fixed rule (no tuning per cell): centre on [0, 1/2] with the degree-40 series; cells of width
+1/8 from 1/2 to 7 with the degree-18 local Taylor polynomial; weight w = 1/2, B = 1,
+K = max(1/w, 3w + 2/a); exp bound with N = ceil(Kh), n = 16; coefficients rounded to 24
+significant digits; bounds rounded UP to 3 significant digits.
+"""
+from fractions import Fraction as Fr
+import math, os, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from le_enclosure import padd, pmul, pd, pabs_eval, peval, rnd, local_taylor
+
+XI0, H, XEND, CDEG, DEG, DIGITS = Fr(1, 2), Fr(1, 8), Fr(7), 40, 18, 24
+W, NT = Fr(1, 2), 16
+
+
+def up3(x):
+    """Round a nonnegative Fraction UP to 3 significant digits (exact decimal)."""
+    if x <= 0:
+        return Fr(0)
+    e = math.floor(math.log10(float(x))) - 2
+    q = Fr(10) ** e
+    r = math.ceil(x / q) * q
+    assert r >= x
+    return r
+
+
+def taylorQ(n, y):
+    return sum((y ** k / math.factorial(k) for k in range(n)), Fr(0))
+
+
+def expUp(N, n, x):
+    y = x / N
+    return (taylorQ(n, y) + y ** n * (n + 1) / (math.factorial(n) * n)) ** N
+
+
+def defPoly(a, c):
+    return padd(pmul([a, Fr(1)], padd(pd(pd(c)), pmul(pmul(c, c), c))), [2 * x for x in pd(c)])
+
+
+def centre_series(xi0, deg):
+    c = [Fr(1), Fr(0)]
+    while len(c) < deg + 1:
+        k = len(c) - 2
+        s = pmul(pmul(c, c), c)
+        c.append(-(s[k] if k < len(s) else 0) / ((k + 2) * (k + 3)))
+    return [rnd(x, DIGITS) for x in c]
+
+
+def build():
+    c0 = centre_series(XI0, CDEG)
+    R = defPoly(Fr(0), c0)
+    assert R[0] == 0 and c0[0] == 1 and c0[1] == 0
+    rho0 = up3(pabs_eval(R[1:], XI0))
+    D0 = up3(XI0 ** 2 * rho0 / (6 - 3 * XI0 ** 2))
+    S0 = up3(XI0 * (3 * D0 + rho0) / 3)
+    assert c0[2] + XI0 * pabs_eval(c0[3:], XI0) <= 0
+    assert XI0 * pabs_eval(c0[1:], XI0) <= 2 and XI0 ** 2 < 2
+    v0, v1, e0, e1 = peval(c0, XI0), peval(pd(c0), XI0), D0, S0
+    cells, a = [], XI0
+    while a < XEND:
+        c = local_taylor(a, v0, v1, DEG, DIGITS)
+        rho = up3(pabs_eval(defPoly(a, c), H) / a)
+        K = max(1 / W, W * 3 + 2 / a)
+        N = max(1, math.ceil(K * H))
+        E = expUp(N, NT, K * H)
+        delta = max(e0 + abs(v0 - c[0]), W * (e1 + abs(v1 - c[1])))
+        G = up3(delta * E + W * rho / K * (E - 1))
+        G1 = up3(G / W)
+        assert pabs_eval(c, H) <= 1 and K * H <= N and 1 / W <= K and W * 3 + 2 / a <= K
+        assert pabs_eval(defPoly(a, c), H) <= rho * a and G <= W * G1
+        cells.append(dict(a=a, c=c, rho=rho, K=K, N=N, G=G, G1=G1))
+        v0, v1, e0, e1 = peval(c, H), peval(pd(c), H), G, G1
+        a += H
+    # sign: theta' < 0 and theta(b) > 0 on every cell but the last
+    for d in cells[:-1]:
+        p1 = pd(d["c"])
+        assert p1[0] + H * pabs_eval(p1[1:], H) + d["G1"] < 0, d["a"]
+        assert d["G"] < peval(d["c"], H) and d["a"] + H <= XEND
+    assert D0 < 1 - XI0 * pabs_eval(c0[1:], XI0)
+    # surface on the last cell: bisect p, widen by 1e-13 to a 1e-13 grid
+    L = cells[-1]
+    c, aL = L["c"], L["a"]
+    lo_t, hi_t = Fr(0), H
+    assert peval(c, lo_t) > 0 > peval(c, hi_t)
+    for _ in range(60):
+        m = (lo_t + hi_t) / 2
+        lo_t, hi_t = (m, hi_t) if peval(c, m) > 0 else (lo_t, m)
+    g = Fr(1, 10 ** 13)
+    lo = math.floor((aL + lo_t - g) / g) * g
+    hi = math.ceil((aL + hi_t + g) / g) * g
+    M = pabs_eval(pd(pd(c)), H)
+    s1 = peval(pd(c), lo - aL)
+    g2 = Fr(1, 10 ** 14)
+    slo = math.floor((s1 - (hi - lo) * M - L["G1"]) / g2) * g2
+    shi = math.ceil((s1 + (hi - lo) * M + L["G1"]) / g2) * g2
+    p1 = pd(c)
+    assert p1[0] + H * pabs_eval(p1[1:], H) + L["G1"] < 0
+    assert aL <= lo < hi <= aL + H
+    assert L["G"] < peval(c, lo - aL) and peval(c, hi - aL) + L["G"] < 0
+    surf = dict(lo=lo, hi=hi, slo=slo, shi=shi)
+    return c0, rho0, D0, S0, cells, surf
+
+
+def q(x):
+    x = Fr(x)
+    return str(x.numerator) if x.denominator == 1 else f"{x.numerator}/{x.denominator}"
+
+
+def qlist(c, indent):
+    items = [q(x) for x in c]
+    lines, cur = [], ""
+    for it in items:
+        if len(cur) + len(it) + 2 > 92:
+            lines.append(cur); cur = ""
+        cur += it + ", "
+    lines.append(cur)
+    body = ("\n" + " " * indent).join(l.rstrip() for l in lines).rstrip(", ").rstrip(",")
+    return "[" + body + "]"
+
+
+HEADER = '''import JVGPhysicsProver.Validated.LECert
+
+/-!
+# The n = 3 Lane–Emden enclosure: certificate data (generated, Dec 5, 2026)
+
+Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+GENERATED by scripts/solar/gen_le_cert.py; do not edit by hand. The rule that produced it is in
+that script's docstring (centre degree {cdeg} on [0, 1/2], {ncell} cells of width 1/8 and degree
+{deg} up to ξ = 7, weight 1/2, coefficients to {digits} digits, bounds rounded up). Nothing here
+is trusted: `centre_ok` and `cells_ok` re-check every inequality in exact rational arithmetic
+(`decide +kernel`), and `enclosure` turns them into bounds on the true profile θ through
+`centre_sound` and `chain_sound`.
+
+Result: |θ − p| ≤ {Gmax} and |θ' − p'| ≤ {G1max} on all of [0, 7]; θ > 0 on [0, ξ₁), and the
+first zero ξ₁ and the surface slope θ'(ξ₁) are bracketed to 2e-13 (`surface`).
+-/
+
+namespace JVGPhysicsProver.Validated.LEData
+open JVGPhysicsProver.Validated Set
+
+/-- Centre point. -/
+def ξ₀ : ℚ := 1 / 2
+/-- Defect bound, error bounds at the centre. -/
+def ρ₀ : ℚ := {rho0}
+def D₀ : ℚ := {D0}
+def S₀ : ℚ := {S0}
+
+/-- Centre polynomial on [0, 1/2] (variable ξ). -/
+def centreT : List ℚ :=
+  {centre}
+/-- Centre polynomial on [0, 1/2] (variable ξ). -/
+def centreP : List ℚ := 1 :: centreT
+
+/-- Surface bracket: lo < ξ₁ < hi and slo ≤ θ'(ξ₁) ≤ shi. -/
+def lo : ℚ := {lo}
+def hi : ℚ := {hi}
+def slo : ℚ := {slo}
+def shi : ℚ := {shi}
+
+/-- Cells [a, a + 1/8] up to the last one, polynomials in t = ξ − a. -/
+def cellsA : List Cell := [
+'''
+
+
+def main(out):
+    c0, rho0, D0, S0, cells, surf = build()
+    Gmax = max(c["G"] for c in cells)
+    G1max = max(c["G1"] for c in cells)
+    s = HEADER.format(cdeg=CDEG, ncell=len(cells), deg=DEG, digits=DIGITS, rho0=q(rho0), D0=q(D0),
+                      S0=q(S0), centre=qlist(c0[1:], 4), lo=q(surf['lo']), hi=q(surf['hi']), slo=q(surf['slo']), shi=q(surf['shi']), Gmax=f"{float(max(Gmax, D0)):.3g}",
+                      G1max=f"{float(max(G1max, S0)):.3g}")
+    def cell(c):
+        return (
+            f"  {{ a := {q(c['a'])}, h := 1 / 8, w := 1 / 2, K := {q(c['K'])}, N := {c['N']}, n := {NT},\n"
+            f"    ρ := {q(c['rho'])}, G := {q(c['G'])}, G1 := {q(c['G1'])},\n"
+            f"    c := {qlist(c['c'], 9)} }}")
+    s += ",\n".join(cell(c) for c in cells[:-1]) + "]\n\n"
+    s += "/-- The last cell, which contains the surface. -/\ndef cellL : Cell :=\n" + cell(cells[-1]) + "\n\n"
+    s += "/-- All cells. -/\ndef cells : List Cell := cellsA ++ [cellL]\n\n"
+    s += '''theorem centre_ok : centreOK ξ₀ ρ₀ D₀ S₀ centreP = true := by decide +kernel
+
+theorem cells_ok :
+    chainOK 7 ξ₀ (peQ centreP ξ₀) (peQ (pd centreP) ξ₀) D₀ S₀ cells = true := by
+  decide +kernel
+
+variable {θ θ1 θ2 : ℝ → ℝ} {X : ℝ}
+
+/-- **The Lane–Emden enclosure.** Any solution θ of the n = 3 Lane–Emden problem on [0, X],
+X ≥ 7, lies within D₀ of the centre polynomial on [0, 1/2] and within each cell's G of that
+cell's polynomial (slope within G1). -/
+theorem enclosure (L : LE θ θ1 θ2 X) (hX : 7 ≤ X) :
+    (∀ x ∈ Icc 0 (1 / 2 : ℝ), |θ x - pe centreP x| ≤ D₀) ∧
+    ∀ d ∈ cells, ∀ x ∈ Icc (d.a : ℝ) (d.a + d.h),
+      |θ x - pe d.c (x - d.a)| ≤ d.G ∧ |θ1 x - pe (pd d.c) (x - d.a)| ≤ d.G1 := by
+  have hξ : ((ξ₀ : ℚ) : ℝ) ≤ X := by
+    have : ((ξ₀ : ℚ) : ℝ) = 1 / 2 := by simp [ξ₀]
+    rw [this]; linarith
+  obtain ⟨hc, h0, h1⟩ := centre_sound L centre_ok hξ
+  refine ⟨fun x hx => hc x (by simpa [ξ₀] using hx), ?_⟩
+  exact chain_sound L (Xq := 7) (by push_cast; exact hX) cells _ _ _ _ _ cells_ok h0 h1
+
+theorem centre_pos : D₀ < 1 - ξ₀ * peQ (pabs centreT) ξ₀ := by decide +kernel
+theorem cellsA_adj : adjOK ξ₀ cellsA = true := by decide +kernel
+theorem cellsA_end : chainEnd ξ₀ cellsA = 55 / 8 := by decide +kernel
+theorem cellsA_pos : cellsA.all (fun d => d.posOK && decide (d.a + d.h ≤ 7)) = true := by
+  decide +kernel
+theorem cellL_a : cellL.a = 55 / 8 ∧ cellL.h = 1 / 8 := by decide +kernel
+theorem surf_ok : cellL.surfOK lo hi slo shi = true := by decide +kernel
+
+/-- **The surface of the n = 3 polytrope.** θ is positive on [0, ξ₁), vanishes at ξ₁, and
+lo < ξ₁ < hi, slo ≤ θ'(ξ₁) ≤ shi. -/
+theorem surface (L : LE θ θ1 θ2 X) (hX : 7 ≤ X) :
+    ∃ ξ₁ ∈ Ioo (lo : ℝ) hi, θ ξ₁ = 0 ∧ (slo : ℝ) ≤ θ1 ξ₁ ∧ θ1 ξ₁ ≤ shi ∧
+      ∀ x ∈ Ico 0 ξ₁, 0 < θ x := by
+  obtain ⟨hc, hcells⟩ := enclosure L hX
+  have hLa : (cellL.a : ℝ) = 55 / 8 := by rw [cellL_a.1]; norm_num
+  have hLh : (cellL.h : ℝ) = 1 / 8 := by rw [cellL_a.2]; norm_num
+  have hEL : Encl θ θ1 cellL := hcells cellL (by simp [cells])
+  obtain ⟨ξ₁, hξ, h0, hs1, hs2, hpos, _⟩ :=
+    cellL.surface L hEL surf_ok (by rw [hLa, hLh]; linarith)
+  refine ⟨ξ₁, hξ, h0, hs1, hs2, ?_⟩
+  intro x hx
+  by_cases h1 : x ≤ 1 / 2
+  · -- centre
+    have hxc : x ∈ Icc 0 (1 / 2 : ℝ) := ⟨hx.1, h1⟩
+    have hθ := hc x hxc
+    have hlow := pe_ge_low (1 : ℚ) centreT hx.1 (by simpa [ξ₀] using h1 : x ≤ ((ξ₀ : ℚ) : ℝ))
+    rw [pe_pabs_cast] at hlow
+    have hp : (D₀ : ℝ) < 1 - (ξ₀ : ℝ) * ((peQ (pabs centreT) ξ₀ : ℚ) : ℝ) := by
+      exact_mod_cast centre_pos
+    rw [abs_le] at hθ
+    simp only [centreP] at hθ
+    push_cast at hlow
+    linarith [hθ.1]
+  by_cases h2 : x ≤ 55 / 8
+  · -- cells before the surface cell
+    have hend : ((chainEnd ξ₀ cellsA : ℚ) : ℝ) = 55 / 8 := by rw [cellsA_end]; norm_num
+    obtain ⟨d, hd, hxd⟩ := chain_cover cellsA ξ₀ cellsA_adj x
+      (by simp only [ξ₀]; push_cast; linarith) (by rw [hend]; exact h2)
+    have hall := List.all_eq_true.1 cellsA_pos d hd
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hall
+    have hdX : (d.a : ℝ) + d.h ≤ X := by
+      have : ((d.a + d.h : ℚ) : ℝ) ≤ 7 := by exact_mod_cast hall.2
+      push_cast at this; linarith
+    exact d.pos L (hcells d (List.mem_append_left _ hd)) hall.1 hdX x hxd
+  · exact hpos x ⟨by rw [hLa]; linarith, hx.2⟩
+
+end JVGPhysicsProver.Validated.LEData
+'''
+    with open(out, "w") as f:
+        f.write(s)
+    print(f"wrote {out}: {len(cells)} cells, D0={float(D0):.2e} S0={float(S0):.2e} "
+          f"max G={float(Gmax):.3e} max G1={float(G1max):.3e} final G={float(cells[-1]['G']):.3e}\n"
+          f"  xi1 in ({float(surf['lo']):.15f}, {float(surf['hi']):.15f}), "
+          f"theta'(xi1) in [{float(surf['slo']):.15f}, {float(surf['shi']):.15f}]")
+
+
+if __name__ == "__main__":
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    main(sys.argv[1] if len(sys.argv) > 1 else
+         os.path.join(root, "JVGPhysicsProver", "Validated", "LECertData.lean"))

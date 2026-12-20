@@ -1,0 +1,33 @@
+# Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC. All rights reserved; see LICENSE-PIPELINE.
+# Retired claims. One regex per line: PATTERN<TAB>REASON
+# A paper line matching a pattern must carry \dead (mentioned only as excluded) or the check fails.
+# Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC.
+\\lesssim\s*0\.76	β ≲ 0.76 solar wide-binary cap — stars are screened (Benchmark6FM.wide_binaries_toothless)
+\\beta\s*=\s*0\.76	β = 0.76 evaluation point — dead cap
+35\s*--\s*40\s*\\?%	35–40% outer-halo amplitude — derived from the dead cap
+11\\?%\s*\$?\\to	11%→38% Sagittarius differential — dead amplitude
+1\.11,\s*(\\;)?\s*1\.25	M_app/M_true sequence 1.11…1.40 — dead (mass_excess_sequence not ported)
+\\lesssim\s*0\.35	JWST β ≲ 0.35 — field off at z ≥ 8.85 (LegacyPort.off_above_zSSB)
+-0\.97	(w0,wa) ≈ (−0.97, +0.06) — field fraction 3e-4 cannot shift w0
+37\.5\$?\s*~?\s*kpc	half-VEV 37.5 kpc — current solver gives 37.2 kpc
+0\.0517|0\.0859	v2 Table I β=1 values — superseded by solver output 0.0503 / 0.0853
+1\.5\s*--\s*3\.3	"margin 1.5–3.3×" — no theorem for 3.3; NA64 value undigitized
+\\sim\s*10\^\{5\}\s*events	"~10^5 events per bin" — Lean gives 1.385e5; quote ≈1.4×10^5
+\\lesssim\s*1\.3\\times	JWST "≲1.3×" — was the dead β = 0.76 upper row
+0\.421	β < 0.421 MaNGA bound at a 1e11 halo — below the sample floor; bound is now 0.489 at 2e11 (MaNGASample.manga_2e11_beta_5kpc)
+\\lesssim\s*0\.42\b	β ≲ 0.42 — superseded by the sample-floor bound β ≲ 0.49
+0\.271	β < 0.271 dwarf bound — 1e10 halos are below the MaNGA sample floor
+12\.2\s*\\?%|11\.6\s*\\?%	12.2% / 11.6% gas envelope — from the 0.421 cap; now 16.5% / 15.7%
+(?<![\d.])12\s*\\?%\$?\s*at	"12% at 150 kpc" abstract envelope — now 16.5%
+0\.46[45](?!\d)	v3 benchmark Cassini cap β < 0.465 / β = 0.464 — LLR excludes the v3 benchmark (PATTERNS.md CRITICAL, Nov 25)
+2\{,\}700	v3 halo-to-|γ−1| ratio — computed at the excluded v3 benchmark
+6\.2\\%	v3 outer-halo amplitude 6.2% — excluded v3 benchmark
+34\s*--\s*35	v3 isolated-dwarf offsets 34–35% — excluded v3 benchmark
+22\.1\s*--\s*33\.4	v3 gas/star ratio range — excluded v3 benchmark (Q* at M = 5e-4)
+8\.61\\times10	v3 scalar mass μ = 8.61e-29 eV — excluded v3 benchmark
+3\.8\\sigma	v3 BepiColombo detection forecast — excluded v3 benchmark
+6\.27\s*\\?%	v4.0 cap at M = 1.875e-4 — superseded by 7.01% (WLM errors from rule W1, Nov 27)
+19\.7\s*\\?%	v4.0 cap at M = 1.375e-4 — superseded by 20.9%
+70\.6\s*\\?%	v4.0 cap at M = 1e-4 — superseded by 72.5%
+32\.7(?!\d)	v4.0 D/s upper end — grid now extends to rho_c = 0.316; 57 at the isolated row maxima
+330~kpc	v4.0 range bound — background density and extended grid; 391 kpc at unflagged points

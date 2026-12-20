@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "JVGPhysicsProver: a Lean 4 audit trail for a screened dark sector"
+authors:
+  - family-names: "Gomez"
+    given-names: "Jundy Von"
+    affiliation: "Ace's Of Diamonds Technologies LLC"
+    orcid: "https://orcid.org/0009-0006-4319-4310"
+type: software
+version: "v4.1"
+license: Apache-2.0
+repository-code: "https://github.com/Sir-Master-Daddy/screened-dark-sector"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25416164"
+keywords:
+  - Lean 4
+  - formal verification
+  - symmetron
+  - dark sector
+  - fifth force

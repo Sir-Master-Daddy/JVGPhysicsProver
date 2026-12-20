@@ -1,0 +1,1542 @@
+{
+ "llr_joint_over_strictest": 0.7493090860624857,
+ "rows": [
+  {
+   "M": 5e-05,
+   "PREREG_all": {
+    "excess": 86.9508948658543,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 86.9508948658543,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 87.05469206717531,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 87.05469206717531,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 86.61974808410815,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 86.61974808410815,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 86.92063869815419,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 86.92063869815419,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 87.37737418566923,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 87.37737418566923,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 6.25e-05,
+   "PREREG_all": {
+    "excess": 12.591811250243785,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 12.591811250243785,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 12.626786436647055,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 12.626786436647055,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 12.483956017377336,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 12.483956017377336,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 12.568582054281709,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 12.568582054281709,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 12.73592757818428,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 12.73592757818428,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 7.5e-05,
+   "PREREG_all": {
+    "excess": 3.5257435691012753,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 3.5257435691012753,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 3.543418877318111,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 3.543418877318111,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 3.4735414931940682,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 3.4735414931940682,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 3.5058726263879736,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 3.5058726263879736,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 3.5989018313009415,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 3.5989018313009415,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 8.75e-05,
+   "PREREG_all": {
+    "excess": 1.4408831548992964,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 1.4408831548992964,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 1.4521452731044917,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 1.4521452731044917,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 1.4091830638484426,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 1.4091830638484426,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 1.4227898777600498,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 1.4227898777600498,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 1.4877876405613897,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 1.4877876405613897,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.0001,
+   "PREREG_all": {
+    "excess": 0.746345461417152,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.746345461417152,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.7546282237647551,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.7546282237647551,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.7241638410598368,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.7241638410598368,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.7292194073958137,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.7292194073958137,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.7811176746587626,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.7811176746587626,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.0001125,
+   "PREREG_all": {
+    "excess": 0.452909564906393,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.452909564906393,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.4596005792797258,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.4596005792797258,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.43585571844465165,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.43585571844465165,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.4362876821242324,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.4362876821242324,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.481272650221501,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.481272650221501,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.000125,
+   "PREREG_all": {
+    "excess": 0.3070839206013485,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.3070839206013485,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.3128459053670944,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.3128459053670944,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.2930859007399574,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.2930859007399574,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.2906839502907321,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.2906839502907321,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.3317859481478611,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.3317859481478611,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.0001375,
+   "PREREG_all": {
+    "excess": 0.22569369289803248,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.22569369289803248,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.23088326258055092,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.23088326258055092,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.21365083997736464,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.21365083997736464,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.20933778058056285,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.20933778058056285,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.24822690072755615,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.24822690072755615,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.00015,
+   "PREREG_all": {
+    "excess": 0.17619305717691697,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.17619305717691697,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.18101985970617515,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.18101985970617515,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.16546678644947366,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.16546678644947366,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.15976804349263038,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.15976804349263038,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.1974471302295054,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.1974471302295054,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.0001625,
+   "PREREG_all": {
+    "excess": 0.14405947365120295,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "PREREG_isolated": {
+    "excess": 0.14405947365120295,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_all": {
+    "excess": 0.1486553468616686,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.1486553468616686,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.1342532697571734,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.1342532697571734,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.12749389029448938,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.12749389029448938,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.16460526460156505,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.16460526460156505,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.000175,
+   "PREREG_all": {
+    "excess": 0.12136582827248246,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman r_h"
+   },
+   "PREREG_isolated": {
+    "excess": 0.12136582827248246,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman r_h"
+   },
+   "W1_all": {
+    "excess": 0.12657340918359009,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.12657340918359009,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.11297515453243316,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.11297515453243316,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.10537063936318154,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.10537063936318154,
+    "rho_c": 133.3521,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.14234717906429015,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.14234717906429015,
+    "rho_c": 133.3521,
+    "binding": "dwarfs no WLM"
+   }
+  },
+  {
+   "M": 0.0001875,
+   "PREREG_all": {
+    "excess": 0.07936746966718446,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman r_h"
+   },
+   "PREREG_isolated": {
+    "excess": 0.07936746966718446,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman r_h"
+   },
+   "W1_all": {
+    "excess": 0.08386289870314642,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.08386289870314642,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.07455785170372649,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.07455785170372649,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.06859579915132243,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman both"
+   },
+   "BOTH_isolated": {
+    "excess": 0.06859579915132243,
+    "rho_c": 74.9894,
+    "binding": "dwarfs Leaman both"
+   },
+   "NOWLM_all": {
+    "excess": 0.08708734298914507,
+    "rho_c": 74.9894,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.08708734298914507,
+    "rho_c": 74.9894,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0002,
+   "PREREG_all": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.03503944032656386,
+    "rho_c": 31.6228,
+    "binding": "dwarfs Leaman outer"
+   },
+   "W1_isolated": {
+    "excess": 0.03503944032656386,
+    "rho_c": 31.6228,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_all": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.03276360409224577,
+    "rho_c": 42.1697,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.03788538372314675,
+    "rho_c": 31.6228,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.03788538372314675,
+    "rho_c": 31.6228,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0002125,
+   "PREREG_all": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.012686756910019352,
+    "rho_c": 13.3352,
+    "binding": "dwarfs Leaman outer"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.012686756910019352,
+    "rho_c": 13.3352,
+    "binding": "dwarfs Leaman outer"
+   },
+   "BOTH_all": {
+    "excess": 0.012404142646547912,
+    "rho_c": 17.7828,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.012404142646547912,
+    "rho_c": 17.7828,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.01313202317886651,
+    "rho_c": 13.3352,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.000225,
+   "PREREG_all": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.004594188158834858,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.004517201199244927,
+    "rho_c": 5.6234,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.004517201199244927,
+    "rho_c": 5.6234,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.004652722934617467,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.004652722934617467,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0002375,
+   "PREREG_all": {
+    "excess": 0.0016847067784033186,
+    "rho_c": 1.0,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.001669859018937779,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.0016847067784033186,
+    "rho_c": 1.0,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.001669859018937779,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.0016783290662923428,
+    "rho_c": 1.3335,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.001669859018937779,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.0016783290662923428,
+    "rho_c": 1.3335,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.001669859018937779,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.0016895050133249679,
+    "rho_c": 0.7499,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.001669859018937779,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.00025,
+   "PREREG_all": {
+    "excess": 0.0006661908651773685,
+    "rho_c": 0.4217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.0006564757143657665,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.0006661908651773685,
+    "rho_c": 0.4217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.0006564757143657665,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.0006661908651773685,
+    "rho_c": 0.4217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.0006564757143657665,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.0006661908651773685,
+    "rho_c": 0.4217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.0006564757143657665,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.0006661908651773685,
+    "rho_c": 0.4217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.0006564757143657665,
+    "rho_c": 1.7783,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0002625,
+   "PREREG_all": {
+    "excess": 0.0002873048600173523,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.0002812668962741927,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.0002873048600173523,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.0002812668962741927,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.0002873048600173523,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.0002812668962741927,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.0002873048600173523,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.0002812668962741927,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.0002873048600173523,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.0002812668962741927,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.000275,
+   "PREREG_all": {
+    "excess": 0.0001340057190304449,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 0.00013131098059377273,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 0.0001340057190304449,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 0.00013131098059377273,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 0.0001340057190304449,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 0.00013131098059377273,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 0.0001340057190304449,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 0.00013131098059377273,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 0.0001340057190304449,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 0.00013131098059377273,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0002875,
+   "PREREG_all": {
+    "excess": 6.697005057736794e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 6.567899030584746e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 6.697005057736794e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 6.567899030584746e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 6.697005057736794e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 6.567899030584746e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 6.697005057736794e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 6.567899030584746e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 6.697005057736794e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 6.567899030584746e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0003,
+   "PREREG_all": {
+    "excess": 3.5548667454276486e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 3.489054037523525e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 3.5548667454276486e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 3.489054037523525e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 3.5548667454276486e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 3.489054037523525e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 3.5548667454276486e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 3.489054037523525e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 3.5548667454276486e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 3.489054037523525e-05,
+    "rho_c": 2.3714,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0003125,
+   "PREREG_all": {
+    "excess": 1.9896217406759693e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 1.9407827256896803e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 1.9896217406759693e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 1.9407827256896803e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 1.9896217406759693e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 1.9407827256896803e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 1.9896217406759693e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 1.9407827256896803e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 1.9896217406759693e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 1.9407827256896803e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.000325,
+   "PREREG_all": {
+    "excess": 1.1669009325267016e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 1.1393147292832552e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 1.1669009325267016e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 1.1393147292832552e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 1.1669009325267016e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 1.1393147292832552e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 1.1669009325267016e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 1.1393147292832552e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 1.1669009325267016e-05,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 1.1393147292832552e-05,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0003375,
+   "PREREG_all": {
+    "excess": 7.133892729764659e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 6.971261474614101e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 7.133892729764659e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 6.971261474614101e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 7.133892729764659e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 6.971261474614101e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 7.133892729764659e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 6.971261474614101e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 7.133892729764659e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 6.971261474614101e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.00035,
+   "PREREG_all": {
+    "excess": 4.52574665216226e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 4.426137600494301e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 4.52574665216226e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 4.426137600494301e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 4.52574665216226e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 4.426137600494301e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 4.52574665216226e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 4.426137600494301e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 4.52574665216226e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 4.426137600494301e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0003625,
+   "PREREG_all": {
+    "excess": 2.9678301483934784e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 2.9046981861897306e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 2.9678301483934784e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 2.9046981861897306e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 2.9678301483934784e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 2.9046981861897306e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 2.9678301483934784e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 2.9046981861897306e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 2.9678301483934784e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 2.9046981861897306e-06,
+    "rho_c": 3.1623,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.000375,
+   "PREREG_all": {
+    "excess": 2.004996326388897e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 1.9488158661083804e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 2.004996326388897e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 1.9488158661083804e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 2.004996326388897e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 1.9488158661083804e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 2.004996326388897e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 1.9488158661083804e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 2.004996326388897e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 1.9488158661083804e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0003875,
+   "PREREG_all": {
+    "excess": 1.391375217799099e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 1.3536289777008112e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 1.391375217799099e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 1.3536289777008112e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 1.391375217799099e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 1.3536289777008112e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 1.391375217799099e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 1.3536289777008112e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 1.391375217799099e-06,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 1.3536289777008112e-06,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  },
+  {
+   "M": 0.0004,
+   "PREREG_all": {
+    "excess": 9.892851644171707e-07,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "PREREG_isolated": {
+    "excess": 9.632788787007823e-07,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_all": {
+    "excess": 9.892851644171707e-07,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "W1_isolated": {
+    "excess": 9.632788787007823e-07,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_all": {
+    "excess": 9.892851644171707e-07,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "UNCORR_isolated": {
+    "excess": 9.632788787007823e-07,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_all": {
+    "excess": 9.892851644171707e-07,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "BOTH_isolated": {
+    "excess": 9.632788787007823e-07,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_all": {
+    "excess": 9.892851644171707e-07,
+    "rho_c": 0.3162,
+    "binding": "LLR 2609.15303 EPM21"
+   },
+   "NOWLM_isolated": {
+    "excess": 9.632788787007823e-07,
+    "rho_c": 4.217,
+    "binding": "LLR 2609.15303 EPM21"
+   }
+  }
+ ]
+}

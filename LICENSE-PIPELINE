@@ -1,0 +1,16 @@
+Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC.
+All rights reserved.
+
+This notice covers the paper-verification pipeline only:
+
+  scripts/check_paper.py
+  scripts/check_axioms.py
+  scripts/check_patterns.py
+  scripts/gen_audit.py
+  scripts/dead_numbers.txt
+
+No license is granted to copy, modify, distribute, or use these files, in whole
+or in part, without prior written permission of the copyright holder, except
+that anyone may run them unmodified to verify the results in this repository.
+
+The rest of the repository is licensed as stated in NOTICE.

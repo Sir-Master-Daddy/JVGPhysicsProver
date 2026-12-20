@@ -1,0 +1,36 @@
+# Full verification on every push: build, axiom audit, paper check.
+# Copyright (c) 2026 Jundy'Von Gomez / Ace's Of Diamonds Technologies LLC.
+name: verify
+on: [push, pull_request]
+jobs:
+  verify:
+    # Self-hosted runner on the peer laptop (Pure-Carbon-Labs): free, no GitHub cloud minutes.
+    runs-on: [self-hosted, peer, lean]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+      - name: Regenerate audit roots
+        run: python3 scripts/gen_audit.py
+      - name: Build
+        run: lake build
+      - name: Axiom audit (fails on sorryAx or any non-standard axiom)
+        run: |
+          lake env lean Audit.lean > audit-output.txt
+          if grep -E "sorryAx" audit-output.txt; then exit 1; fi
+          python3 - <<'EOF'
+          import re, sys
+          txt = open("audit-output.txt").read().replace("\n ", " ")
+          bad = [m.group(1) for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", txt)
+                 if set(a.strip() for a in m.group(2).split(",")) - {"propext", "Classical.choice", "Quot.sound"}]
+          print("non-standard axioms:", bad or "none")
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Paper ↔ Lean check
+        run: python3 scripts/check_paper.py paper/screened-dark-sector-v4.tex
+      - name: Structural patterns (PATTERNS.md)
+        run: python3 scripts/check_patterns.py audit-output.txt
